@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · IVO Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calma, clara, formal; un documento legal corto que cualquiera entiende.
+IDEA: la hoja de reglas al final del libro de un juego: un pergamino nocturno.
+PICTURE: un resumen arriba con las tres promesas clave, luego el texto.
+COLOUR and TYPE: la paleta violeta nocturna de la página de IVO; Cinzel para títulos, Inter para el texto.
+LAYOUT: una columna de lectura, enlaces a secciones, versión en inglés al final.
+*/
+:root{color-scheme:dark;--bg:#0c0816;--bg2:#140d22;--line:#2a1f40;--ink:#ece8f4;--mut:#b5aac8;--vi:#a78bfa;--em:#ff9a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--vi)}
+a:focus-visible{outline:2px solid var(--vi);outline-offset:3px;border-radius:4px}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:24px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+header{background:radial-gradient(120% 140% at 85% 0%,#2a1650 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.top a{font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.meta{color:var(--mut);margin:14px 0 0;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
+.keys div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.keys b{display:block;font-size:16px;margin-bottom:4px}
+.keys span{color:var(--mut);font-size:15px}
+.scroll{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:15px}
+.scroll a{color:var(--mut);text-decoration:none;padding:6px 0}
+.scroll a:hover{color:var(--ink)}
+p,li{color:#d9d3e6}
+ul{padding-left:22px}
+li{margin:6px 0}
+strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+html{scroll-padding-top:20px}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="top"><a href="https://mariofutbol15z-debug.github.io/ivo/">IVO</a></div>
+  <h1>Política de privacidad de IVO Studio</h1>
+  <p class="meta">Última actualización: 8 de diciembre de 2026 · Incluye la <a href="#android">app de Android del juego</a></p>
+  <div class="keys">
+    <div><b>Solo sube videos</b><span>Usa tu cuenta de YouTube únicamente para subir los videos de IVO que el dueño del canal aprueba.</span></div>
+    <div><b>Nada sale de tu computadora</b><span>Los permisos se guardan en la computadora del dueño. No hay servidores en internet.</span></div>
+    <div><b>No se vende ni se comparte</b><span>Ningún dato se vende, se presta ni se usa para publicidad.</span></div>
+  </div>
+  <nav class="scroll" aria-label="Secciones">
+    <a href="#que-es">Qué es</a><a href="#datos">Datos</a><a href="#uso">Uso</a><a href="#guardado">Guardado</a><a href="#compartir">Compartir</a><a href="#quitar">Quitar acceso</a><a href="#android">App de Android</a><a href="#contacto">Contacto</a><a href="#english">English</a>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<h2 id="que-es">Qué es IVO Studio</h2>
+<p>IVO Studio es una herramienta privada que usa el creador del videojuego <strong>IVO: The Hollow Crown</strong> para preparar videos del juego y subirlos a su propio canal de YouTube, <a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN">@IVOTHEHOLLOWCROWN</a>. No es una aplicación pública: solo la usa el dueño del canal, en su propia computadora.</p>
+
+<h2 id="datos">Qué datos usa</h2>
+<p>Cuando el dueño conecta su cuenta de Google, IVO Studio recibe un permiso (token de acceso de OAuth) de la API de datos de YouTube con el alcance <code>youtube.upload</code>. Con ese permiso puede:</p>
+<ul>
+  <li>Subir videos al canal del dueño.</li>
+  <li>Poner el título, la descripción, las etiquetas y la fecha de publicación de esos videos.</li>
+</ul>
+<p>IVO Studio <strong>no</strong> lee correos, contactos, archivos de Drive, el historial de YouTube ni ningún otro dato de la cuenta de Google.</p>
+
+<h2 id="uso">Para qué los usa</h2>
+<p>Solo para subir los videos del juego IVO que el dueño revisó y aprobó a mano. Ningún video se sube sin esa aprobación. Los datos no se usan para publicidad, para crear perfiles ni para entrenar modelos de inteligencia artificial.</p>
+
+<h2 id="guardado">Dónde se guardan</h2>
+<p>El permiso de Google se guarda cifrado en la computadora del dueño, dentro de la herramienta de automatización n8n, que funciona solo en esa computadora. IVO Studio no tiene servidores propios en internet y no guarda copias en ningún otro lugar. El permiso se borra cuando el dueño quita el acceso o desinstala la herramienta.</p>
+
+<h2 id="compartir">Con quién se comparten</h2>
+<p>Con nadie. Los videos y sus datos solo se envían a YouTube (Google), que es el destino del video. El uso que IVO Studio hace de la información recibida de las API de Google cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+
+<h2 id="quitar">Cómo quitar el acceso</h2>
+<p>En cualquier momento se puede quitar el permiso desde la cuenta de Google, en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, eligiendo IVO Studio y pulsando «Quitar acceso». Después de eso, IVO Studio ya no puede subir nada.</p>
+
+<h2 id="android">App de Android: IVO: The Hollow Crown</h2>
+<p>Esta sección es para la app del juego <strong>IVO: The Hollow Crown</strong> para celulares y tablets Android (paquete <code>io.itch.ivothehollowcrown</code>).</p>
+<ul>
+  <li><strong>No recoge ningún dato personal.</strong> No pide nombre, correo, ubicación, contactos, fotos, micrófono ni cámara.</li>
+  <li><strong>No se conecta a internet.</strong> La app no tiene permiso de internet: todo el juego viene dentro de la app y funciona sin conexión.</li>
+  <li><strong>La partida se guarda solo en tu aparato.</strong> El avance del juego se guarda dentro del celular o tablet. No se envía a ningún servidor y se borra al desinstalar la app.</li>
+  <li><strong>Sin anuncios, sin compras dentro de la app y sin herramientas de análisis o rastreo.</strong></li>
+  <li>La opción «Pasar partida» crea un código o archivo con tu avance para que tú lo copies a otro aparato. La app no lo envía a ningún lado.</li>
+  <li>Si tocas un enlace externo (por ejemplo, al canal de YouTube), se abre en tu navegador, fuera de la app, y ahí aplica la política de ese sitio.</li>
+</ul>
+<p>Como no se recogen datos, no hay nada que vender, compartir ni borrar. La app es para mayores de 13 años.</p>
+
+<h2 id="contacto">Contacto</h2>
+<p>Para cualquier duda sobre esta política, escribe un comentario en el canal de YouTube <a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN">@IVOTHEHOLLOWCROWN</a>.</p>
+
+<h2 id="english" lang="en">English summary</h2>
+<div lang="en">
+<p>IVO Studio is a private tool used only by the creator of the video game IVO: The Hollow Crown to upload gameplay videos to their own YouTube channel. It requests only the YouTube Data API <code>youtube.upload</code> scope, to upload videos and set their title, description, tags and publish date. It does not read any other Google account data.</p>
+<p>The OAuth token is stored encrypted on the owner's own computer (in a local n8n instance). There are no external servers. No data is sold, shared, used for advertising or used to train AI models. IVO Studio's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p><strong>Android app «IVO: The Hollow Crown»</strong> (package <code>io.itch.ivothehollowcrown</code>): it collects no personal data, has no internet permission and works fully offline. Game progress is stored only on the device and is deleted when the app is uninstalled. No ads, no in-app purchases, no analytics or tracking. External links open in your browser.</p>
+<p>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Contact: comment on the YouTube channel <a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN">@IVOTHEHOLLOWCROWN</a>.</p>
+</div>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <p><a href="https://mariofutbol15z-debug.github.io/ivo/">Volver a la página de IVO</a> · IVO: The Hollow Crown · juego independiente</p>
+</div></footer>
+</body>
+</html>
