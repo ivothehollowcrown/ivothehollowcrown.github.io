@@ -1,0 +1,4974 @@
+{
+ "start_room": "V01",
+ "start_entry": "start",
+ "rooms": {
+  "V01": {
+   "name": "Entrada Derrumbada",
+   "area": "Entrada Derrumbada",
+   "map_pos": [
+    0,
+    1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 11,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     640
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ],
+    [
+     0,
+     32,
+     64,
+     608
+    ],
+    [
+     520,
+     560,
+     160,
+     80
+    ],
+    [
+     1040,
+     560,
+     120,
+     80
+    ]
+   ],
+   "platforms": [
+    [
+     760,
+     470,
+     200,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "V02",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "right": [
+     1810,
+     640
+    ],
+    "start": [
+     260,
+     140
+    ]
+   },
+   "enemies": [
+    {
+     "type": "merodeador",
+     "pos": [
+      1500,
+      640
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      380,
+      640
+     ],
+     "title": "Placa rota",
+     "lines": [
+      "Las letras están medio borradas por manchas negras.",
+      "«...y que esta puerta no vuelva a abrirse jamás. Por orden del Rey.»"
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "statue",
+     "pos": [
+      1320,
+      640
+     ]
+    },
+    {
+     "type": "pool",
+     "pos": [
+      880,
+      640
+     ]
+    },
+    {
+     "type": "pillar",
+     "pos": [
+      180,
+      640
+     ]
+    }
+   ]
+  },
+  "V02": {
+   "name": "Calles Olvidadas",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    1.5,
+    1.0
+   ],
+   "size": [
+    2880,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 22,
+   "solids": [
+    [
+     0,
+     640,
+     1100,
+     80
+    ],
+    [
+     1260,
+     640,
+     1620,
+     80
+    ],
+    [
+     1100,
+     704,
+     160,
+     16
+    ],
+    [
+     0,
+     0,
+     2880,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     300
+    ],
+    [
+     0,
+     420,
+     64,
+     24
+    ],
+    [
+     1700,
+     440,
+     260,
+     200
+    ],
+    [
+     2816,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     64,
+     420,
+     300,
+     20
+    ],
+    [
+     420,
+     530,
+     140,
+     20
+    ],
+    [
+     1130,
+     540,
+     100,
+     20
+    ],
+    [
+     1560,
+     540,
+     120,
+     20
+    ],
+    [
+     1990,
+     540,
+     120,
+     20
+    ]
+   ],
+   "hazards": [
+    [
+     1100,
+     676,
+     160,
+     28
+    ]
+   ],
+   "breakables": [
+    {
+     "id": "V02_muro",
+     "rect": [
+      16,
+      300,
+      48,
+      120
+     ],
+     "hits": 3
+    }
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      0,
+      300,
+      16,
+      120
+     ],
+     "to": "S01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      2864,
+      440,
+      16,
+      200
+     ],
+     "to": "V03",
+     "entry": "left_bottom"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2770,
+     640
+    ],
+    "secret": [
+     110,
+     420
+    ]
+   },
+   "enemies": [
+    {
+     "type": "merodeador",
+     "pos": [
+      900,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      2300,
+      640
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1450,
+      330
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      2150,
+      640
+     ],
+     "title": "Cartel arrancado",
+     "lines": [
+      "Un cartel real, rasgado por la mitad.",
+      "«Se recompensará a quien entregue a los rebeldes de la Puerta Baja.»",
+      "Alguien escribió encima con carbón: «Los Últimos seguimos aquí»."
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "banner",
+     "pos": [
+      700,
+      640
+     ]
+    },
+    {
+     "type": "statue",
+     "pos": [
+      2500,
+      640
+     ]
+    },
+    {
+     "type": "pool",
+     "pos": [
+      1400,
+      640
+     ]
+    },
+    {
+     "type": "pillar",
+     "pos": [
+      2650,
+      640
+     ]
+    }
+   ]
+  },
+  "S01": {
+   "name": "Hueco tras el muro",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    0.5,
+    0
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "secreto",
+   "seed": 77,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     640
+    ],
+    [
+     1216,
+     0,
+     64,
+     300
+    ],
+    [
+     1216,
+     420,
+     64,
+     220
+    ]
+   ],
+   "platforms": [
+    [
+     1016,
+     420,
+     200,
+     20
+    ],
+    [
+     820,
+     530,
+     140,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1264,
+      304,
+      16,
+      116
+     ],
+     "to": "V02",
+     "entry": "secret"
+    }
+   ],
+   "entries": {
+    "right": [
+     1170,
+     420
+    ]
+   },
+   "secret": true,
+   "enemies": [
+    {
+     "type": "merodeador",
+     "pos": [
+      420,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      640,
+      640
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "S01_cofre",
+     "pos": [
+      200,
+      640
+     ],
+     "special": true,
+     "contents": {
+      "coins": 60,
+      "fragments": 2,
+      "document": "doc_orden_real_7"
+     }
+    }
+   ],
+   "decor": [
+    {
+     "type": "pool",
+     "pos": [
+      700,
+      640
+     ]
+    },
+    {
+     "type": "chains",
+     "pos": [
+      300,
+      32
+     ]
+    }
+   ]
+  },
+  "V03": {
+   "name": "Torre Inclinada",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    3.75,
+    0
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 33,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     1160
+    ],
+    [
+     1216,
+     0,
+     64,
+     200
+    ],
+    [
+     1216,
+     400,
+     64,
+     760
+    ]
+   ],
+   "platforms": [
+    [
+     1016,
+     400,
+     200,
+     20
+    ],
+    [
+     200,
+     1250,
+     200,
+     20
+    ],
+    [
+     480,
+     1140,
+     180,
+     20
+    ],
+    [
+     760,
+     1030,
+     200,
+     20
+    ],
+    [
+     500,
+     920,
+     180,
+     20
+    ],
+    [
+     200,
+     810,
+     220,
+     20
+    ],
+    [
+     480,
+     700,
+     180,
+     20
+    ],
+    [
+     760,
+     590,
+     200,
+     20
+    ],
+    [
+     900,
+     495,
+     150,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      1164,
+      16,
+      196
+     ],
+     "to": "V02",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      1164,
+      16,
+      196
+     ],
+     "to": "V04",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      1264,
+      204,
+      16,
+      196
+     ],
+     "to": "V05",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left_bottom": [
+     110,
+     1360
+    ],
+    "right_bottom": [
+     1170,
+     1360
+    ],
+    "right_top": [
+     1170,
+     400
+    ]
+   },
+   "enemies": [
+    {
+     "type": "farolero",
+     "pos": [
+      640,
+      760
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      900,
+      1360
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "V03_cofre",
+     "pos": [
+      300,
+      810
+     ],
+     "contents": {
+      "coins": 25
+     }
+    }
+   ],
+   "pickups": [
+    {
+     "id": "reliquia_1",
+     "kind": "relic",
+     "pos": [
+      860,
+      1030
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "chains",
+     "pos": [
+      640,
+      32
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      1000,
+      1360
+     ]
+    }
+   ]
+  },
+  "V04": {
+   "name": "Fuente Seca",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    4.75,
+    1
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 44,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V03",
+     "entry": "right_bottom"
+    },
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "V06",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1170,
+     640
+    ]
+   },
+   "rest": [
+    640,
+    640
+   ],
+   "chests": [
+    {
+     "id": "V04_cofre",
+     "pos": [
+      980,
+      640
+     ],
+     "contents": {
+      "potions": 1,
+      "coins": 10
+     }
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      300,
+      640
+     ],
+     "title": "Página arrugada",
+     "lines": [
+      "Entre las piedras hay una página escrita a toda prisa.",
+      "(Documento añadido al inventario: «Diario de un guardia».)"
+     ],
+     "document": "doc_diario_guardia"
+    }
+   ],
+   "decor": [
+    {
+     "type": "pillar",
+     "pos": [
+      160,
+      640
+     ]
+    },
+    {
+     "type": "pillar",
+     "pos": [
+      1120,
+      640
+     ]
+    }
+   ]
+  },
+  "V05": {
+   "name": "Puente Roto",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    4.75,
+    0
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 55,
+   "solids": [
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     0,
+     640,
+     64,
+     80
+    ],
+    [
+     2496,
+     0,
+     64,
+     440
+    ],
+    [
+     2496,
+     640,
+     64,
+     80
+    ],
+    [
+     0,
+     640,
+     1000,
+     80
+    ],
+    [
+     1290,
+     640,
+     1270,
+     80
+    ],
+    [
+     1000,
+     704,
+     290,
+     16
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V03",
+     "entry": "right_top"
+    },
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "S02",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2450,
+     640
+    ]
+   },
+   "hazards": [
+    [
+     1000,
+     676,
+     290,
+     28
+    ]
+   ],
+   "enemies": [
+    {
+     "type": "merodeador",
+     "pos": [
+      600,
+      640
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1150,
+      300
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      2000,
+      640
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "V05_cofre",
+     "pos": [
+      2300,
+      640
+     ],
+     "contents": {
+      "coins": 40,
+      "fragments": 1
+     }
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      900,
+      640
+     ],
+     "title": "Puente Roto",
+     "lines": [
+      "El puente se partió por la mitad hace mucho tiempo.",
+      "La otra orilla está demasiado lejos para alcanzarla de un salto…",
+      "(Camino bloqueado: necesitarás el Dash.)"
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "statue",
+     "pos": [
+      400,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      1700,
+      640
+     ]
+    }
+   ]
+  },
+  "S02": {
+   "name": "Nido de Faroleros",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    6.75,
+    0
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "secreto",
+   "seed": 58,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     640
+    ]
+   ],
+   "platforms": [
+    [
+     300,
+     520,
+     180,
+     20
+    ],
+    [
+     700,
+     430,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V05",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ]
+   },
+   "secret": true,
+   "enemies": [
+    {
+     "type": "farolero",
+     "pos": [
+      500,
+      300
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      800,
+      260
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1000,
+      340
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "S02_cofre",
+     "pos": [
+      1080,
+      640
+     ],
+     "special": true,
+     "contents": {
+      "coins": 50,
+      "upgrade": "vitalidad"
+     }
+    }
+   ],
+   "decor": [
+    {
+     "type": "chains",
+     "pos": [
+      640,
+      32
+     ]
+    },
+    {
+     "type": "pool",
+     "pos": [
+      640,
+      640
+     ]
+    }
+   ]
+  },
+  "V06": {
+   "name": "Antesala de la Plaza",
+   "area": "Calles Olvidadas",
+   "map_pos": [
+    5.75,
+    1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 66,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     700,
+     520,
+     180,
+     20
+    ],
+    [
+     1000,
+     430,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V04",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "C07",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "enemies": [
+    {
+     "type": "merodeador",
+     "pos": [
+      800,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      1300,
+      640
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1100,
+      250
+     ]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "farol_1",
+     "pos": [
+      1090,
+      430
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      1620,
+      640
+     ],
+     "title": "Arco de la Plaza",
+     "lines": [
+      "Las cadenas que sellaban este arco están rotas desde dentro.",
+      "Al otro lado se oye hierro arrastrándose sobre piedra."
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "statue",
+     "pos": [
+      400,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      1450,
+      640
+     ]
+    }
+   ]
+  },
+  "C07": {
+   "name": "Plaza del Verdugo",
+   "area": "Plaza del Verdugo",
+   "map_pos": [
+    7.25,
+    1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 70,
+   "solids": [
+    [
+     0,
+     640,
+     1500,
+     80
+    ],
+    [
+     1660,
+     640,
+     260,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     420,
+     500,
+     170,
+     20
+    ],
+    [
+     1240,
+     500,
+     170,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "V06",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "G01",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      1500,
+      704,
+      160,
+      16
+     ],
+     "to": "C08",
+     "entry": "top"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     640
+    ],
+    "hole_side": [
+     1410,
+     640
+    ]
+   },
+   "gates": [
+    {
+     "id": "puerta_puesto",
+     "rect": [
+      1800,
+      440,
+      56,
+      200
+     ],
+     "kind": "key",
+     "key": "llave_verdugo",
+     "title": "Puerta del Puesto de Guardia",
+     "text": "Una cerradura con forma de hacha. Necesitas la llave del Verdugo."
+    },
+    {
+     "id": "trampilla_ultimos",
+     "rect": [
+      1500,
+      640,
+      160,
+      30
+     ],
+     "kind": "flag",
+     "flag": "rescate_verdugo",
+     "title": "Losas sueltas",
+     "text": "Las losas suenan huecas bajo tus pies."
+    }
+   ],
+   "boss": {
+    "type": "verdugo",
+    "id": "verdugo",
+    "pos": [
+     1200,
+     640
+    ],
+    "trigger_x": 500
+   },
+   "decor": [
+    {
+     "type": "gallows",
+     "pos": [
+      960,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      300,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      1650,
+      640
+     ]
+    }
+   ]
+  },
+  "C08": {
+   "name": "Pasaje de los Últimos",
+   "area": "Ruinas Subterráneas",
+   "map_pos": [
+    7.75,
+    2
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 80,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     560,
+     32
+    ],
+    [
+     720,
+     0,
+     560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     1360
+    ],
+    [
+     1216,
+     0,
+     64,
+     1160
+    ]
+   ],
+   "platforms": [
+    [
+     520,
+     190,
+     240,
+     20
+    ],
+    [
+     760,
+     1250,
+     170,
+     20
+    ],
+    [
+     520,
+     1144,
+     170,
+     20
+    ],
+    [
+     280,
+     1038,
+     170,
+     20
+    ],
+    [
+     520,
+     932,
+     170,
+     20
+    ],
+    [
+     760,
+     826,
+     170,
+     20
+    ],
+    [
+     980,
+     720,
+     170,
+     20
+    ],
+    [
+     760,
+     614,
+     170,
+     20
+    ],
+    [
+     520,
+     508,
+     170,
+     20
+    ],
+    [
+     280,
+     402,
+     170,
+     20
+    ],
+    [
+     520,
+     296,
+     170,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      560,
+      0,
+      160,
+      16
+     ],
+     "to": "C07",
+     "entry": "hole_side"
+    },
+    {
+     "rect": [
+      1264,
+      1164,
+      16,
+      196
+     ],
+     "to": "R01",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "top": [
+     640.0,
+     90
+    ],
+    "right_bottom": [
+     1170,
+     1360
+    ]
+   },
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      700,
+      1360
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "chains",
+     "pos": [
+      300,
+      32
+     ]
+    },
+    {
+     "type": "pool",
+     "pos": [
+      900,
+      1360
+     ]
+    }
+   ]
+  },
+  "R01": {
+   "name": "Refugio de los Últimos",
+   "area": "Refugio de los Últimos",
+   "map_pos": [
+    8.75,
+    3
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "refugio",
+   "seed": 91,
+   "solids": [
+    [
+     0,
+     640,
+     2560,
+     80
+    ],
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     2496,
+     0,
+     64,
+     100
+    ],
+    [
+     2496,
+     300,
+     64,
+     140
+    ]
+   ],
+   "platforms": [
+    [
+     2296,
+     300,
+     200,
+     20
+    ],
+    [
+     2080,
+     530,
+     160,
+     20
+    ],
+    [
+     2220,
+     415,
+     120,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "C08",
+     "entry": "right_bottom"
+    },
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "R02",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      2544,
+      104,
+      16,
+      196
+     ],
+     "to": "R04",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2450,
+     640
+    ],
+    "right_upper": [
+     2450,
+     300
+    ],
+    "lift": [
+     360,
+     640
+    ],
+    "despertar": [
+     1180,
+     640
+    ]
+   },
+   "safe": true,
+   "rest": [
+    1280,
+    640
+   ],
+   "npcs": [
+    {
+     "id": "corvina",
+     "pos": [
+      560,
+      640
+     ]
+    },
+    {
+     "id": "odin",
+     "pos": [
+      940,
+      640
+     ]
+    },
+    {
+     "id": "maela",
+     "pos": [
+      1620,
+      640
+     ]
+    },
+    {
+     "id": "brann",
+     "pos": [
+      1920,
+      640
+     ]
+    }
+   ],
+   "lifts": [
+    {
+     "id": "ascensor",
+     "pos": [
+      260,
+      640
+     ],
+     "to": "P04",
+     "entry": "lift",
+     "flag": "ascensor_reparado"
+    }
+   ],
+   "decor": [
+    {
+     "type": "banner",
+     "pos": [
+      760,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      1460,
+      640
+     ]
+    },
+    {
+     "type": "brazier",
+     "pos": [
+      1100,
+      640
+     ]
+    },
+    {
+     "type": "brazier",
+     "pos": [
+      1460,
+      640
+     ]
+    }
+   ]
+  },
+  "R04": {
+   "name": "Zona de entrenamiento",
+   "area": "Refugio de los Últimos",
+   "map_pos": [
+    10.75,
+    2
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "refugio",
+   "seed": 94,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     640
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "R01",
+     "entry": "right_upper"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ]
+   },
+   "safe": true,
+   "enemies": [
+    {
+     "type": "maniqui",
+     "pos": [
+      620,
+      640
+     ]
+    },
+    {
+     "type": "maniqui",
+     "pos": [
+      920,
+      640
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      300,
+      640
+     ],
+     "title": "Tablón de entrenamiento",
+     "lines": [
+      "Combo: pulsa Atacar varias veces. Arriba o Abajo + Atacar golpean en esa dirección.",
+      "Con un arma: mantén Atacar para un golpe cargado con líquido negro (gasta energía).",
+      "Habilidades (I): sin dirección = Explosión · adelante = Garra · abajo = Manto · arriba = Eco.",
+      "Cambia de arma con E. Los muñecos no devuelven los golpes."
+     ]
+    }
+   ]
+  },
+  "R02": {
+   "name": "Taller de Nera",
+   "area": "Refugio de los Últimos",
+   "map_pos": [
+    10.75,
+    3
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "refugio",
+   "seed": 92,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "R01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "R03",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1170,
+     640
+    ]
+   },
+   "safe": true,
+   "npcs": [
+    {
+     "id": "nera",
+     "pos": [
+      700,
+      640
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "workbench",
+     "pos": [
+      960,
+      640
+     ]
+    },
+    {
+     "type": "brazier",
+     "pos": [
+      400,
+      640
+     ]
+    }
+   ]
+  },
+  "R03": {
+   "name": "Enfermería y Archivo",
+   "area": "Refugio de los Últimos",
+   "map_pos": [
+    11.75,
+    3
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "refugio",
+   "seed": 93,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "R02",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "X1",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "safe": true,
+   "npcs": [
+    {
+     "id": "edran",
+     "pos": [
+      560,
+      640
+     ]
+    },
+    {
+     "id": "prisionero",
+     "pos": [
+      1240,
+      640
+     ]
+    }
+   ],
+   "gates": [
+    {
+     "id": "sello_archivo",
+     "rect": [
+      1780,
+      440,
+      60,
+      200
+     ],
+     "kind": "seal",
+     "title": "Sello de líquido negro",
+     "text": "Una membrana negra cierra el paso. Late, como si respirara."
+    }
+   ],
+   "decor": [
+    {
+     "type": "cell",
+     "pos": [
+      1240,
+      640
+     ]
+    },
+    {
+     "type": "bookshelf",
+     "pos": [
+      360,
+      640
+     ]
+    },
+    {
+     "type": "bookshelf",
+     "pos": [
+      760,
+      640
+     ]
+    }
+   ]
+  },
+  "X1": {
+   "name": "Archivo Enterrado",
+   "area": "Ruinas Subterráneas",
+   "map_pos": [
+    13.25,
+    3
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "secreto",
+   "seed": 101,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     640
+    ]
+   ],
+   "platforms": [
+    [
+     600,
+     530,
+     160,
+     20
+    ],
+    [
+     860,
+     430,
+     160,
+     20
+    ],
+    [
+     1500,
+     520,
+     260,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "R03",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ]
+   },
+   "secret": true,
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      800,
+      640
+     ]
+    },
+    {
+     "type": "desfigurado",
+     "pos": [
+      1300,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      1100,
+      640
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "X1_cofre",
+     "pos": [
+      940,
+      430
+     ],
+     "special": true,
+     "contents": {
+      "coins": 60,
+      "upgrade": "reserva_oscura"
+     }
+    }
+   ],
+   "pickups": [
+    {
+     "id": "habilidad_garra",
+     "kind": "ability",
+     "value": "garra",
+     "pos": [
+      1640,
+      520
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      360,
+      640
+     ],
+     "title": "Estante sellado",
+     "lines": [
+      "Legajos con el sello de la rebelión, escondidos bajo el archivo real."
+     ],
+     "document": "doc_rebelion"
+    }
+   ],
+   "decor": [
+    {
+     "type": "bookshelf",
+     "pos": [
+      200,
+      640
+     ]
+    },
+    {
+     "type": "bookshelf",
+     "pos": [
+      1800,
+      640
+     ]
+    }
+   ]
+  },
+  "G01": {
+   "name": "Puesto de Guardia",
+   "area": "Puesto de Guardia",
+   "map_pos": [
+    8.75,
+    1
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 111,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "C07",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "G02",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1170,
+     640
+    ]
+   },
+   "pickups": [
+    {
+     "id": "arma_lanza",
+     "kind": "weapon",
+     "value": "lanza",
+     "pos": [
+      640,
+      640
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      360,
+      640
+     ],
+     "title": "Registro de guardia",
+     "lines": [
+      "«Turno de noche: nadie entra en la Plaza sin orden del Verdugo.»",
+      "«Las lanzas de práctica, en el soporte. Las de verdad se las llevaron a la Torre.»"
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "banner",
+     "pos": [
+      960,
+      640
+     ]
+    },
+    {
+     "type": "pillar",
+     "pos": [
+      180,
+      640
+     ]
+    }
+   ]
+  },
+  "G02": {
+   "name": "Barracones",
+   "area": "Puesto de Guardia",
+   "map_pos": [
+    9.75,
+    1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 112,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     700,
+     520,
+     180,
+     20
+    ],
+    [
+     960,
+     410,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "G01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "G03",
+     "entry": "left_bottom"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "enemies": [
+    {
+     "type": "ejecutor",
+     "pos": [
+      1300,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      700,
+      640
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "reliquia_2",
+     "kind": "relic",
+     "pos": [
+      1050,
+      410
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "G02_cofre",
+     "pos": [
+      1700,
+      640
+     ],
+     "contents": {
+      "coins": 35,
+      "potions": 1
+     }
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      400,
+      640
+     ],
+     "title": "Carta sin enviar",
+     "lines": [
+      "Una carta de un soldado a su madre, nunca enviada."
+     ],
+     "document": "doc_carta_soldado"
+    }
+   ],
+   "decor": [
+    {
+     "type": "banner",
+     "pos": [
+      1500,
+      640
+     ]
+    }
+   ]
+  },
+  "G03": {
+   "name": "Armería saqueada",
+   "area": "Puesto de Guardia",
+   "map_pos": [
+    11.25,
+    0
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 113,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     1160
+    ],
+    [
+     1216,
+     0,
+     64,
+     1160
+    ]
+   ],
+   "platforms": [
+    [
+     300,
+     1250,
+     170,
+     20
+    ],
+    [
+     560,
+     1144,
+     170,
+     20
+    ],
+    [
+     820,
+     1038,
+     170,
+     20
+    ],
+    [
+     560,
+     932,
+     170,
+     20
+    ],
+    [
+     300,
+     826,
+     170,
+     20
+    ],
+    [
+     560,
+     720,
+     170,
+     20
+    ],
+    [
+     820,
+     614,
+     170,
+     20
+    ],
+    [
+     560,
+     508,
+     170,
+     20
+    ],
+    [
+     300,
+     402,
+     170,
+     20
+    ],
+    [
+     560,
+     296,
+     170,
+     20
+    ],
+    [
+     180,
+     200,
+     300,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      1164,
+      16,
+      196
+     ],
+     "to": "G02",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      1164,
+      16,
+      196
+     ],
+     "to": "H01",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left_bottom": [
+     110,
+     1360
+    ],
+    "right_bottom": [
+     1170,
+     1360
+    ]
+   },
+   "enemies": [
+    {
+     "type": "ejecutor",
+     "pos": [
+      640,
+      1360
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      900,
+      600
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "engranaje",
+     "kind": "gear",
+     "pos": [
+      260,
+      200
+     ]
+    },
+    {
+     "id": "mapa_1",
+     "kind": "map_fragment",
+     "pos": [
+      400,
+      200
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "G03_cofre",
+     "pos": [
+      980,
+      1360
+     ],
+     "contents": {
+      "coins": 30
+     }
+    }
+   ],
+   "decor": [
+    {
+     "type": "chains",
+     "pos": [
+      640,
+      32
+     ]
+    }
+   ]
+  },
+  "H01": {
+   "name": "Calles Anegadas",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    12.25,
+    1
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 121,
+   "solids": [
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     0,
+     640,
+     64,
+     80
+    ],
+    [
+     2496,
+     0,
+     64,
+     440
+    ],
+    [
+     2496,
+     640,
+     64,
+     80
+    ],
+    [
+     0,
+     640,
+     900,
+     80
+    ],
+    [
+     1060,
+     640,
+     600,
+     80
+    ],
+    [
+     1820,
+     640,
+     740,
+     80
+    ],
+    [
+     900,
+     700,
+     160,
+     20
+    ],
+    [
+     1660,
+     700,
+     160,
+     20
+    ]
+   ],
+   "platforms": [
+    [
+     940,
+     540,
+     90,
+     20
+    ],
+    [
+     1700,
+     540,
+     90,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "G03",
+     "entry": "right_bottom"
+    },
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "H02",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2450,
+     640
+    ]
+   },
+   "hazards": [
+    [
+     900,
+     672,
+     160,
+     28
+    ],
+    [
+     1660,
+     672,
+     160,
+     28
+    ]
+   ],
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      700,
+      640
+     ]
+    },
+    {
+     "type": "desfigurado",
+     "pos": [
+      1400,
+      640
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      2200,
+      640
+     ]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "farol_2",
+     "pos": [
+      1300,
+      640
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "hierba_1",
+     "kind": "herb",
+     "pos": [
+      2400,
+      640
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "H01_cofre",
+     "pos": [
+      2000,
+      640
+     ],
+     "contents": {
+      "coins": 30
+     }
+    }
+   ],
+   "decor": [
+    {
+     "type": "water",
+     "pos": [
+      980,
+      700
+     ]
+    },
+    {
+     "type": "water",
+     "pos": [
+      1740,
+      700
+     ]
+    },
+    {
+     "type": "statue",
+     "pos": [
+      500,
+      640
+     ]
+    }
+   ]
+  },
+  "H02": {
+   "name": "Canal Negro",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    14.25,
+    1
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 122,
+   "solids": [
+    [
+     0,
+     640,
+     2560,
+     80
+    ],
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     2496,
+     0,
+     64,
+     220
+    ],
+    [
+     2496,
+     420,
+     64,
+     20
+    ],
+    [
+     1500,
+     420,
+     300,
+     30
+    ],
+    [
+     2090,
+     420,
+     206,
+     30
+    ]
+   ],
+   "platforms": [
+    [
+     2296,
+     420,
+     200,
+     20
+    ],
+    [
+     1320,
+     530,
+     140,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "H01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "H03",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      2544,
+      224,
+      16,
+      196
+     ],
+     "to": "X2",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2450,
+     640
+    ],
+    "right_upper": [
+     2450,
+     420
+    ]
+   },
+   "hazards": [
+    [
+     600,
+     612,
+     120,
+     28
+    ],
+    [
+     1100,
+     612,
+     120,
+     28
+    ]
+   ],
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      900,
+      640
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1900,
+      300
+     ]
+    },
+    {
+     "type": "merodeador",
+     "pos": [
+      2200,
+      640
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "hierba_2",
+     "kind": "herb",
+     "pos": [
+      400,
+      640
+     ]
+    },
+    {
+     "id": "mapa_2",
+     "kind": "map_fragment",
+     "pos": [
+      1650,
+      420
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      1460,
+      640
+     ],
+     "title": "Canal Negro",
+     "lines": [
+      "El canal está lleno de líquido negro que sube y baja como una marea.",
+      "Arriba, un paso de piedra se corta de golpe. (Necesitas el Dash.)"
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "water",
+     "pos": [
+      660,
+      640
+     ]
+    },
+    {
+     "type": "water",
+     "pos": [
+      1160,
+      640
+     ]
+    }
+   ]
+  },
+  "H03": {
+   "name": "Capilla Hundida",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    16.25,
+    1
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 123,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "H02",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "H04",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1170,
+     640
+    ]
+   },
+   "rest": [
+    640,
+    640
+   ],
+   "chests": [
+    {
+     "id": "H03_cofre",
+     "pos": [
+      1040,
+      640
+     ],
+     "contents": {
+      "coins": 20,
+      "upgrade": "recuperacion"
+     }
+    }
+   ],
+   "pickups": [
+    {
+     "id": "hierba_3",
+     "kind": "herb",
+     "pos": [
+      220,
+      640
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      400,
+      640
+     ],
+     "title": "Vidriera rota",
+     "lines": [
+      "Una vidriera muestra al Rey con los ojos cubiertos por una venda negra."
+     ],
+     "document": "doc_capilla"
+    }
+   ],
+   "decor": [
+    {
+     "type": "window",
+     "pos": [
+      640,
+      640
+     ]
+    }
+   ]
+  },
+  "H04": {
+   "name": "Cisterna",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    17.25,
+    1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 124,
+   "solids": [
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     0,
+     640,
+     64,
+     80
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     640,
+     64,
+     80
+    ],
+    [
+     0,
+     640,
+     1400,
+     80
+    ],
+    [
+     1690,
+     640,
+     230,
+     80
+    ],
+    [
+     1400,
+     704,
+     290,
+     16
+    ]
+   ],
+   "platforms": [
+    [
+     500,
+     520,
+     160,
+     20
+    ],
+    [
+     800,
+     430,
+     160,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "H03",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "E02",
+     "entry": "left_bottom"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "hazards": [
+    [
+     1400,
+     676,
+     290,
+     28
+    ]
+   ],
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      500,
+      640
+     ]
+    },
+    {
+     "type": "desfigurado",
+     "pos": [
+      1100,
+      640
+     ]
+    },
+    {
+     "type": "ejecutor",
+     "pos": [
+      800,
+      640
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "habilidad_dash",
+     "kind": "ability",
+     "value": "dash",
+     "pos": [
+      1250,
+      640
+     ],
+     "requires_clear": true
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      280,
+      640
+     ],
+     "title": "Inscripción",
+     "lines": [
+      "«Solo quien vence a los guardianes de la cisterna aprenderá a cruzar el aire.»"
+     ]
+    }
+   ]
+  },
+  "E02": {
+   "name": "Muralla Rota",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    18.75,
+    -1
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 125,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     1160
+    ],
+    [
+     1216,
+     0,
+     64,
+     160
+    ],
+    [
+     1216,
+     360,
+     64,
+     1000
+    ]
+   ],
+   "platforms": [
+    [
+     1016,
+     360,
+     200,
+     20
+    ],
+    [
+     300,
+     1250,
+     170,
+     20
+    ],
+    [
+     560,
+     1144,
+     170,
+     20
+    ],
+    [
+     820,
+     1038,
+     170,
+     20
+    ],
+    [
+     560,
+     932,
+     170,
+     20
+    ],
+    [
+     300,
+     826,
+     170,
+     20
+    ],
+    [
+     560,
+     720,
+     170,
+     20
+    ],
+    [
+     820,
+     614,
+     170,
+     20
+    ],
+    [
+     560,
+     508,
+     170,
+     20
+    ],
+    [
+     820,
+     402,
+     170,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      1164,
+      16,
+      196
+     ],
+     "to": "H04",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1264,
+      164,
+      16,
+      196
+     ],
+     "to": "P01",
+     "entry": "left"
+    }
+   ],
+   "entries": {
+    "left_bottom": [
+     110,
+     1360
+    ],
+    "right_top": [
+     1170,
+     360
+    ]
+   },
+   "enemies": [
+    {
+     "type": "farolero",
+     "pos": [
+      640,
+      900
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      400,
+      500
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "hierba_4",
+     "kind": "herb",
+     "pos": [
+      900,
+      1360
+     ]
+    }
+   ]
+  },
+  "X2": {
+   "name": "Cámara Inundada",
+   "area": "Distrito Hundido",
+   "map_pos": [
+    16.25,
+    0
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "secreto",
+   "seed": 126,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     640
+    ]
+   ],
+   "platforms": [
+    [
+     400,
+     500,
+     200,
+     20
+    ],
+    [
+     1320,
+     500,
+     200,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "H02",
+     "entry": "right_upper"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ]
+   },
+   "secret": true,
+   "boss": {
+    "type": "lampara",
+    "id": "lampara_ahogada",
+    "pos": [
+     1200,
+     360
+    ],
+    "trigger_x": 400
+   },
+   "decor": [
+    {
+     "type": "water",
+     "pos": [
+      960,
+      640
+     ]
+    }
+   ]
+  },
+  "P01": {
+   "name": "Avenida de las Estatuas",
+   "area": "Distrito de Piedra",
+   "map_pos": [
+    16.75,
+    -1
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 131,
+   "solids": [
+    [
+     0,
+     640,
+     2560,
+     80
+    ],
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     2496,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     900,
+     520,
+     180,
+     20
+    ],
+    [
+     1600,
+     520,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "P02",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "E02",
+     "entry": "right_top"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     2450,
+     640
+    ]
+   },
+   "enemies": [
+    {
+     "type": "guardia",
+     "pos": [
+      700,
+      640
+     ]
+    },
+    {
+     "type": "guardia",
+     "pos": [
+      1800,
+      640
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      1300,
+      280
+     ]
+    }
+   ],
+   "lamps": [
+    {
+     "id": "farol_3",
+     "pos": [
+      1250,
+      640
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "statue",
+     "pos": [
+      400,
+      640
+     ]
+    },
+    {
+     "type": "statue",
+     "pos": [
+      1100,
+      640
+     ]
+    },
+    {
+     "type": "statue",
+     "pos": [
+      2100,
+      640
+     ]
+    }
+   ]
+  },
+  "P02": {
+   "name": "Taller de Canteros",
+   "area": "Distrito de Piedra",
+   "map_pos": [
+    15.75,
+    -2
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 132,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     160
+    ],
+    [
+     0,
+     360,
+     64,
+     1000
+    ],
+    [
+     1216,
+     0,
+     64,
+     1160
+    ]
+   ],
+   "platforms": [
+    [
+     64,
+     360,
+     200,
+     20
+    ],
+    [
+     820,
+     1250,
+     170,
+     20
+    ],
+    [
+     560,
+     1144,
+     170,
+     20
+    ],
+    [
+     300,
+     1038,
+     170,
+     20
+    ],
+    [
+     560,
+     932,
+     170,
+     20
+    ],
+    [
+     820,
+     826,
+     170,
+     20
+    ],
+    [
+     560,
+     720,
+     170,
+     20
+    ],
+    [
+     300,
+     614,
+     170,
+     20
+    ],
+    [
+     560,
+     508,
+     170,
+     20
+    ],
+    [
+     300,
+     402,
+     170,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1264,
+      1164,
+      16,
+      196
+     ],
+     "to": "P01",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      0,
+      164,
+      16,
+      196
+     ],
+     "to": "P03",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "right": [
+     1170,
+     1360
+    ],
+    "left_top": [
+     110,
+     360
+    ]
+   },
+   "enemies": [
+    {
+     "type": "guardia",
+     "pos": [
+      640,
+      1360
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      700,
+      700
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "reliquia_3",
+     "kind": "relic",
+     "pos": [
+      640,
+      932
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "P02_cofre",
+     "pos": [
+      400,
+      1360
+     ],
+     "contents": {
+      "coins": 45
+     }
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      1000,
+      1360
+     ],
+     "title": "Bloque sin terminar",
+     "lines": [
+      "Una estatua del Rey a medio tallar. Dentro de la piedra hay algo húmedo."
+     ],
+     "document": "doc_canteros"
+    }
+   ]
+  },
+  "P03": {
+   "name": "Patio del Monumento",
+   "area": "Distrito de Piedra",
+   "map_pos": [
+    13.75,
+    -1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 133,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     440
+    ],
+    [
+     1856,
+     0,
+     64,
+     160
+    ],
+    [
+     1856,
+     360,
+     64,
+     280
+    ]
+   ],
+   "platforms": [
+    [
+     1656,
+     360,
+     200,
+     20
+    ],
+    [
+     1500,
+     530,
+     160,
+     20
+    ],
+    [
+     1700,
+     470,
+     150,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "P04",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      1904,
+      164,
+      16,
+      196
+     ],
+     "to": "P02",
+     "entry": "left_top"
+    }
+   ],
+   "entries": {
+    "left": [
+     110,
+     640
+    ],
+    "right": [
+     1810,
+     360
+    ]
+   },
+   "boss": {
+    "type": "monumento",
+    "id": "monumento",
+    "pos": [
+     800,
+     640
+    ],
+    "trigger_x": 1400,
+    "elite": true,
+    "from_right": true
+   },
+   "decor": [
+    {
+     "type": "statue",
+     "pos": [
+      300,
+      640
+     ]
+    }
+   ]
+  },
+  "P04": {
+   "name": "Mirador",
+   "area": "Distrito de Piedra",
+   "map_pos": [
+    12.75,
+    -1
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 134,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     100
+    ],
+    [
+     0,
+     300,
+     64,
+     140
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     64,
+     300,
+     200,
+     20
+    ],
+    [
+     280,
+     530,
+     160,
+     20
+    ],
+    [
+     140,
+     415,
+     140,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "P03",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "T01",
+     "entry": "right"
+    },
+    {
+     "rect": [
+      0,
+      104,
+      16,
+      196
+     ],
+     "to": "X4",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "right": [
+     1170,
+     640
+    ],
+    "left": [
+     110,
+     640
+    ],
+    "left_upper": [
+     110,
+     300
+    ],
+    "lift": [
+     860,
+     640
+    ]
+   },
+   "rest": [
+    640,
+    640
+   ],
+   "gates": [
+    {
+     "id": "puerta_santuario",
+     "rect": [
+      64,
+      100,
+      40,
+      200
+     ],
+     "kind": "key",
+     "key": "medallon",
+     "title": "Puerta del Santuario",
+     "text": "Una puerta con un hueco redondo. Encajaría un medallón."
+    }
+   ],
+   "lifts": [
+    {
+     "id": "ascensor",
+     "pos": [
+      960,
+      640
+     ],
+     "to": "R01",
+     "entry": "lift",
+     "flag": "ascensor_reparado"
+    }
+   ],
+   "pickups": [
+    {
+     "id": "mapa_3",
+     "kind": "map_fragment",
+     "pos": [
+      1100,
+      640
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "type": "window",
+     "pos": [
+      640,
+      640
+     ]
+    }
+   ]
+  },
+  "X4": {
+   "name": "Santuario Sellado",
+   "area": "Distrito de Piedra",
+   "map_pos": [
+    12.75,
+    -2
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "secreto",
+   "seed": 135,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     640
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     500,
+     520,
+     180,
+     20
+    ],
+    [
+     1240,
+     520,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "P04",
+     "entry": "left_upper"
+    }
+   ],
+   "entries": {
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "secret": true,
+   "boss": {
+    "type": "guardian",
+    "id": "guardian_real",
+    "pos": [
+     700,
+     640
+    ],
+    "trigger_x": 1500,
+    "from_right": true
+   },
+   "decor": [
+    {
+     "type": "window",
+     "pos": [
+      960,
+      640
+     ]
+    }
+   ]
+  },
+  "T01": {
+   "name": "Base de la Torre",
+   "area": "Torre de Vigilancia",
+   "map_pos": [
+    11.75,
+    -1
+   ],
+   "size": [
+    1280,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 141,
+   "solids": [
+    [
+     0,
+     640,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     100
+    ],
+    [
+     0,
+     300,
+     64,
+     140
+    ],
+    [
+     1216,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     64,
+     300,
+     200,
+     20
+    ],
+    [
+     280,
+     530,
+     160,
+     20
+    ],
+    [
+     130,
+     415,
+     150,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1264,
+      444,
+      16,
+      196
+     ],
+     "to": "P04",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      0,
+      444,
+      16,
+      196
+     ],
+     "to": "T02",
+     "entry": "right_bottom"
+    },
+    {
+     "rect": [
+      0,
+      104,
+      16,
+      196
+     ],
+     "to": "X3",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "right": [
+     1170,
+     640
+    ],
+    "left": [
+     110,
+     640
+    ],
+    "left_upper": [
+     110,
+     300
+    ]
+   },
+   "breakables": [
+    {
+     "id": "T01_muro",
+     "rect": [
+      64,
+      100,
+      40,
+      200
+     ],
+     "hits": 4
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      800,
+      640
+     ],
+     "title": "Inscripción de la Torre",
+     "lines": [
+      "Grabado en la base: «Lo que cayó del cielo negro, el Rey lo guardó arriba.»",
+      "Debajo, arañado con prisa: «No cayó. Subió. Del fondo.»"
+     ],
+     "document": "doc_torre"
+    }
+   ],
+   "enemies": [
+    {
+     "type": "ejecutor",
+     "pos": [
+      600,
+      640
+     ]
+    }
+   ]
+  },
+  "X3": {
+   "name": "Laboratorio Olvidado",
+   "area": "Torre de Vigilancia",
+   "map_pos": [
+    10.25,
+    -1
+   ],
+   "size": [
+    1920,
+    720
+   ],
+   "music": "secreto",
+   "seed": 142,
+   "solids": [
+    [
+     0,
+     640,
+     1920,
+     80
+    ],
+    [
+     0,
+     0,
+     1920,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     640
+    ],
+    [
+     1856,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     700,
+     520,
+     180,
+     20
+    ],
+    [
+     1000,
+     420,
+     180,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1904,
+      444,
+      16,
+      196
+     ],
+     "to": "T01",
+     "entry": "left_upper"
+    }
+   ],
+   "entries": {
+    "right": [
+     1810,
+     640
+    ]
+   },
+   "secret": true,
+   "enemies": [
+    {
+     "type": "desfigurado",
+     "pos": [
+      500,
+      640
+     ]
+    },
+    {
+     "type": "desfigurado",
+     "pos": [
+      900,
+      640
+     ]
+    },
+    {
+     "type": "guardia",
+     "pos": [
+      1300,
+      640
+     ]
+    }
+   ],
+   "pickups": [
+    {
+     "id": "arma_estoque",
+     "kind": "weapon",
+     "value": "estoque",
+     "pos": [
+      260,
+      640
+     ]
+    },
+    {
+     "id": "carta_sellada",
+     "kind": "letter",
+     "pos": [
+      1080,
+      420
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "X3_cofre",
+     "pos": [
+      1600,
+      640
+     ],
+     "contents": {
+      "coins": 60,
+      "fragments": 2
+     }
+    }
+   ],
+   "signs": [
+    {
+     "pos": [
+      1450,
+      640
+     ],
+     "title": "Notas de laboratorio",
+     "lines": [
+      "Frascos rotos. Una mesa con correas.",
+      "Las notas hablan de «sujetos que escuchan»."
+     ],
+     "document": "doc_experimentos"
+    }
+   ]
+  },
+  "T02": {
+   "name": "Escalera en espiral",
+   "area": "Torre de Vigilancia",
+   "map_pos": [
+    10.75,
+    -3
+   ],
+   "size": [
+    1280,
+    1440
+   ],
+   "music": "exploracion",
+   "seed": 143,
+   "solids": [
+    [
+     0,
+     1360,
+     1280,
+     80
+    ],
+    [
+     0,
+     0,
+     1280,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     160
+    ],
+    [
+     0,
+     360,
+     64,
+     1000
+    ],
+    [
+     1216,
+     0,
+     64,
+     1160
+    ]
+   ],
+   "platforms": [
+    [
+     64,
+     360,
+     200,
+     20
+    ],
+    [
+     820,
+     1250,
+     170,
+     20
+    ],
+    [
+     560,
+     1144,
+     170,
+     20
+    ],
+    [
+     300,
+     1038,
+     170,
+     20
+    ],
+    [
+     560,
+     932,
+     170,
+     20
+    ],
+    [
+     820,
+     826,
+     170,
+     20
+    ],
+    [
+     560,
+     720,
+     170,
+     20
+    ],
+    [
+     300,
+     614,
+     170,
+     20
+    ],
+    [
+     560,
+     508,
+     170,
+     20
+    ],
+    [
+     300,
+     402,
+     170,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      1264,
+      1164,
+      16,
+      196
+     ],
+     "to": "T01",
+     "entry": "left"
+    },
+    {
+     "rect": [
+      0,
+      164,
+      16,
+      196
+     ],
+     "to": "T03",
+     "entry": "right"
+    }
+   ],
+   "entries": {
+    "right_bottom": [
+     1170,
+     1360
+    ],
+    "left_top": [
+     110,
+     360
+    ]
+   },
+   "enemies": [
+    {
+     "type": "farolero",
+     "pos": [
+      640,
+      1000
+     ]
+    },
+    {
+     "type": "farolero",
+     "pos": [
+      400,
+      600
+     ]
+    },
+    {
+     "type": "ejecutor",
+     "pos": [
+      700,
+      1360
+     ]
+    }
+   ],
+   "chests": [
+    {
+     "id": "T02_cofre",
+     "pos": [
+      1000,
+      1360
+     ],
+     "contents": {
+      "coins": 50,
+      "potions": 1
+     }
+    }
+   ]
+  },
+  "T03": {
+   "name": "Cámara Real",
+   "area": "Torre de Vigilancia",
+   "map_pos": [
+    8.75,
+    -3
+   ],
+   "size": [
+    2560,
+    720
+   ],
+   "music": "exploracion",
+   "seed": 144,
+   "solids": [
+    [
+     0,
+     640,
+     2560,
+     80
+    ],
+    [
+     0,
+     0,
+     2560,
+     32
+    ],
+    [
+     0,
+     0,
+     64,
+     640
+    ],
+    [
+     2496,
+     0,
+     64,
+     440
+    ]
+   ],
+   "platforms": [
+    [
+     600,
+     500,
+     200,
+     20
+    ],
+    [
+     1760,
+     500,
+     200,
+     20
+    ]
+   ],
+   "exits": [
+    {
+     "rect": [
+      2544,
+      444,
+      16,
+      196
+     ],
+     "to": "T02",
+     "entry": "left_top"
+    }
+   ],
+   "entries": {
+    "right": [
+     2450,
+     640
+    ]
+   },
+   "gates": [
+    {
+     "id": "puerta_bosque",
+     "rect": [
+      64,
+      440,
+      50,
+      200
+     ],
+     "kind": "boss",
+     "flag": "eco_derrotado",
+     "title": "Puerta al Bosque Silente",
+     "text": "Una puerta cubierta de raíces. Más allá se oye un silencio absoluto."
+    }
+   ],
+   "boss": {
+    "type": "eco",
+    "id": "eco_del_rey",
+    "pos": [
+     900,
+     640
+    ],
+    "trigger_x": 2000,
+    "from_right": true
+   },
+   "decor": [
+    {
+     "type": "throne",
+     "pos": [
+      1280,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      500,
+      640
+     ]
+    },
+    {
+     "type": "banner",
+     "pos": [
+      2060,
+      640
+     ]
+    }
+   ]
+  }
+ }
+}
