@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mariofutbol15z-debug.github.io/ivo/sitemap.xml

@@ -1,0 +1,26 @@
+ESTADÍSTICAS DE LA WEB DE IVO (opcional, sin cookies)
+=====================================================
+
+La web ya está preparada para medir:
+  - visitas
+  - clics en Microsoft Store        (eventos clic_microsoft_store_...)
+  - clics en jugar en el navegador  (clic_jugar_navegador_...)
+  - clics en el botón de videos     (clic_video_portada; cuando haya tráiler: clic_trailer_portada)
+  - interés en la expansión         (interes_expansion_ecos)
+  - también itch.io, Game Jolt, IndieDB, YouTube, mundos y fichas abiertas.
+
+Ahora mismo NO se mide nada: no hay ningún servicio conectado.
+
+Para activarlo se recomienda GoatCounter (gratis para webs pequeñas, sin cookies,
+no guarda datos personales, no necesita aviso de cookies):
+
+  1. Mario (o un adulto) crea una cuenta en https://www.goatcounter.com
+     y elige un código, por ejemplo "ivo"  ->  https://ivo.goatcounter.com
+  2. En index.html, justo antes de </body>, se pega esta línea (cambiando "ivo" por el código elegido):
+
+     <script data-goatcounter="https://ivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  3. Se sube index.html a GitHub. Los números aparecen en el panel de GoatCounter.
+  4. Añadir una línea a privacidad.html diciendo que se cuentan visitas de forma anónima con GoatCounter.
+
+js/web.js ya envía cada clic con data-evento a GoatCounter si está activado.

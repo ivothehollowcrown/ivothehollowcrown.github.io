@@ -2,332 +2,602 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IVO: The Hollow Crown — metroidvania gratis para jugar en el navegador</title>
-<meta name="claude:search" content="Página oficial del videojuego IVO: The Hollow Crown, un metroidvania 2D gratis que se juega en el navegador. Presenta la historia, los seis mundos, capturas reales, características y cómo empezar a jugar, en español e inglés. Estilo oscuro, violeta y plateado, como la caja de un juego.">
-<meta name="description" content="IVO: The Hollow Crown es un metroidvania 2D gratis: 6 mundos, 186 salas, 17 jefes y 3 finales. Cooperativo local, en español e inglés. Juega en el navegador de tu computadora, celular o tablet.">
-<meta name="keywords" content="IVO, IVO The Hollow Crown, IVO: The Hollow Crown, IVO II, metroidvania, juego gratis, juego indie, navegador">
-<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement,l='es';try{var g=localStorage.getItem('ivo.web.lang');if(g==='es'||g==='en'){l=g}else if(!/bot|crawl|spider|slurp/i.test(navigator.userAgent)&&(navigator.language||'').slice(0,2)!=='es'){l='en'}}catch(e){}d.lang=l;d.classList.add('js')})()</script>
+<title>IVO: The Hollow Crown — Web oficial del videojuego · metroidvania gratis</title>
+<meta name="description" content="Web oficial de IVO: The Hollow Crown, un metroidvania de fantasía oscura gratis: 6 mundos, 186 salas, 17 jefes, 3 finales y cooperativo local. Descárgalo en Microsoft Store o juega en el navegador.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://mariofutbol15z-debug.github.io/ivo/">
+<meta name="theme-color" content="#101010">
 <meta property="og:type" content="website">
-<meta property="og:title" content="IVO: The Hollow Crown — metroidvania gratis">
-<meta property="og:description" content="6 mundos, 186 salas, 17 jefes y 3 finales. Gratis en el navegador, en español e inglés.">
+<meta property="og:site_name" content="IVO: The Hollow Crown">
+<meta property="og:title" content="IVO: The Hollow Crown — Official Game Website">
+<meta property="og:description" content="Discover IVO: The Hollow Crown, a free dark fantasy metroidvania: 6 worlds, 17 bosses, 3 endings and local co-op.">
 <meta property="og:url" content="https://mariofutbol15z-debug.github.io/ivo/">
-<meta property="og:image" content="thumb.png">
+<meta property="og:image" content="https://mariofutbol15z-debug.github.io/ivo/img/og-ivo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de IVO: The Hollow Crown, una corona rota sobre un reino en ruinas">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"IVO: The Hollow Crown","alternateName":["IVO The Hollow Crown","IVO II: El Valle de Ceniza"],"description":"Metroidvania de acción y exploración en 2D con 6 mundos, 186 salas, 17 jefes, 3 finales y cooperativo local para 2 jugadores.","genre":["Metroidvania","Acción","Aventura"],"gamePlatform":["Navegador web","Windows","Android","iOS"],"playMode":["SinglePlayer","CoOp"],"inLanguage":["es","en"],"url":"https://mariofutbol15z-debug.github.io/ivo/","image":"thumb.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://www.youtube.com/@IVOTHEHOLLOWCROWN","https://apps.microsoft.com/detail/9NP0ZD6ZCXT7"]}
-</script>
-<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="twitter:title" content="IVO: The Hollow Crown — Official Game Website">
+<meta name="twitter:description" content="A free dark fantasy metroidvania: 6 worlds, 17 bosses, 3 endings and local co-op.">
+<meta name="twitter:image" content="https://mariofutbol15z-debug.github.io/ivo/img/og-ivo.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a game's home page, dark and hushed like its ruined kingdom
-   IDEA the box of a boxed game: cover art, the story on the back, screenshots and feature list, then the "insert disc" button
-   PICTURE the game's own cover art, large, with the moon and cracked crown; real gameplay captures below
-   COLOUR night violet ground #0c0816, violet light #a78bfa, silver ink #ece8f4, ember #ff9a4d for the Valle de Ceniza
-   TYPE Cinzel (matches the logo lettering) + Inter
-   LAYOUT laptop: art left-large with title and play button on the right; phone: art, title, button stacked */
-:root{color-scheme:dark;--bg:#0c0816;--bg2:#140d22;--line:#2a1f40;--ink:#ece8f4;--mut:#b5aac8;--vi:#a78bfa;--vi2:#7c3aed;--em:#ff9a4d}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:var(--vi)}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,42px)}
-h3{font-size:22px}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/marca/ivo-logo-portada.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/portada/portada-cielo-ancha.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/portada/portada-cielo-alta.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://mariofutbol15z-debug.github.io/ivo/#web","url":"https://mariofutbol15z-debug.github.io/ivo/","name":"IVO: The Hollow Crown","inLanguage":["es","en"]},
+{"@type":"VideoGame","@id":"https://mariofutbol15z-debug.github.io/ivo/#juego","name":"IVO: The Hollow Crown","alternateName":["IVO The Hollow Crown","IVO II: El Valle de Ceniza","IVO metroidvania"],
+"description":"Metroidvania 2D de fantasía oscura, de acción y exploración: 6 mundos, 186 salas, 17 jefes, 3 finales y cooperativo local para 2 jugadores. Gratis, en español e inglés.",
+"url":"https://mariofutbol15z-debug.github.io/ivo/","image":"https://mariofutbol15z-debug.github.io/ivo/img/og-ivo.jpg","logo":"https://mariofutbol15z-debug.github.io/ivo/img/marca/ivo-logo.png",
+"genre":["Metroidvania","Acción","Aventura","Plataformas"],"gamePlatform":["Windows","Navegador web"],"operatingSystem":"Windows 10, Windows 11","applicationCategory":"Game",
+"playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"inLanguage":["es","en"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"MXN","availability":"https://schema.org/InStock","url":"https://apps.microsoft.com/detail/9NP0ZD6ZCXT7"},
+"sameAs":["https://apps.microsoft.com/detail/9NP0ZD6ZCXT7","https://mvazquez124.itch.io/ivo-the-hollow-crown","https://gamejolt.com/games/ivo-the-hollow-crown/1128518","https://www.indiedb.com/games/ivo-the-hollow-crown","https://www.youtube.com/@IVOTHEHOLLOWCROWN"]}
+]}
+</script>
 </head>
 <body>
-<style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo img{width:34px;height:34px;border-radius:9px}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{color:var(--mut);text-decoration:none;font-size:15px;padding:8px 0}
-nav .links a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.lang button{min-width:44px;min-height:40px;border:0;background:transparent;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--vi2);color:#fff}
-.lang button:focus-visible{outline:3px solid var(--vi);outline-offset:-3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
-.btn.main{background:var(--vi2);color:#fff;box-shadow:0 8px 24px -8px #7c3aedaa}
-.btn.main:hover{background:#8b4cf7;transform:translateY(-2px)}
-.btn.sec{border:1px solid var(--line);color:var(--ink);background:var(--bg2)}
-.btn.sec:hover{border-color:var(--vi)}
-.btn:focus-visible{outline:3px solid var(--vi);outline-offset:3px}
-.btn svg{width:20px;height:20px;flex:none}
-@media(max-width:600px){nav .links{display:none}}
-</style>
-<nav><div class="wrap">
-  <a class="logo" href="#inicio"><img src="img/icon.png" alt="">IVO</a>
-  <div class="links"><a href="#historia" data-en="Story">Historia</a><a href="#juegos" data-en="The worlds">Los mundos</a><a href="#galeria" data-en="Screenshots">Imágenes</a><a href="#caracteristicas" data-en="Features">Características</a><a href="#jugar" data-en="How to play">Cómo jugar</a></div>
-  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="l-es" aria-pressed="true">ES</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
-  <a class="btn main" style="min-height:42px;padding:0 18px;font-size:15px" href="https://mariofutbol15z-debug.github.io/ivo/jugar/" data-en="Play free">Jugar gratis</a>
-</div></nav>
+<a class="saltar" href="#contenido"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
 
-<style>
-.hero{background:radial-gradient(120% 90% at 30% 10%,#2a1650 0%,var(--bg) 62%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.cover{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px #7c3aed88;border:1px solid var(--line)}
-.cover img{width:100%;aspect-ratio:1200/630;object-fit:cover}
-.hero h1{font-size:clamp(40px,6vw,68px)}
-.hero h1 small{display:block;font-size:.42em;color:var(--vi);margin-top:10px;font-weight:500}
-.hero p{color:var(--mut);font-size:17px;max-width:46ch;margin:18px 0 0}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--mut);font-size:15px}
-.facts b{color:var(--ink);font-weight:600}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.btns .btn{width:100%}}
-</style>
-<header class="band hero" id="inicio"><div class="wrap">
-  <div class="cover"><img src="thumb.png" alt="Portada de IVO: The Hollow Crown, una corona rota sobre las ruinas de un castillo bajo la luna" data-en-alt="Cover of IVO: The Hollow Crown, a broken crown over castle ruins under the moon"></div>
-  <div>
-    <h1>IVO<small>The Hollow Crown</small></h1>
-    <p data-en="&lt;b&gt;IVO: The Hollow Crown&lt;/b&gt; is a 2D action and exploration metroidvania. Travel through six worlds: Vhaldria, the Ash Valley, the Sea of Glass, the Cathedral of Silence, the Crimson Threshold and the Heart of the Void. Defeat their bosses, uncover their secrets and choose one of three endings. Free, in Spanish and English, playable in the browser on your computer, phone or tablet."><b>IVO: The Hollow Crown</b> es un metroidvania de acción y exploración en 2D. Recorre seis mundos: Vhaldria, el Valle de Ceniza, el Mar de Cristal, la Catedral del Silencio, el Umbral Carmesí y el Corazón del Vacío. Vence a sus jefes, descubre sus secretos y elige uno de los tres finales. Gratis, en español e inglés, y se juega desde el navegador de tu computadora, celular o tablet.</p>
-    <div class="btns">
-      <a class="btn main" href="https://mariofutbol15z-debug.github.io/ivo/jugar/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="Play free now">Jugar gratis ahora</span></a>
-      <a class="btn sec" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span data-en="Get it on Microsoft Store">Descárgalo en Microsoft Store</span></a>
-      <a class="btn sec" href="https://mvazquez124.itch.io/ivo-the-hollow-crown"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="Play on itch.io">Juega en itch.io</span></a>
-      <a class="btn sec" href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="Play on Game Jolt">Juega en Game Jolt</span></a>
-      <a class="btn sec" href="https://www.youtube.com/@IVOTHEHOLLOWCROWN/videos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg><span data-en="Watch the trailer">Ver el tráiler</span></a>
+<!-- =================== NAVEGACIÓN =================== -->
+<header class="barra" id="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="IVO: The Hollow Crown — inicio" data-aria-en="IVO: The Hollow Crown — home"><img src="img/marca/ivo-corona-mono.svg" alt="" width="38" height="29"><span>IVO</span></a>
+    <nav class="menu" aria-label="Principal" data-aria-en="Main">
+      <a href="#inicio"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+      <a href="#juego"><span lang="es">El juego</span><span lang="en">The game</span></a>
+      <a href="#mundos"><span lang="es">Mundos</span><span lang="en">Worlds</span></a>
+      <a href="#personajes"><span lang="es">Personajes</span><span lang="en">Characters</span></a>
+      <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+      <a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a>
+      <a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-idioma="es" aria-pressed="true" title="Español">ES</button>
+      <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
     </div>
-    <div class="facts"><span data-en="&lt;b&gt;6&lt;/b&gt; worlds"><b>6</b> mundos</span><span data-en="&lt;b&gt;186&lt;/b&gt; rooms"><b>186</b> salas</span><span data-en="&lt;b&gt;17&lt;/b&gt; bosses"><b>17</b> jefes</span><span data-en="&lt;b&gt;3&lt;/b&gt; endings"><b>3</b> finales</span><span data-en="&lt;b&gt;2&lt;/b&gt; local players"><b>2</b> jugadores en local</span></div>
+    <a class="btn btn-principal btn-chico btn-jugar" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_barra"><span lang="es">Jugar gratis</span><span lang="en">Play free</span></a>
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="panel-movil" aria-label="Abrir menú" data-aria-en="Open menu"><span></span></button>
   </div>
-</div></header>
+</header>
+<div class="panel-movil" id="panel-movil">
+  <a href="#inicio"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+  <a href="#juego"><span lang="es">El juego</span><span lang="en">The game</span></a>
+  <a href="#mundos"><span lang="es">Mundos</span><span lang="en">Worlds</span></a>
+  <a href="#personajes"><span lang="es">Personajes</span><span lang="en">Characters</span></a>
+  <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
+  <a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a>
+  <a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a>
+  <a class="btn btn-principal" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_menu"><span lang="es">Jugar gratis · Microsoft Store</span><span lang="en">Play free · Microsoft Store</span></a>
+  <a class="btn btn-sec" href="jugar/" data-evento="clic_jugar_navegador_menu"><span lang="es">Jugar en el navegador</span><span lang="en">Play in the browser</span></a>
+</div>
 
-<style>
-.story{background:var(--bg2);border-block:1px solid var(--line)}
-.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.story p{color:var(--mut);font-size:17px;margin:14px 0 0;max-width:60ch}
-.story p.hook{color:var(--ink);font-family:Cinzel,serif;font-size:20px}
-.story img{border-radius:16px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
-@media(max-width:820px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band story" id="historia"><div class="wrap">
-  <div>
-    <h2 data-en="The story">La historia</h2>
-    <p data-en="On a school trip, Ivo takes a path no one else sees. Under a rock he hears something crying, reaches into the crack… and falls into Vhaldria, a kingdom in ruins where nobody remembers anything.">En una excursión del colegio, Ivo toma un sendero que nadie más ve. Bajo una roca oye algo que llora, mete la mano en la grieta… y cae en Vhaldria, un reino en ruinas donde nadie recuerda nada.</p>
-    <p data-en="He wakes up with a black liquid on his hands that obeys him, protects him and sometimes seems to have a will of its own. Every world he crosses hides a piece of where it comes from and why it chose him.">Despierta con un líquido negro en las manos que le obedece, lo protege y a veces parece tener voluntad propia. Cada mundo que cruza esconde un trozo de la verdad: de dónde viene ese líquido y por qué lo eligió a él.</p>
-    <p data-en="On the other side of the crack, his best friend Mac has not stopped looking for him.">Al otro lado de la grieta, su mejor amigo Mac no ha dejado de buscarlo.</p>
-    <p class="hook" data-en="Six worlds. One crown. Three ways to end it.">Seis mundos. Una corona. Tres formas de terminarlo.</p>
+<main id="contenido">
+
+<!-- =================== PORTADA =================== -->
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <div class="capa cielo" data-paralaje="0.08" aria-hidden="true"></div>
+  <div class="capa ruinas" data-paralaje="0.16" aria-hidden="true"></div>
+  <div class="niebla n1" aria-hidden="true"></div>
+  <div class="capa frente" data-paralaje="0.26" aria-hidden="true"></div>
+  <div class="niebla n2" aria-hidden="true"></div>
+  <div class="polvo" aria-hidden="true">
+    <i style="--x:8%;--d:22s;--w:-3s;--dx:30px"></i><i style="--x:17%;--d:26s;--w:-12s;--s:3px;--dx:-20px"></i><i style="--x:29%;--d:19s;--w:-7s;--dx:50px"></i>
+    <i style="--x:41%;--d:28s;--w:-18s;--dx:-40px"></i><i style="--x:56%;--d:24s;--w:-2s;--s:3px;--dx:20px"></i><i style="--x:63%;--d:21s;--w:-14s;--dx:-30px"></i>
+    <i style="--x:74%;--d:27s;--w:-9s;--dx:40px"></i><i style="--x:86%;--d:23s;--w:-20s;--s:3px;--dx:-25px"></i><i style="--x:93%;--d:25s;--w:-5s;--dx:15px"></i>
   </div>
-  <img src="img/refugio_testigo.jpg" alt="Ivo en el Refugio del Último Testigo, con su hoguera blanca y sus estanterías" data-en-alt="Ivo in the Refuge of the Last Witness, with its white fire and bookshelves" loading="lazy">
-</div></section>
+  <div class="vineta" aria-hidden="true"></div>
 
-<style>
-.lead{color:var(--mut);max-width:62ch;margin:12px 0 0;font-size:17px}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
-.game{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.game img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.game .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.game p{margin:0;color:var(--mut)}
-.game.ash{border-color:#4a2a1c}.game.ash h3{color:var(--em)}
-.game.sea{border-color:#1f4a5a}.game.sea h3{color:#8fe6ff}
-.game.cat{border-color:#4a3f5e}.game.cat h3{color:#e6d6a8}
-.game.umb{border-color:#5a1f2a}.game.umb h3{color:#ff8a96}
-.game.void{border-color:#3a2a52}.game.void h3{color:#c8b4ff}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
-.tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:#ffffff0d;color:var(--mut);border:1px solid var(--line)}
-@media(max-width:820px){.games{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="juegos"><div class="wrap">
-  <h2 data-en="Six worlds, one game">Seis mundos, un solo juego</h2>
-  <p class="lead" data-en="Each world opens inside the same game: the Valley after defeating the Bautha Brotherhood, the Sea after the Ash Colossus, the Cathedral after the Abyssal Queen, the Threshold after the Cardinal of Silence and the Heart of the Void after the Architect of the Threshold.">Cada mundo se abre dentro del mismo juego: el Valle al vencer a La Hermandad Bautha, el Mar al vencer al Coloso de Ceniza, la Catedral al vencer a La Reina Abismal, el Umbral al vencer al Cardenal del Silencio y el Corazón del Vacío al vencer al Arquitecto del Umbral.</p>
-  <div class="games">
-    <article class="game">
-      <img src="img/verdugo.jpg" alt="Ivo frente al jefe El Verdugo en la plaza" data-en-alt="Ivo facing the Executioner boss in the square">
-      <div class="in">
-        <h3>IVO: The Hollow Crown</h3>
-        <p data-en="Vhaldria, a ruined kingdom. 34 rooms with secrets, shops and chests, and six bosses up to the Echo of the King.">Vhaldria, un reino destruido. 34 salas con secretos, tiendas y cofres, y seis jefes hasta llegar al Eco del Rey.</p>
-        <div class="tags"><span>El Verdugo de la Plaza</span><span>El Monumento</span><span>La Lámpara Ahogada</span><span>El Guardián Real</span><span>La Hermandad Bautha</span><span>El Eco del Rey</span></div>
+  <div class="portada-contenido">
+    <h1 id="titulo-portada" class="sr">IVO: The Hollow Crown</h1>
+    <img class="portada-logo" src="img/marca/ivo-logo-portada.webp" width="1100" height="978" fetchpriority="high"
+         alt="IVO: The Hollow Crown — corona medieval rota sobre las letras IVO" data-alt-en="IVO: The Hollow Crown — a broken medieval crown above the letters IVO">
+    <p class="lema">
+      <span lang="es"><span>Un reino olvidado.</span> <span>Una corona vacía.</span> <span>Una oscuridad que te eligió.</span></span>
+      <span lang="en"><span>A forgotten kingdom.</span> <span>An empty crown.</span> <span>A darkness that chose you.</span></span>
+    </p>
+    <div class="acciones">
+      <a class="btn btn-principal" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_portada">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+        <span class="pila"><span lang="es">Jugar gratis</span><span lang="en">Play free</span><small>Microsoft Store · Windows</small></span>
+      </a>
+      <a class="btn btn-sec" id="boton-video" href="https://www.youtube.com/@IVOTHEHOLLOWCROWN/videos" data-evento="clic_video_portada">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span class="pila"><span lang="es">Ver videos</span><span lang="en">Watch videos</span><small><span lang="es">Gameplay real en YouTube</span><span lang="en">Real gameplay on YouTube</span></small></span>
+      </a>
+    </div>
+    <p class="tambien"><span lang="es">¿Sin Windows? Juega gratis</span><span lang="en">No Windows? Play free</span> <a href="jugar/" data-evento="clic_jugar_navegador_portada"><span lang="es">en el navegador</span><span lang="en">in your browser</span></a> · <a href="https://mvazquez124.itch.io/ivo-the-hollow-crown" data-evento="clic_itchio_portada">itch.io</a> · <a href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518" data-evento="clic_gamejolt_portada">Game Jolt</a></p>
+    <ul class="cifras">
+      <li><b>6</b><span lang="es">mundos</span><span lang="en">worlds</span></li>
+      <li><b>186</b><span lang="es">salas</span><span lang="en">rooms</span></li>
+      <li><b>17</b><span lang="es">jefes</span><span lang="en">bosses</span></li>
+      <li><b>3</b><span lang="es">finales</span><span lang="en">endings</span></li>
+      <li><b>2</b><span lang="es">jugadores</span><span lang="en">players</span></li>
+    </ul>
+  </div>
+  <a class="bajar" href="#juego" aria-label="Bajar a El juego" data-aria-en="Scroll to The game"></a>
+</section>
+<svg class="goteo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h1440v14c-60 0-70 30-92 30s-20-24-60-24-38 40-70 40-26-34-74-34-60 18-110 18-46-26-90-26-40 12-80 12-50-22-96-22-38 28-70 28-40-30-88-30-56 20-100 20-52-16-96-16-44 30-80 30-30-26-74-26-52 14-92 14-36-24-82-24-50 24-90 24-46-26-86-26-44 18-74 18-28-12-36-12V0z"/></svg>
+
+<!-- =================== EL JUEGO =================== -->
+<section class="seccion" id="juego" aria-labelledby="t-juego">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">El juego</span><span lang="en">The game</span></p>
+      <h2 id="t-juego"><span lang="es">Un reino en ruinas te espera</span><span lang="en">A ruined kingdom awaits</span></h2>
+      <p class="entrada"><span lang="es">IVO: The Hollow Crown es un metroidvania 2D de acción y exploración, de fantasía oscura. Incluye dos juegos completos en uno: <em>IVO: The Hollow Crown</em> e <em>IVO II: El Valle de Ceniza</em>.</span><span lang="en">IVO: The Hollow Crown is a dark fantasy 2D action and exploration metroidvania. It includes two complete games in one: <em>IVO: The Hollow Crown</em> and <em>IVO II: The Ash Valley</em>.</span></p>
+    </header>
+
+    <div class="historia">
+      <div class="aparece">
+        <h3 class="subtitulo"><span lang="es">La historia</span><span lang="en">The story</span></h3>
+        <p><span lang="es">En una excursión del colegio, Ivo toma un sendero que nadie más ve. Bajo una roca oye algo que llora, mete la mano en la grieta… y cae en Vhaldria, un reino en ruinas donde nadie recuerda nada.</span><span lang="en">On a school trip, Ivo takes a path no one else sees. Under a rock he hears something crying, reaches into the crack… and falls into Vhaldria, a kingdom in ruins where nobody remembers anything.</span></p>
+        <p><span lang="es">Despierta con un líquido negro en las manos que le obedece, lo protege y a veces parece tener voluntad propia. Cada mundo que cruza esconde un trozo de la verdad: de dónde viene ese líquido y por qué lo eligió a él.</span><span lang="en">He wakes up with a black liquid on his hands that obeys him, protects him and sometimes seems to have a will of its own. Every world he crosses hides a piece of the truth: where that liquid comes from and why it chose him.</span></p>
+        <p><span lang="es">Al otro lado de la grieta, su mejor amigo Mac no ha dejado de buscarlo.</span><span lang="en">On the other side of the crack, his best friend Mac has not stopped looking for him.</span></p>
+        <p class="gancho"><span lang="es">Seis mundos. Una corona. Tres formas de terminarlo.</span><span lang="en">Six worlds. One crown. Three ways to end it.</span></p>
+      </div>
+      <figure class="aparece">
+        <img src="img/galeria/verdugo.webp" width="960" height="540" loading="lazy" alt="Ivo frente al Verdugo de la Plaza, en Vhaldria" data-alt-en="Ivo facing the Executioner of the Square, in Vhaldria">
+        <figcaption><span lang="es">Captura real: El Verdugo de la Plaza, en Vhaldria.</span><span lang="en">Real screenshot: the Executioner of the Square, in Vhaldria.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="subtitulo aparece"><span lang="es">Cómo se juega</span><span lang="en">How it plays</span></h3>
+    <ul class="rasgos">
+      <li class="rasgo grabado aparece"><img src="img/galeria/planeo-640.webp" width="640" height="360" loading="lazy" alt="Ivo planeando sobre el Valle de Ceniza" data-alt-en="Ivo gliding over the Ash Valley"><div class="cuerpo">
+        <h3><span lang="es">Exploración</span><span lang="en">Exploration</span></h3>
+        <p><span lang="es">Seis mundos y 186 salas conectadas, con mapa, atajos, tiendas y cofres. Cada habilidad nueva abre caminos que antes no podías cruzar.</span><span lang="en">Six worlds and 186 connected rooms, with a map, shortcuts, shops and chests. Every new ability opens paths you could not cross before.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/lanza-640.webp" width="640" height="360" loading="lazy" alt="Ivo peleando con la lanza contra un merodeador" data-alt-en="Ivo fighting a marauder with the spear"><div class="cuerpo">
+        <h3><span lang="es">Combate</span><span lang="en">Combat</span></h3>
+        <p><span lang="es">Ataque agachado, golpes hacia arriba y hacia abajo y golpe cargado. Agáchate para esquivar ataques altos y proyectiles.</span><span lang="en">Crouching attack, up and down strikes and a charged attack. Crouch to dodge high attacks and projectiles.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/heraldo-640.webp" width="640" height="360" loading="lazy" alt="Ivo esquivando orbes violetas en el Templo de las Primeras Voces" data-alt-en="Ivo dodging violet orbs in the Temple of the First Voices"><div class="cuerpo">
+        <h3><span lang="es">El líquido negro</span><span lang="en">The black liquid</span></h3>
+        <p><span lang="es">Le obedece y lo protege. De él nacen la Explosión, la Garra, el Manto, el Eco y el Escudo; en el Umbral reacciona solo en siete momentos, y en el Corazón del Vacío Ivo y el líquido actúan juntos.</span><span lang="en">It obeys and protects him. From it come the Burst, the Claw, the Mantle, the Echo and the Shield; in the Threshold it reacts on its own at seven moments, and in the Heart of the Void Ivo and the liquid act together.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/coral-640.webp" width="640" height="360" loading="lazy" alt="Ivo peleando en el Bosque de Coral" data-alt-en="Ivo fighting in the Coral Forest"><div class="cuerpo">
+        <h3><span lang="es">Nueve armas</span><span lang="en">Nine weapons</span></h3>
+        <p><span lang="es">Puños, lanza, estoque y arco; tridente, dagas, hacha y látigo en el Mar de Cristal; y el Incensario del Coro en la Catedral.</span><span lang="en">Fists, spear, rapier and bow; trident, daggers, axe and whip in the Crystal Sea; and the Choir Censer in the Cathedral.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/umbral-640.webp" width="640" height="360" loading="lazy" alt="Ivo entre cristales rojos en el Umbral Carmesí" data-alt-en="Ivo among red crystals in the Crimson Threshold"><div class="cuerpo">
+        <h3><span lang="es">Habilidades</span><span lang="en">Abilities</span></h3>
+        <p><span lang="es">Dash, Impulso, Agarre, Sombra, Descenso y Resonancia; Nado Abismal, Tránsito Umbrío, Anclaje Carmesí y el Dominio del Vacío.</span><span lang="en">Dash, Surge, Grip, Shadow, Descent and Resonance; Abyssal Swim, Umbral Transit, Crimson Anchor and Void Dominion.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/refugio_testigo-640.webp" width="640" height="360" loading="lazy" alt="El Refugio del Último Testigo, con su hoguera blanca" data-alt-en="The Refuge of the Last Witness, with its white fire"><div class="cuerpo">
+        <h3><span lang="es">Progresión</span><span lang="en">Progression</span></h3>
+        <p><span lang="es">Cada mundo tiene su refugio, su tienda y su moneda: perlas negras, bronce de campana, esquirlas carmesí. Mejora a Ivo y guarda en 3 ranuras.</span><span lang="en">Every world has its refuge, its shop and its currency: black pearls, bell bronze, crimson shards. Upgrade Ivo and save in 3 slots.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/biblioteca_origen-640.webp" width="640" height="360" loading="lazy" alt="Estanterías gigantes de la Biblioteca del Origen" data-alt-en="Giant shelves of the Library of the Origin"><div class="cuerpo">
+        <h3><span lang="es">Secretos</span><span lang="en">Secrets</span></h3>
+        <p><span lang="es">Los capítulos 3 a 6 esconden 3 salas secretas cada uno, y tres jefes solo aparecen para quien explora. Si te atoras, pulsa H y el juego te da una pista.</span><span lang="en">Chapters 3 to 6 hide 3 secret rooms each, and three bosses only appear to those who explore. If you get stuck, press H and the game gives you a hint.</span></p></div></li>
+      <li class="rasgo grabado aparece"><img src="img/galeria/reina-640.webp" width="640" height="360" loading="lazy" alt="Ivo frente a La Reina Abismal" data-alt-en="Ivo facing the Abyssal Queen"><div class="cuerpo">
+        <h3><span lang="es">Enemigos y jefes</span><span lang="en">Enemies and bosses</span></h3>
+        <p><span lang="es">17 jefes, del Verdugo de la Plaza a La Voluntad Primordial, y en los capítulos 3 a 6, ocho tipos de enemigos nuevos por mundo.</span><span lang="en">17 bosses, from the Executioner of the Square to the Primordial Will, and in chapters 3 to 6, eight new enemy types per world.</span></p></div></li>
+    </ul>
+
+    <ul class="ademas aparece">
+      <li><span lang="es">3 finales</span><span lang="en">3 endings</span></li>
+      <li><span lang="es">Cooperativo local: Ivo y Silas</span><span lang="en">Local co-op: Ivo and Silas</span></li>
+      <li><span lang="es">Pistas «¿Qué hago ahora?»</span><span lang="en">“What now?” hints</span></li>
+      <li><span lang="es">Teclado o mando Xbox / PlayStation</span><span lang="en">Keyboard or Xbox / PlayStation controller</span></li>
+      <li><span lang="es">Botones personalizables</span><span lang="en">Customizable buttons</span></li>
+      <li><span lang="es">3 partidas guardadas</span><span lang="en">3 save slots</span></li>
+      <li><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></li>
+      <li><span lang="es">Celular y tablet con botones táctiles</span><span lang="en">Phone and tablet with touch buttons</span></li>
+      <li><span lang="es">Pasar partida entre dispositivos</span><span lang="en">Transfer saves between devices</span></li>
+      <li><span lang="es">8 sueños de Mac</span><span lang="en">8 dreams of Mac</span></li>
+    </ul>
+
+    <div class="como-jugar" id="jugar">
+      <div class="aparece">
+        <h3><span lang="es">Empieza a jugar</span><span lang="en">Start playing</span></h3>
+        <ol class="pasos">
+          <li><span><span lang="es">En <b>Windows 10 u 11</b>, instálalo gratis desde <a href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_pasos">Microsoft Store</a> y juega sin navegador.</span><span lang="en">On <b>Windows 10 or 11</b>, install it free from <a href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_pasos">Microsoft Store</a> and play without a browser.</span></span></li>
+          <li><span><span lang="es">En cualquier computadora, celular o tablet, pulsa <b>Jugar en el navegador</b>: se abre sin instalar nada.</span><span lang="en">On any computer, phone or tablet, press <b>Play in the browser</b>: it opens with nothing to install.</span></span></li>
+          <li><span><span lang="es">Si quieres jugar con mando, conéctalo antes de abrir el juego.</span><span lang="en">If you want to play with a controller, connect it before opening the game.</span></span></li>
+          <li><span><span lang="es">¿Con un amigo? El <b>cooperativo local</b> es para dos jugadores en la misma computadora: actívalo en Opciones.</span><span lang="en">With a friend? <b>Local co-op</b> is for two players on the same computer: turn it on in Options.</span></span></li>
+          <li><span><span lang="es">En <b>celular o tablet</b>, pon la pantalla en horizontal y usa los botones de la pantalla.</span><span lang="en">On a <b>phone or tablet</b>, turn the screen sideways and use the on-screen buttons.</span></span></li>
+          <li><span><span lang="es">¿Cambias de dispositivo? En el menú usa <b>Pasar partida</b>: copia el código en uno y pégalo en el otro.</span><span lang="en">Switching devices? In the menu use <b>Transfer save</b>: copy the code on one and paste it on the other.</span></span></li>
+        </ol>
+        <div class="descargas">
+          <a class="btn btn-principal" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_jugar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Microsoft Store</a>
+          <a class="btn btn-sec" href="jugar/" data-evento="clic_jugar_navegador"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span lang="es">Jugar en el navegador</span><span lang="en">Play in the browser</span></a>
+        </div>
+      </div>
+      <div class="ficha-req grabado aparece">
+        <h3><span lang="es">Qué necesitas</span><span lang="en">What you need</span></h3>
+        <dl class="req">
+          <dt><span lang="es">Dispositivo</span><span lang="en">Device</span></dt><dd><span lang="es">Computadora, celular o tablet; en Windows también como app de Microsoft Store (no hay versión de consola)</span><span lang="en">Computer, phone or tablet; on Windows also as a Microsoft Store app (there is no console version)</span></dd>
+          <dt><span lang="es">Navegador</span><span lang="en">Browser</span></dt><dd><span lang="es">Chrome, Edge o Firefox actualizado</span><span lang="en">Up-to-date Chrome, Edge or Firefox</span></dd>
+          <dt><span lang="es">Controles</span><span lang="en">Controls</span></dt><dd><span lang="es">Teclado, mando de Xbox o PlayStation, o botones táctiles en pantalla</span><span lang="en">Keyboard, Xbox or PlayStation controller, or on-screen touch buttons</span></dd>
+          <dt><span lang="es">Precio</span><span lang="en">Price</span></dt><dd><span lang="es">Gratis, sin anuncios ni compras</span><span lang="en">Free, no ads and no purchases</span></dd>
+        </dl>
+        <h4 class="sr"><span lang="es">Otras tiendas</span><span lang="en">Other stores</span></h4>
+        <div class="descargas">
+          <a class="btn btn-sec btn-chico" href="https://mvazquez124.itch.io/ivo-the-hollow-crown" data-evento="clic_itchio">itch.io</a>
+          <a class="btn btn-sec btn-chico" href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518" data-evento="clic_gamejolt">Game Jolt</a>
+          <a class="btn btn-sec btn-chico" href="https://www.indiedb.com/games/ivo-the-hollow-crown" data-evento="clic_indiedb">IndieDB</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MUNDOS =================== -->
+<section class="seccion oscura" id="mundos" aria-labelledby="t-mundos">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Mundos</span><span lang="en">Worlds</span></p>
+      <h2 id="t-mundos"><span lang="es">Seis mundos, un solo viaje</span><span lang="en">Six worlds, one journey</span></h2>
+      <p class="entrada"><span lang="es">Cada mundo se abre dentro del mismo juego al vencer al jefe del anterior. Elige uno para conocerlo.</span><span lang="en">Each world opens inside the same game when you defeat the previous one's boss. Choose one to explore it.</span></p>
+    </header>
+
+    <ul class="mundos-lista aparece" role="tablist" aria-label="Mundos de IVO" data-aria-en="Worlds of IVO">
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m1" aria-controls="m1" aria-selected="true"><img src="img/galeria/coop-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">I</span><span class="nombre">Vhaldria</span></span></button></li>
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m2" aria-controls="m2" aria-selected="false" tabindex="-1"><img src="img/galeria/valle-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">II</span><span class="nombre"><span lang="es">El Valle de Ceniza</span><span lang="en">The Ash Valley</span></span></span></button></li>
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m3" aria-controls="m3" aria-selected="false" tabindex="-1"><img src="img/galeria/mar_ruinas-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">III</span><span class="nombre"><span lang="es">El Mar de Cristal</span><span lang="en">The Crystal Sea</span></span></span></button></li>
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m4" aria-controls="m4" aria-selected="false" tabindex="-1"><img src="img/galeria/vitrales-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">IV</span><span class="nombre"><span lang="es">La Catedral del Silencio</span><span lang="en">The Cathedral of Silence</span></span></span></button></li>
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m5" aria-controls="m5" aria-selected="false" tabindex="-1"><img src="img/galeria/torre_invertida-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">V</span><span class="nombre"><span lang="es">El Umbral Carmesí</span><span lang="en">The Crimson Threshold</span></span></span></button></li>
+      <li role="presentation"><button class="mundo-tab" role="tab" id="tab-m6" aria-controls="m6" aria-selected="false" tabindex="-1"><img src="img/galeria/vestigio_umbral-640.webp" width="640" height="360" loading="lazy" alt=""><span class="rotulo"><span class="num">VI</span><span class="nombre"><span lang="es">El Corazón del Vacío</span><span lang="en">The Heart of the Void</span></span></span></button></li>
+    </ul>
+
+    <article class="mundo-panel grabado" role="tabpanel" id="m1" aria-labelledby="tab-m1" tabindex="0">
+      <figure class="imagen"><img src="img/galeria/coop.webp" width="960" height="540" loading="lazy" alt="Ivo y Silas en las calles de Vhaldria" data-alt-en="Ivo and Silas on the streets of Vhaldria"></figure>
+      <div class="texto">
+        <h3>Vhaldria</h3>
+        <span class="sub"><span lang="es">IVO: The Hollow Crown · un reino destruido</span><span lang="en">IVO: The Hollow Crown · a destroyed kingdom</span></span>
+        <p class="desc"><span lang="es">El reino donde cae Ivo: una ciudad olvidada en ruinas, con su Plaza, el Distrito Hundido, archivos enterrados y el Refugio de los Últimos, lo que queda de los que se alzaron contra el Rey.</span><span lang="en">The kingdom where Ivo falls: a forgotten city in ruins, with its Square, the Sunken District, buried archives and the Refuge of the Last, what remains of those who rose against the King.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p>34</p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p>Nera, Odin, Edran, <span lang="es">el Prisionero</span><span lang="en">the Prisoner</span>, Brann, Maela, Corvina</p></div>
+          <div><h4><span lang="es">Habilidades</span><span lang="en">Abilities</span></h4><p><span lang="es">Explosión de líquido negro, Garra, Manto, Eco, Escudo y Dash</span><span lang="en">Black Liquid Burst, Claw, Mantle, Echo, Shield and Dash</span></p></div>
+          <div><h4><span lang="es">Armas</span><span lang="en">Weapons</span></h4><p><span lang="es">Puños, lanza, estoque y arco</span><span lang="en">Fists, spear, rapier and bow</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">El Verdugo de la Plaza, El Monumento, La Lámpara Ahogada, El Guardián Real, La Hermandad Bautha y El Eco del Rey (jefe final)</span><span lang="en">The Executioner of the Square, The Monument, The Drowned Lamp, The Royal Guardian, The Bautha Brotherhood and The Echo of the King (final boss)</span></p></div>
+        </div>
       </div>
     </article>
-    <article class="game ash">
-      <img src="img/valle.jpg" alt="Entrada al Valle de Ceniza en IVO II" data-en-alt="Entrance to the Ash Valley in IVO II">
-      <div class="in">
-        <h3 data-en="IVO II: The Ash Valley">IVO II: El Valle de Ceniza</h3>
-        <p data-en="30 new rooms, the Refuge of the Exiles and nine characters. Learn Surge, Grip, Shadow, Descent and Resonance.">30 salas nuevas, el Refugio de los Exiliados y nueve personajes. Aprende Impulso, Agarre, Sombra, Descenso y Resonancia.</p>
-        <div class="tags"><span>La Viuda de las Brasas</span><span>El Coloso de Ceniza</span><span>Kael</span><span>Bruna</span><span>Thoren</span><span>Mirael</span></div>
+    <article class="mundo-panel grabado" role="tabpanel" id="m2" aria-labelledby="tab-m2" tabindex="0" hidden>
+      <figure class="imagen"><img src="img/galeria/valle.webp" width="960" height="540" loading="lazy" alt="Entrada al Valle de Ceniza" data-alt-en="Entrance to the Ash Valley"></figure>
+      <div class="texto">
+        <h3><span lang="es">El Valle de Ceniza</span><span lang="en">The Ash Valley</span></h3>
+        <span class="sub"><span lang="es">IVO II · se abre al vencer a La Hermandad Bautha</span><span lang="en">IVO II · opens after defeating the Bautha Brotherhood</span></span>
+        <p class="desc"><span lang="es">Un valle de ceniza y máquinas donde viven los que el valle no quiso tragar. En el Refugio de los Exiliados, Ivo conoce a nueve personajes y aprende a moverse como nunca.</span><span lang="en">A valley of ash and machines, home to those the valley would not swallow. In the Refuge of the Exiles, Ivo meets nine characters and learns to move like never before.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p>30</p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p>Kael, Bruna, Thoren, Mirael, Inés, Odo, Saúl, Varga, Lío</p></div>
+          <div class="ancho"><h4><span lang="es">Habilidades nuevas</span><span lang="en">New abilities</span></h4><p><span lang="es">Impulso (doble salto), Agarre (trepar paredes de mineral), Sombra (atravesar velos), Descenso (planear) y Resonancia (activar piedras y aturdir máquinas)</span><span lang="en">Surge (double jump), Grip (climb mineral walls), Shadow (pass through veils), Descent (glide) and Resonance (activate stones and stun machines)</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">La Viuda de las Brasas (opcional) y El Coloso de Ceniza (jefe final)</span><span lang="en">The Ember Widow (optional) and The Ash Colossus (final boss)</span></p></div>
+        </div>
       </div>
     </article>
-    <article class="game sea">
-      <img src="img/mar_ruinas.jpg" alt="Ivo nadando entre las Ruinas Sumergidas del Mar de Cristal" data-en-alt="Ivo swimming through the Sunken Ruins of the Sea of Glass" loading="lazy">
-      <div class="in">
-        <h3 data-en="Chapter 3: The Sea of Glass">Capítulo 3: El Mar de Cristal</h3>
-        <p data-en="31 underwater rooms (3 secret) among coral, glass and sunken ruins. Swim with the Abyssal Swim, collect pearls and use four new weapons: Tide Trident, Abyssal Daggers, Coral Axe and Nacre Whip.">31 salas bajo el agua (3 secretas) entre coral, cristal y ruinas hundidas. Nada con el Nado Abismal, junta perlas y usa cuatro armas nuevas: Tridente de Mareas, Dagas Abisales, Hacha de Coral y Látigo de Nácar.</p>
-        <div class="tags"><span>La Reina Abismal</span><span data-en="The Sleeping Leviathan (secret)">El Leviatán Dormido (secreto)</span><span>Neris</span><span>Orel</span><span>Salia</span><span>Varek</span></div>
+    <article class="mundo-panel grabado" role="tabpanel" id="m3" aria-labelledby="tab-m3" tabindex="0" hidden>
+      <figure class="imagen"><img src="img/galeria/mar_ruinas.webp" width="1280" height="720" loading="lazy" alt="Ivo nadando entre las Ruinas Sumergidas del Mar de Cristal" data-alt-en="Ivo swimming through the Sunken Ruins of the Crystal Sea"></figure>
+      <div class="texto">
+        <h3><span lang="es">El Mar de Cristal</span><span lang="en">The Crystal Sea</span></h3>
+        <span class="sub"><span lang="es">Capítulo 3 · se abre en la Grieta del Lago tras vencer al Coloso</span><span lang="en">Chapter 3 · opens at the Lake Crack after defeating the Colossus</span></span>
+        <p class="desc"><span lang="es">Un mar subterráneo con una ciudad hundida, entre coral, nácar y cristal. Nada en cualquier dirección, cruza corrientes y junta perlas negras.</span><span lang="en">An underground sea with a sunken city, among coral, nacre and glass. Swim in any direction, cross currents and collect black pearls.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p><span lang="es">31 (3 secretas)</span><span lang="en">31 (3 secret)</span></p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p>Neris, Orel, Salia, Varek</p></div>
+          <div><h4><span lang="es">Habilidades nuevas</span><span lang="en">New abilities</span></h4><p><span lang="es">Nado Abismal, Impulso Submarino y Dominio de las Corrientes</span><span lang="en">Abyssal Swim, Undertow Surge and Current Mastery</span></p></div>
+          <div><h4><span lang="es">Armas nuevas</span><span lang="en">New weapons</span></h4><p><span lang="es">Tridente de Mareas, Dagas Abisales, Hacha de Coral y Látigo de Nácar</span><span lang="en">Tide Trident, Abyssal Daggers, Coral Axe and Nacre Whip</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">La Reina Abismal (jefa del mundo) y un jefe secreto opcional</span><span lang="en">The Abyssal Queen (world boss) and an optional secret boss</span></p></div>
+        </div>
       </div>
     </article>
-    <article class="game cat">
-      <img src="img/vitrales.jpg" alt="Ivo en la Galería de los Vitrales de la Catedral del Silencio" data-en-alt="Ivo in the Gallery of Stained Glass of the Cathedral of Silence" loading="lazy">
-      <div class="in">
-        <h3 data-en="Chapter 4: The Cathedral of Silence">Capítulo 4: La Catedral del Silencio</h3>
-        <p data-en="30 gothic rooms (3 secret) with bells, stained glass, libraries and crypts. Pass through barriers with the Umbral Transit, upgrade it with Deep Umbra and Absolute Umbra, and fight with the Choir Censer.">30 salas góticas (3 secretas) con campanas, vitrales, bibliotecas y criptas. Atraviesa barreras con el Tránsito Umbrío, mejóralo con la Umbra Profunda y la Umbra Absoluta, y pelea con el Incensario del Coro.</p>
-        <div class="tags"><span>El Cardenal del Silencio</span><span data-en="The Choir of the Forgotten (secret)">El Coro de los Olvidados (secreto)</span><span>Elian</span><span>Seris</span><span>Doran</span><span>Nyra</span></div>
+    <article class="mundo-panel grabado" role="tabpanel" id="m4" aria-labelledby="tab-m4" tabindex="0" hidden>
+      <figure class="imagen"><img src="img/galeria/vitrales.webp" width="1280" height="720" loading="lazy" alt="Ivo en la Galería de los Vitrales de la Catedral del Silencio" data-alt-en="Ivo in the Gallery of Windows of the Cathedral of Silence"></figure>
+      <div class="texto">
+        <h3><span lang="es">La Catedral del Silencio</span><span lang="en">The Cathedral of Silence</span></h3>
+        <span class="sub"><span lang="es">Capítulo 4 · la corriente de la Torre de las Corrientes lleva hasta ella</span><span lang="en">Chapter 4 · the current of the Tower of Currents leads there</span></span>
+        <p class="desc"><span lang="es">Una catedral gigantesca donde el sonido desaparece: campanas, vitrales, bibliotecas y criptas. Atraviesa barreras umbrías y paga con bronce de campana.</span><span lang="en">A gigantic cathedral where sound disappears: bells, stained glass, libraries and crypts. Pass through umbral barriers and pay with bell bronze.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p><span lang="es">30 (3 secretas)</span><span lang="en">30 (3 secret)</span></p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p>Elian, Seris, Doran, Nyra</p></div>
+          <div><h4><span lang="es">Habilidades nuevas</span><span lang="en">New abilities</span></h4><p><span lang="es">Tránsito Umbrío, Umbra Profunda y Umbra Absoluta</span><span lang="en">Umbral Transit, Deep Umbra and Absolute Umbra</span></p></div>
+          <div><h4><span lang="es">Arma nueva</span><span lang="en">New weapon</span></h4><p><span lang="es">Incensario del Coro</span><span lang="en">Choir Censer</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">El Cardenal del Silencio (jefe del mundo) y un jefe secreto opcional</span><span lang="en">The Cardinal of Silence (world boss) and an optional secret boss</span></p></div>
+        </div>
       </div>
     </article>
-    <article class="game umb">
-      <img src="img/umbral.jpg" alt="Ivo en la Llanura de Cristal del Umbral Carmesí, entre cristales rojos y rocas flotantes" data-en-alt="Ivo on the Glass Plain of the Crimson Threshold, among red crystals and floating rocks" loading="lazy">
-      <div class="in">
-        <h3 data-en="Chapter 5: The Crimson Threshold">Capítulo 5: El Umbral Carmesí</h3>
-        <p data-en="31 rooms (3 secret) of red crystal, floating rocks, doors without walls and upside-down towers. The black liquid becomes a hook with the Crimson Anchor: swing and launch yourself from crystal to crystal.">31 salas (3 secretas) de cristal rojo, rocas flotantes, puertas sin muros y torres al revés. El líquido negro se vuelve un gancho con el Anclaje Carmesí: balancéate e impúlsate de cristal en cristal.</p>
-        <div class="tags"><span>El Arquitecto del Umbral</span><span data-en="The Fragment Devourer (secret)">El Devorador de Fragmentos (secreto)</span><span>Arven</span><span>Lyss</span><span>Korven</span><span>Eira</span></div>
+    <article class="mundo-panel grabado" role="tabpanel" id="m5" aria-labelledby="tab-m5" tabindex="0" hidden>
+      <figure class="imagen"><img src="img/galeria/umbral.webp" width="960" height="540" loading="lazy" alt="Ivo en la Llanura de Cristal del Umbral Carmesí" data-alt-en="Ivo on the Plain of Glass of the Crimson Threshold"></figure>
+      <div class="texto">
+        <h3><span lang="es">El Umbral Carmesí</span><span lang="en">The Crimson Threshold</span></h3>
+        <span class="sub"><span lang="es">Capítulo 5 · se abre en la grieta roja de la Cámara del Silencio</span><span lang="en">Chapter 5 · opens at the red crack of the Chamber of Silence</span></span>
+        <p class="desc"><span lang="es">Cristal rojo, rocas flotantes, puertas sin muros y torres al revés. El líquido negro se vuelve un gancho: balancéate e impúlsate de cristal en cristal. Aquí reacciona por sí solo en siete momentos de la historia.</span><span lang="en">Red crystal, floating rocks, doors without walls and upside-down towers. The black liquid becomes a hook: swing and launch yourself from crystal to crystal. Here it reacts on its own at seven moments of the story.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p><span lang="es">31 (3 secretas)</span><span lang="en">31 (3 secret)</span></p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p><span lang="es">Arven (cartógrafo), Lyss (guardiana), Korven (comerciante), Eira (investigadora)</span><span lang="en">Arven (cartographer), Lyss (guardian), Korven (merchant), Eira (researcher)</span></p></div>
+          <div class="ancho"><h4><span lang="es">Habilidades nuevas</span><span lang="en">New abilities</span></h4><p><span lang="es">Anclaje Carmesí, Balanceo Carmesí e Impulso Carmesí</span><span lang="en">Crimson Anchor, Crimson Swing and Crimson Surge</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">El Arquitecto del Umbral (jefe principal) y un jefe secreto</span><span lang="en">The Architect of the Threshold (main boss) and a secret boss</span></p></div>
+        </div>
       </div>
     </article>
-    <article class="game void">
-      <img src="img/voluntad.jpg" alt="Ivo frente a La Voluntad Primordial en el Corazón del Vacío" data-en-alt="Ivo facing the Primordial Will in the Heart of the Void" loading="lazy">
-      <div class="in">
-        <h3 data-en="Chapter 6: The Heart of the Void">Capítulo 6: El Corazón del Vacío</h3>
-        <p data-en="New. The last world of IVO II: 30 rooms (3 secret) in the place where the black liquid was born. Master the Void, gather the six fundamental memories and face the Primordial Will in a five-phase battle. Your decision chooses one of three endings.">Nuevo. El último mundo de IVO II: 30 salas (3 secretas) en el lugar donde nació el líquido negro. Domina el Vacío, junta los seis recuerdos fundamentales y enfrenta a La Voluntad Primordial en un combate de cinco fases. Tu decisión elige uno de tres finales.</p>
-        <div class="tags"><span>El Eco Primordial</span><span>El Heraldo de las Primeras Voces</span><span>La Voluntad Primordial</span><span>Aeron</span><span>Vaela</span><span>Orun</span><span>Nex</span></div>
+    <article class="mundo-panel grabado" role="tabpanel" id="m6" aria-labelledby="tab-m6" tabindex="0" hidden>
+      <figure class="imagen"><img src="img/galeria/vestigio_umbral.webp" width="1280" height="720" loading="lazy" alt="Cristales dorados de anclaje sobre un abismo en el Vestigio del Umbral" data-alt-en="Golden anchor crystals over an abyss in the Vestige of the Threshold"></figure>
+      <div class="texto">
+        <h3><span lang="es">El Corazón del Vacío</span><span lang="en">The Heart of the Void</span></h3>
+        <span class="sub"><span lang="es">Capítulo 6 · el último mundo de IVO II, tras la Última Puerta</span><span lang="en">Chapter 6 · the last world of IVO II, beyond the Last Door</span></span>
+        <p class="desc"><span lang="es">El lugar donde nació el líquido negro, anterior a todos los mundos. Junta los seis recuerdos fundamentales, uno por cada mundo, y toma la decisión que elige uno de los tres finales.</span><span lang="en">The place where the black liquid was born, older than every world. Gather the six fundamental memories, one for each world, and make the decision that chooses one of the three endings.</span></p>
+        <div class="datos">
+          <div><h4><span lang="es">Salas</span><span lang="en">Rooms</span></h4><p><span lang="es">30 (3 secretas)</span><span lang="en">30 (3 secret)</span></p></div>
+          <div><h4><span lang="es">Personajes</span><span lang="en">Characters</span></h4><p>Aeron, Vaela, Orun, Nex</p></div>
+          <div class="ancho"><h4><span lang="es">Lugares</span><span lang="en">Places</span></h4><p><span lang="es">Refugio del Último Testigo, Jardín de las Sombras, Biblioteca del Origen, Ciudad Sin Nombre, Puente de la Eternidad, Templo de las Primeras Voces</span><span lang="en">Refuge of the Last Witness, Garden of Shadows, Library of the Origin, Nameless City, Bridge of Eternity, Temple of the First Voices</span></p></div>
+          <div class="ancho"><h4><span lang="es">Habilidades nuevas</span><span lang="en">New abilities</span></h4><p><span lang="es">Dominio del Vacío: Resonancia, Absorción y Origen, con el Pulso del Vacío</span><span lang="en">Void Dominion: Resonance, Absorption and Origin, with the Void Pulse</span></p></div>
+          <div class="ancho"><h4><span lang="es">Jefes</span><span lang="en">Bosses</span></h4><p><span lang="es">El Eco Primordial, El Heraldo de las Primeras Voces y La Voluntad Primordial (jefe final de IVO II, cinco fases)</span><span lang="en">The Primordial Echo, The Herald of the First Voices and The Primordial Will (final boss of IVO II, five phases)</span></p></div>
+        </div>
       </div>
     </article>
   </div>
-</div></section>
+</section>
 
-<style>
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px}
-.gal figure{flex:0 0 min(520px,82%);scroll-snap-align:start;margin:0}
-.gal img{border-radius:14px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
-.gal figcaption{font-size:14px;color:var(--mut);margin-top:8px}
-.galbar{display:flex;gap:10px;margin-top:14px}
-.galbar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
-.galbar button:hover{border-color:var(--vi)}
-.galbar button:focus-visible,.gal:focus-visible{outline:3px solid var(--vi);outline-offset:3px}
-</style>
-<section class="band" id="galeria" style="background:var(--bg2)"><div class="wrap">
-  <h2 data-en="See it in action">Así se ve</h2>
-  <p class="lead" data-en="Real screenshots from the game.">Capturas reales del juego.</p>
-  <div class="gal" id="gal">
-    <figure><img src="img/voluntad.jpg" alt="La Voluntad Primordial con su corona hueca en el Corazón del Vacío" data-en-alt="The Primordial Will with its hollow crown in the Heart of the Void" loading="lazy"><figcaption data-en="The Primordial Will, final boss of IVO II">La Voluntad Primordial, jefe final de IVO II</figcaption></figure>
-    <figure><img src="img/voluntad_mundos.jpg" alt="La arena final se tiñe con el color de la Fortaleza durante la fase de los mundos" data-en-alt="The final arena takes on the Fortress's colour during the phase of the worlds" loading="lazy"><figcaption data-en="Phase III: the Memory of the Worlds">Fase III: la Memoria de los Mundos</figcaption></figure>
-    <figure><img src="img/heraldo.jpg" alt="Ivo esquivando orbes violetas frente al órgano del Templo de las Primeras Voces" data-en-alt="Ivo dodging violet orbs in front of the organ of the Temple of the First Voices" loading="lazy"><figcaption data-en="The Herald of the First Voices">El Heraldo de las Primeras Voces</figcaption></figure>
-    <figure><img src="img/vestigio_umbral.jpg" alt="Cristales dorados de anclaje sobre un abismo en el Vestigio del Umbral" data-en-alt="Golden anchor crystals over an abyss in the Vestige of the Threshold" loading="lazy"><figcaption data-en="The Vestige of the Threshold, in the Heart of the Void">El Vestigio del Umbral, en el Corazón del Vacío</figcaption></figure>
-    <figure><img src="img/refugio_testigo.jpg" alt="El Refugio del Último Testigo" data-en-alt="The Refuge of the Last Witness" loading="lazy"><figcaption data-en="The Refuge of the Last Witness">El Refugio del Último Testigo</figcaption></figure>
-    <figure><img src="img/biblioteca_origen.jpg" alt="Estanterías gigantes de la Biblioteca del Origen" data-en-alt="Giant shelves of the Library of the Origin" loading="lazy"><figcaption data-en="The Library of the Origin">La Biblioteca del Origen</figcaption></figure>
-    <figure><img src="img/coop.jpg" alt="Ivo y Silas juntos en las calles de Vhaldria" data-en-alt="Ivo and Silas together on the streets of Vhaldria" loading="lazy"><figcaption data-en="Ivo and Silas in Vhaldria, in local co-op">Ivo y Silas en Vhaldria, en cooperativo local</figcaption></figure>
-    <figure><img src="img/lanza.jpg" alt="Ivo peleando con la lanza contra un merodeador" data-en-alt="Ivo fighting a marauder with the spear" loading="lazy"><figcaption data-en="Spear combat">Combate con lanza</figcaption></figure>
-    <figure><img src="img/coloso.jpg" alt="El Coloso de Ceniza, una máquina gigante con taladro" data-en-alt="The Ash Colossus, a giant machine with a drill" loading="lazy"><figcaption data-en="The Ash Colossus">El Coloso de Ceniza</figcaption></figure>
-    <figure><img src="img/reina.jpg" alt="Ivo frente a La Reina Abismal, una reina de cristal gigante" data-en-alt="Ivo facing the Abyssal Queen, a giant glass queen" loading="lazy"><figcaption data-en="The Abyssal Queen, boss of the Sea of Glass">La Reina Abismal, jefa del Mar de Cristal</figcaption></figure>
-    <figure><img src="img/coral.jpg" alt="Ivo peleando en el Bosque de Coral" data-en-alt="Ivo fighting in the Coral Forest" loading="lazy"><figcaption data-en="Fighting in the Coral Forest">Combate en el Bosque de Coral</figcaption></figure>
-    <figure><img src="img/cardenal.jpg" alt="La Cámara del Silencio con un órgano gigante" data-en-alt="The Chamber of Silence with a giant organ" loading="lazy"><figcaption data-en="The Cardinal of Silence, boss of the Cathedral">El Cardenal del Silencio, jefe de la Catedral</figcaption></figure>
-    <figure><img src="img/umbral.jpg" alt="Ivo entre cristales rojos en el Umbral Carmesí" data-en-alt="Ivo among red crystals in the Crimson Threshold" loading="lazy"><figcaption data-en="The Glass Plain, in the Crimson Threshold">La Llanura de Cristal, en el Umbral Carmesí</figcaption></figure>
-    <figure><img src="img/torre_invertida.jpg" alt="La Torre Invertida del Umbral Carmesí, con enemigos colgando del techo" data-en-alt="The Inverted Tower of the Crimson Threshold, with enemies hanging from the ceiling" loading="lazy"><figcaption data-en="The Inverted Tower">La Torre Invertida</figcaption></figure>
-    <figure><img src="img/planeo.jpg" alt="Ivo planeando sobre el valle con la habilidad Descenso" data-en-alt="Ivo gliding over the valley with the Descent ability" loading="lazy"><figcaption data-en="Gliding with Descent">Planeando con Descenso</figcaption></figure>
-    <figure><img src="img/verdugo.jpg" alt="El Verdugo en la plaza" data-en-alt="The Executioner in the square" loading="lazy"><figcaption data-en="The Executioner of the Square">El Verdugo de la Plaza</figcaption></figure>
+<!-- =================== PERSONAJES Y JEFES =================== -->
+<section class="seccion" id="personajes" aria-labelledby="t-personajes">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Personajes</span><span lang="en">Characters</span></p>
+      <h2 id="t-personajes"><span lang="es">Quienes quedan en pie</span><span lang="en">Those still standing</span></h2>
+      <p class="entrada"><span lang="es">Retratos originales del juego. Pulsa cualquiera para ver su ficha, sin spoilers.</span><span lang="en">Original portraits from the game. Press any of them to see their profile, spoiler-free.</span></p>
+    </header>
+
+    <ul class="retratos">
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="ivo"><img src="img/personajes/ivo.webp" width="320" height="320" loading="lazy" alt="Retrato de Ivo" data-alt-en="Portrait of Ivo"><span class="pie"><span class="n">Ivo</span><span class="r"><span lang="es">Protagonista</span><span lang="en">Protagonist</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="silas"><img src="img/personajes/silas.webp" width="320" height="320" loading="lazy" alt="Retrato de Silas" data-alt-en="Portrait of Silas"><span class="pie"><span class="n">Silas</span><span class="r"><span lang="es">Jugador 2 · cooperativo</span><span lang="en">Player 2 · co-op</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="mac"><img src="img/personajes/mac.webp" width="320" height="320" loading="lazy" alt="Retrato de Mac" data-alt-en="Portrait of Mac"><span class="pie"><span class="n">Mac</span><span class="r"><span lang="es">El mejor amigo de Ivo</span><span lang="en">Ivo's best friend</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="nera"><img src="img/personajes/nera.webp" width="320" height="320" loading="lazy" alt="Retrato de Nera" data-alt-en="Portrait of Nera"><span class="pie"><span class="n">Nera</span><span class="r">Vhaldria</span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="odin"><img src="img/personajes/odin.webp" width="320" height="320" loading="lazy" alt="Retrato de Odin" data-alt-en="Portrait of Odin"><span class="pie"><span class="n">Odin</span><span class="r"><span lang="es">Refugio de los Últimos</span><span lang="en">Refuge of the Last</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="edran"><img src="img/personajes/edran.webp" width="320" height="320" loading="lazy" alt="Retrato de Edran" data-alt-en="Portrait of Edran"><span class="pie"><span class="n">Edran</span><span class="r"><span lang="es">Guardián de un archivo</span><span lang="en">Keeper of an archive</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="prisionero"><img src="img/personajes/prisionero.webp" width="320" height="320" loading="lazy" alt="Retrato del Prisionero" data-alt-en="Portrait of the Prisoner"><span class="pie"><span class="n"><span lang="es">El Prisionero</span><span lang="en">The Prisoner</span></span><span class="r">Vhaldria</span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="brann"><img src="img/personajes/brann.webp" width="320" height="320" loading="lazy" alt="Retrato de Brann" data-alt-en="Portrait of Brann"><span class="pie"><span class="n">Brann</span><span class="r"><span lang="es">Forja</span><span lang="en">Forge</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="maela"><img src="img/personajes/maela.webp" width="320" height="320" loading="lazy" alt="Retrato de Maela" data-alt-en="Portrait of Maela"><span class="pie"><span class="n">Maela</span><span class="r"><span lang="es">Remedios</span><span lang="en">Remedies</span></span></span></button></li>
+      <li class="aparece"><button class="tarjeta-btn retrato grabado" type="button" data-ficha="corvina"><img src="img/personajes/corvina.webp" width="320" height="320" loading="lazy" alt="Retrato de Corvina" data-alt-en="Portrait of Corvina"><span class="pie"><span class="n">Corvina</span><span class="r"><span lang="es">Curiosidades</span><span lang="en">Curiosities</span></span></span></button></li>
+    </ul>
+
+    <div class="otros">
+      <div class="grabado aparece"><h4><span lang="es">El Valle de Ceniza</span><span lang="en">The Ash Valley</span></h4><p>Kael, Bruna, Thoren, Mirael, Inés, Odo, Saúl, Varga, Lío</p></div>
+      <div class="grabado aparece"><h4><span lang="es">El Mar de Cristal</span><span lang="en">The Crystal Sea</span></h4><p><span lang="es">Neris, Orel (tienda del Refugio Submarino), Salia, Varek</span><span lang="en">Neris, Orel (Undersea Refuge shop), Salia, Varek</span></p></div>
+      <div class="grabado aparece"><h4><span lang="es">La Catedral del Silencio</span><span lang="en">The Cathedral of Silence</span></h4><p>Elian, Seris, Doran, Nyra</p></div>
+      <div class="grabado aparece"><h4><span lang="es">El Umbral Carmesí</span><span lang="en">The Crimson Threshold</span></h4><p><span lang="es">Arven (cartógrafo), Lyss (guardiana), Korven (comerciante), Eira (investigadora)</span><span lang="en">Arven (cartographer), Lyss (guardian), Korven (merchant), Eira (researcher)</span></p></div>
+      <div class="grabado aparece"><h4><span lang="es">El Corazón del Vacío</span><span lang="en">The Heart of the Void</span></h4><p><span lang="es">Aeron (recuerda todo menos su propio nombre), Vaela (guarda los recuerdos del Corazón), Orun (artesano), Nex</span><span lang="en">Aeron (remembers everything except his own name), Vaela (keeper of the Heart's memories), Orun (craftsman), Nex</span></p></div>
+    </div>
+
+    <h3 class="subtitulo aparece" id="jefes" style="margin-top:clamp(56px,8vw,96px)"><span lang="es">Los 17 jefes</span><span lang="en">The 17 bosses</span></h3>
+    <div class="jefes-filtro aparece" role="group" aria-label="Filtrar jefes por mundo" data-aria-en="Filter bosses by world">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button>
+      <button class="filtro" type="button" data-filtro="vhaldria" aria-pressed="false">Vhaldria</button>
+      <button class="filtro" type="button" data-filtro="valle" aria-pressed="false"><span lang="es">Valle</span><span lang="en">Valley</span></button>
+      <button class="filtro" type="button" data-filtro="mar" aria-pressed="false"><span lang="es">Mar</span><span lang="en">Sea</span></button>
+      <button class="filtro" type="button" data-filtro="catedral" aria-pressed="false"><span lang="es">Catedral</span><span lang="en">Cathedral</span></button>
+      <button class="filtro" type="button" data-filtro="umbral" aria-pressed="false"><span lang="es">Umbral</span><span lang="en">Threshold</span></button>
+      <button class="filtro" type="button" data-filtro="vacio" aria-pressed="false"><span lang="es">Vacío</span><span lang="en">Void</span></button>
+    </div>
+    <ul class="jefes" id="lista-jefes"><!-- se llena desde js/web.js (datos de los jefes) --></ul>
+    <noscript><p><span lang="es">Activa JavaScript para ver las fichas de los jefes. Están listados por mundo en la sección Mundos.</span><span lang="en">Turn on JavaScript to see the boss profiles. They are listed by world in the Worlds section.</span></p></noscript>
   </div>
-  <div class="galbar"><button type="button" id="prev" aria-label="Imagen anterior">‹</button><button type="button" id="next" aria-label="Imagen siguiente">›</button></div>
-</div></section>
+</section>
 
-<style>
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
-.feat div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.feat b{display:block;font-size:16px;margin-bottom:4px}
-.feat span{color:var(--mut);font-size:15px}
-</style>
-<section class="band" id="caracteristicas"><div class="wrap">
-  <h2 data-en="What you will find">Lo que vas a encontrar</h2>
-  <div class="feat">
-    <div><b data-en="Three endings">Tres finales</b><span data-en="At the end of IVO II you decide: The Last Seal, The New Balance or The Crown of the Void. What you discover and accept along the way changes which ones you can choose.">Al final de IVO II tú decides: El Último Sello, El Nuevo Equilibrio o La Corona del Vacío. Lo que descubres y aceptas por el camino cambia cuáles puedes elegir.</span></div>
-    <div><b data-en="Local co-op">Cooperativo local</b><span data-en="Play with a friend on the same computer: Ivo and Silas.">Juega con un amigo en la misma computadora: Ivo y Silas.</span></div>
-    <div><b data-en="Nine weapons">Nueve armas</b><span data-en="Fists, spear, rapier and bow; in the Sea, trident, daggers, axe and whip; in the Cathedral, the Choir Censer.">Puños, lanza, estoque y arco; en el Mar, tridente, dagas, hacha y látigo; en la Catedral, el Incensario del Coro.</span></div>
-    <div><b data-en="Ivo's powers">Poderes de Ivo</b><span data-en="Black liquid Explosion, Claw, Mantle, Echo, Shield and Dash.">Explosión de líquido negro, Garra, Manto, Eco, Escudo y Dash.</span></div>
-    <div><b data-en="Moving through the worlds">Moverse por los mundos</b><span data-en="Surge, Grip, Shadow and gliding with Descent in the Valley; Abyssal Swim in the Sea; Umbral Transit in the Cathedral; Crimson Anchor in the Threshold.">Impulso, Agarre, Sombra y planear con Descenso en el Valle; Nado Abismal en el Mar; Tránsito Umbrío en la Catedral; Anclaje Carmesí en el Umbral.</span></div>
-    <div><b data-en="Void Dominion">Dominio del Vacío</b><span data-en="In the last world, Ivo and the liquid act together: wake ancient mechanisms, absorb violet orbs and release a Void Pulse.">En el último mundo, Ivo y el líquido actúan juntos: despierta mecanismos antiguos, absorbe orbes violetas y lanza el Pulso del Vacío.</span></div>
-    <div><b data-en="Combat with technique">Combate con técnica</b><span data-en="Crouching attack, up and down strikes and charged attack.">Ataque agachado, golpes hacia arriba y hacia abajo y golpe cargado.</span></div>
-    <div><b data-en="Exploration">Exploración</b><span data-en="Map, chests, secret rooms, shops and upgrades.">Mapa, cofres, salas secretas, tiendas y mejoras.</span></div>
-    <div><b data-en="Hints if you get stuck">Pistas si te atoras</b><span data-en="Press H or choose «Hint» in the pause menu and the game tells you what is missing and where to get it.">Pulsa H o elige «Pista» en la pausa y el juego te dice qué falta y dónde conseguirlo.</span></div>
-    <div><b data-en="Keyboard or controller">Teclado o mando</b><span data-en="Works with Xbox and PlayStation controllers, with customizable buttons.">Compatible con Xbox y PlayStation, con botones personalizables.</span></div>
-    <div><b data-en="3 save slots">3 partidas guardadas</b><span data-en="Three slots to save your progress.">Tres ranuras para guardar tu progreso.</span></div>
-    <div><b data-en="Spanish and English">Español e inglés</b><span data-en="The whole game is in both languages.">Todo el juego está en los dos idiomas.</span></div>
+<!-- =================== GALERÍA =================== -->
+<section class="seccion oscura" id="galeria" aria-labelledby="t-galeria">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Galería</span><span lang="en">Gallery</span></p>
+      <h2 id="t-galeria"><span lang="es">Así se ve IVO</span><span lang="en">This is IVO</span></h2>
+      <p class="entrada"><span lang="es">Solo capturas reales del juego. Pulsa una imagen para verla en grande.</span><span lang="en">Only real screenshots from the game. Press an image to see it large.</span></p>
+    </header>
+    <div class="galeria-filtro aparece" role="group" aria-label="Filtrar galería por mundo" data-aria-en="Filter gallery by world">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true"><span lang="es">Todos</span><span lang="en">All</span></button>
+      <button class="filtro" type="button" data-filtro="vhaldria" aria-pressed="false">Vhaldria</button>
+      <button class="filtro" type="button" data-filtro="valle" aria-pressed="false"><span lang="es">Valle de Ceniza</span><span lang="en">Ash Valley</span></button>
+      <button class="filtro" type="button" data-filtro="mar" aria-pressed="false"><span lang="es">Mar de Cristal</span><span lang="en">Crystal Sea</span></button>
+      <button class="filtro" type="button" data-filtro="catedral" aria-pressed="false"><span lang="es">Catedral</span><span lang="en">Cathedral</span></button>
+      <button class="filtro" type="button" data-filtro="umbral" aria-pressed="false"><span lang="es">Umbral Carmesí</span><span lang="en">Crimson Threshold</span></button>
+      <button class="filtro" type="button" data-filtro="vacio" aria-pressed="false"><span lang="es">Corazón del Vacío</span><span lang="en">Heart of the Void</span></button>
+    </div>
+    <ul class="galeria" id="galeria-lista">
+      <li class="grande" data-mundo="vacio"><button type="button"><img src="img/galeria/voluntad.webp" data-grande="img/galeria/voluntad.webp" width="1280" height="720" loading="lazy" alt="La Voluntad Primordial con su corona hueca en el Corazón del Vacío" data-alt-en="The Primordial Will with its hollow crown in the Heart of the Void"><span><span lang="es">La Voluntad Primordial, jefe final de IVO II</span><span lang="en">The Primordial Will, final boss of IVO II</span></span></button></li>
+      <li data-mundo="vhaldria"><button type="button"><img src="img/galeria/coop-640.webp" data-grande="img/galeria/coop.webp" width="640" height="360" loading="lazy" alt="Ivo y Silas juntos en las calles de Vhaldria" data-alt-en="Ivo and Silas together on the streets of Vhaldria"><span><span lang="es">Ivo y Silas en cooperativo local</span><span lang="en">Ivo and Silas in local co-op</span></span></button></li>
+      <li data-mundo="mar"><button type="button"><img src="img/galeria/reina-640.webp" data-grande="img/galeria/reina.webp" width="640" height="360" loading="lazy" alt="Ivo frente a La Reina Abismal, una reina de cristal gigante" data-alt-en="Ivo facing the Abyssal Queen, a giant glass queen"><span><span lang="es">La Reina Abismal</span><span lang="en">The Abyssal Queen</span></span></button></li>
+      <li data-mundo="catedral"><button type="button"><img src="img/galeria/vitrales-640.webp" data-grande="img/galeria/vitrales.webp" width="640" height="360" loading="lazy" alt="Ivo en la Galería de los Vitrales" data-alt-en="Ivo in the Gallery of Windows"><span><span lang="es">La Galería de los Vitrales</span><span lang="en">The Gallery of Windows</span></span></button></li>
+      <li data-mundo="umbral"><button type="button"><img src="img/galeria/umbral-640.webp" data-grande="img/galeria/umbral.webp" width="640" height="360" loading="lazy" alt="Ivo entre cristales rojos en la Llanura de Cristal" data-alt-en="Ivo among red crystals on the Plain of Glass"><span><span lang="es">La Llanura de Cristal</span><span lang="en">The Plain of Glass</span></span></button></li>
+      <li data-mundo="vhaldria"><button type="button"><img src="img/galeria/verdugo-640.webp" data-grande="img/galeria/verdugo.webp" width="640" height="360" loading="lazy" alt="El Verdugo en la plaza de Vhaldria" data-alt-en="The Executioner in the square of Vhaldria"><span><span lang="es">El Verdugo de la Plaza</span><span lang="en">The Executioner of the Square</span></span></button></li>
+      <li data-mundo="valle"><button type="button"><img src="img/galeria/coloso-640.webp" data-grande="img/galeria/coloso.webp" width="640" height="360" loading="lazy" alt="El Coloso de Ceniza, una máquina gigante con taladro" data-alt-en="The Ash Colossus, a giant machine with a drill"><span><span lang="es">El Coloso de Ceniza</span><span lang="en">The Ash Colossus</span></span></button></li>
+      <li data-mundo="mar"><button type="button"><img src="img/galeria/mar_ruinas-640.webp" data-grande="img/galeria/mar_ruinas.webp" width="640" height="360" loading="lazy" alt="Ivo nadando entre las Ruinas Sumergidas" data-alt-en="Ivo swimming through the Sunken Ruins"><span><span lang="es">Las Ruinas Sumergidas</span><span lang="en">The Sunken Ruins</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/heraldo-640.webp" data-grande="img/galeria/heraldo.webp" width="640" height="360" loading="lazy" alt="Ivo esquivando orbes violetas frente al órgano del Templo de las Primeras Voces" data-alt-en="Ivo dodging violet orbs in front of the organ of the Temple of the First Voices"><span><span lang="es">El Heraldo de las Primeras Voces</span><span lang="en">The Herald of the First Voices</span></span></button></li>
+      <li data-mundo="catedral"><button type="button"><img src="img/galeria/cardenal-640.webp" data-grande="img/galeria/cardenal.webp" width="640" height="360" loading="lazy" alt="La Cámara del Silencio con un órgano gigante" data-alt-en="The Chamber of Silence with a giant organ"><span><span lang="es">El Cardenal del Silencio</span><span lang="en">The Cardinal of Silence</span></span></button></li>
+      <li data-mundo="valle"><button type="button"><img src="img/galeria/planeo-640.webp" data-grande="img/galeria/planeo.webp" width="640" height="360" loading="lazy" alt="Ivo planeando sobre el valle con la habilidad Descenso" data-alt-en="Ivo gliding over the valley with the Descent ability"><span><span lang="es">Planeando con Descenso</span><span lang="en">Gliding with Descent</span></span></button></li>
+      <li data-mundo="umbral"><button type="button"><img src="img/galeria/torre_invertida-640.webp" data-grande="img/galeria/torre_invertida.webp" width="640" height="360" loading="lazy" alt="La Torre Invertida, con enemigos colgando del techo" data-alt-en="The Inverted Tower, with enemies hanging from the ceiling"><span><span lang="es">La Torre Invertida</span><span lang="en">The Inverted Tower</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/voluntad_mundos-640.webp" data-grande="img/galeria/voluntad_mundos.webp" width="640" height="360" loading="lazy" alt="La arena final se tiñe con el color de otro mundo durante la fase de los mundos" data-alt-en="The final arena takes on another world's colour during the phase of the worlds"><span><span lang="es">Fase III: la Memoria de los Mundos</span><span lang="en">Phase III: the Memory of the Worlds</span></span></button></li>
+      <li data-mundo="mar"><button type="button"><img src="img/galeria/coral-640.webp" data-grande="img/galeria/coral.webp" width="640" height="360" loading="lazy" alt="Ivo peleando en el Bosque de Coral" data-alt-en="Ivo fighting in the Coral Forest"><span><span lang="es">Combate en el Bosque de Coral</span><span lang="en">Fighting in the Coral Forest</span></span></button></li>
+      <li data-mundo="vhaldria"><button type="button"><img src="img/galeria/lanza-640.webp" data-grande="img/galeria/lanza.webp" width="640" height="360" loading="lazy" alt="Ivo peleando con la lanza contra un merodeador" data-alt-en="Ivo fighting a marauder with the spear"><span><span lang="es">Combate con lanza</span><span lang="en">Spear combat</span></span></button></li>
+      <li data-mundo="catedral"><button type="button"><img src="img/galeria/nave-640.webp" data-grande="img/galeria/nave.webp" width="640" height="360" loading="lazy" alt="Ivo en la nave de la Catedral del Silencio" data-alt-en="Ivo in the nave of the Cathedral of Silence"><span><span lang="es">La nave de la Catedral</span><span lang="en">The Cathedral nave</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/vestigio_umbral-640.webp" data-grande="img/galeria/vestigio_umbral.webp" width="640" height="360" loading="lazy" alt="Cristales dorados de anclaje sobre un abismo" data-alt-en="Golden anchor crystals over an abyss"><span><span lang="es">El Vestigio del Umbral</span><span lang="en">The Vestige of the Threshold</span></span></button></li>
+      <li data-mundo="valle"><button type="button"><img src="img/galeria/valle-640.webp" data-grande="img/galeria/valle.webp" width="640" height="360" loading="lazy" alt="Entrada al Valle de Ceniza" data-alt-en="Entrance to the Ash Valley"><span><span lang="es">El Valle de Ceniza</span><span lang="en">The Ash Valley</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/refugio_testigo-640.webp" data-grande="img/galeria/refugio_testigo.webp" width="640" height="360" loading="lazy" alt="El Refugio del Último Testigo" data-alt-en="The Refuge of the Last Witness"><span><span lang="es">El Refugio del Último Testigo</span><span lang="en">The Refuge of the Last Witness</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/biblioteca_origen-640.webp" data-grande="img/galeria/biblioteca_origen.webp" width="640" height="360" loading="lazy" alt="Estanterías gigantes de la Biblioteca del Origen" data-alt-en="Giant shelves of the Library of the Origin"><span><span lang="es">La Biblioteca del Origen</span><span lang="en">The Library of the Origin</span></span></button></li>
+      <li data-mundo="vacio"><button type="button"><img src="img/galeria/puente_eternidad-640.webp" data-grande="img/galeria/puente_eternidad.webp" width="640" height="360" loading="lazy" alt="El Puente de la Eternidad en el Corazón del Vacío" data-alt-en="The Bridge of Eternity in the Heart of the Void"><span><span lang="es">El Puente de la Eternidad</span><span lang="en">The Bridge of Eternity</span></span></button></li>
+    </ul>
   </div>
-</div></section>
+</section>
 
-<style>
-.play{background:linear-gradient(180deg,var(--bg) 0%,#1b0f33 100%)}
-.play .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;color:var(--mut)}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:#7c3aed33;color:var(--ink);display:grid;place-items:center;font-weight:600}
-.steps b{color:var(--ink)}
-.box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
-.box p{color:var(--mut);margin:10px 0 0}
-.req{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:15px}
-.req dt{color:var(--mut)}
-.req dd{margin:0}
-@media(max-width:820px){.play .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band play" id="jugar"><div class="wrap">
-  <div>
-    <h2 data-en="Start playing">Empieza a jugar</h2>
-    <ol class="steps">
-      <li><span data-en="Press &lt;b&gt;Play free now&lt;/b&gt;. The game opens in your browser, nothing to install.">Pulsa <b>Jugar gratis ahora</b>. El juego se abre en tu navegador, sin instalar nada.</span></li>
-      <li><span data-en="On &lt;b&gt;Windows 10 or 11&lt;/b&gt; you can also install it free from &lt;a href=&quot;https://apps.microsoft.com/detail/9NP0ZD6ZCXT7&quot;&gt;Microsoft Store&lt;/a&gt; and play without a browser.">En <b>Windows 10 u 11</b> también puedes instalarlo gratis desde <a href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7">Microsoft Store</a> y jugar sin navegador.</span></li>
-      <li><span data-en="If you want to play with a controller, connect it before opening the game.">Si quieres jugar con mando, conéctalo antes de abrir el juego.</span></li>
-      <li><span data-en="With a friend? &lt;b&gt;Local co-op&lt;/b&gt; is for two players on the same computer.">¿Con un amigo? El <b>cooperativo local</b> es para dos jugadores en la misma computadora.</span></li>
-      <li><span data-en="On a &lt;b&gt;phone or tablet&lt;/b&gt;, turn the screen sideways and use the on-screen buttons.">En <b>celular o tablet</b>, pon la pantalla en horizontal y usa los botones de la pantalla.</span></li>
-      <li><span data-en="Switching devices? In the menu use &lt;b&gt;Transfer save&lt;/b&gt;: copy the code on one and paste it on the other.">¿Cambias de dispositivo? En el menú usa <b>Pasar partida</b>: copia el código en uno y pégalo en el otro.</span></li>
-    </ol>
-    <div class="btns"><a class="btn main" href="https://mariofutbol15z-debug.github.io/ivo/jugar/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="Play free now">Jugar gratis ahora</span></a><a class="btn sec" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span data-en="Microsoft Store (Windows)">Microsoft Store (Windows)</span></a></div>
+<!-- =================== EXPANSIONES =================== -->
+<section class="seccion" id="expansiones" aria-labelledby="t-expansiones">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Expansiones</span><span lang="en">Expansions</span></p>
+      <h2 id="t-expansiones"><span lang="es">Lo que viene</span><span lang="en">What's coming</span></h2>
+      <p class="entrada"><span lang="es">La aventura principal es gratis y está completa. Las expansiones serán contenido opcional.</span><span lang="en">The main adventure is free and complete. Expansions will be optional content.</span></p>
+    </header>
+    <article class="dlc grabado aparece" aria-labelledby="t-dlc">
+      <div class="arte">
+        <div>
+          <img src="img/marca/ivo-corona-mono.svg" width="140" height="107" alt="">
+          <h3 class="titulo-dlc" id="t-dlc"><small><span lang="es">Primera expansión</span><span lang="en">First expansion</span></small>IVO: <span lang="es">Ecos de los Caídos</span><span lang="en">Echoes of the Fallen</span></h3>
+          <p class="estado"><span lang="es">En desarrollo</span><span lang="en">In development</span></p>
+        </div>
+      </div>
+      <div class="info">
+        <p><span lang="es">Una expansión de contenido opcional centrada en tres jefes principales.</span><span lang="en">An optional content expansion centred on three main bosses.</span></p>
+        <ol class="tres-jefes">
+          <li><b>I</b><span lang="es">El Carcelero</span><span lang="en">The Jailer</span></li>
+          <li><b>II</b><span lang="es">La Dama Marchita</span><span lang="en">The Withered Lady</span></li>
+          <li><b>III</b><span lang="es">El Heraldo Vacío</span><span lang="en">The Hollow Herald</span></li>
+        </ol>
+        <h4 class="sr"><span lang="es">Contenido previsto</span><span lang="en">Planned content</span></h4>
+        <ul class="previsto">
+          <li><span lang="es">Tres arenas nuevas</span><span lang="en">Three new arenas</span></li>
+          <li><span lang="es">Nuevos desafíos</span><span lang="en">New challenges</span></li>
+          <li><span lang="es">Nuevos enemigos secundarios</span><span lang="en">New secondary enemies</span></li>
+          <li><span lang="es">Nuevas reliquias</span><span lang="en">New relics</span></li>
+          <li><span lang="es">Habilidad especial: Eco Oscuro</span><span lang="en">Special ability: Dark Echo</span></li>
+          <li><span lang="es">Duración prevista: 3 a 5 horas</span><span lang="en">Planned length: 3 to 5 hours</span></li>
+        </ul>
+        <p class="aviso"><span lang="es">Todo lo de esta sección es un plan y puede cambiar. La expansión no está terminada ni a la venta, y todavía no tiene fecha. Precio propuesto: 59 MXN.</span><span lang="en">Everything in this section is a plan and may change. The expansion is not finished or on sale, and it has no date yet. Proposed price: 59 MXN.</span></p>
+        <div class="interes">
+          <button class="btn btn-sec btn-chico" type="button" id="boton-interes" data-evento="interes_expansion_ecos"><span lang="es">Me interesa</span><span lang="en">I'm interested</span></button>
+          <p class="gracias" id="gracias-interes" hidden role="status"><span lang="es">¡Gracias! Las novedades se anuncian aquí y en el canal de</span><span lang="en">Thanks! News is announced here and on the</span> <a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN" data-evento="clic_youtube_expansion">YouTube</a>.</p>
+        </div>
+      </div>
+    </article>
   </div>
-  <div class="box">
-    <h3 data-en="What you need">Qué necesitas</h3>
-    <dl class="req">
-      <dt data-en="Device">Dispositivo</dt><dd data-en="Computer, phone or tablet; on Windows also as an app from Microsoft Store (no console version)">Computadora, celular o tablet; en Windows también como app de Microsoft Store (no hay versión de consola)</dd>
-      <dt data-en="Browser">Navegador</dt><dd data-en="Up-to-date Chrome, Edge or Firefox">Chrome, Edge o Firefox actualizado</dd>
-      <dt data-en="Controls">Controles</dt><dd data-en="Keyboard, Xbox or PlayStation controller, or on-screen touch buttons">Teclado, mando de Xbox o PlayStation, o botones táctiles en pantalla</dd>
-      <dt data-en="Price">Precio</dt><dd data-en="Free">Gratis</dd>
-    </dl>
-    <p data-en="News and videos of the game on the YouTube channel &lt;a href=&quot;https://www.youtube.com/@IVOTHEHOLLOWCROWN&quot;&gt;@IVOTHEHOLLOWCROWN&lt;/a&gt;.">Novedades y videos del juego en el canal de YouTube <a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN">@IVOTHEHOLLOWCROWN</a>.</p>
+</section>
+
+<!-- =================== NOTICIAS =================== -->
+<section class="seccion oscura" id="noticias" aria-labelledby="t-noticias">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Noticias</span><span lang="en">News</span></p>
+      <h2 id="t-noticias"><span lang="es">Crónicas del reino</span><span lang="en">Chronicles of the kingdom</span></h2>
+    </header>
+    <div class="noticias-filtro aparece" role="group" aria-label="Filtrar noticias" data-aria-en="Filter news">
+      <button class="filtro" type="button" data-filtro="todos" aria-pressed="true"><span lang="es">Todas</span><span lang="en">All</span></button>
+      <button class="filtro" type="button" data-filtro="actualizacion" aria-pressed="false"><span lang="es">Actualizaciones</span><span lang="en">Updates</span></button>
+      <button class="filtro" type="button" data-filtro="contenido" aria-pressed="false"><span lang="es">Contenido nuevo</span><span lang="en">New content</span></button>
+      <button class="filtro" type="button" data-filtro="correccion" aria-pressed="false"><span lang="es">Correcciones</span><span lang="en">Fixes</span></button>
+      <button class="filtro" type="button" data-filtro="expansion" aria-pressed="false"><span lang="es">Expansiones</span><span lang="en">Expansions</span></button>
+      <button class="filtro" type="button" data-filtro="anuncio" aria-pressed="false"><span lang="es">Anuncios</span><span lang="en">Announcements</span></button>
+    </div>
+    <!--
+      CÓMO AÑADIR UNA NOTICIA: copia un <li> completo, pégalo ARRIBA del primero (las más nuevas van primero)
+      y cambia: data-cat (actualizacion, contenido, correccion, expansion o anuncio), la fecha (datetime="AAAA-MM-DD"
+      y el texto), la imagen, el título y el texto en los dos idiomas.
+    -->
+    <ul class="noticias" id="lista-noticias">
+      <li data-cat="expansion" class="aparece"><article class="noticia grabado">
+        <img src="img/marca/ivo-logo-completo-640.webp" width="640" height="427" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-11"><span lang="es">11 dic 2026</span><span lang="en">Dec 11, 2026</span></time><span class="cat"><span lang="es">Expansiones</span><span lang="en">Expansions</span></span></p>
+          <h3><span lang="es">Anunciamos IVO: Ecos de los Caídos</span><span lang="en">Announcing IVO: Echoes of the Fallen</span></h3>
+          <p><span lang="es">La primera expansión está en desarrollo: tres jefes, tres arenas y la habilidad Eco Oscuro. Aún no tiene fecha.</span><span lang="en">The first expansion is in development: three bosses, three arenas and the Dark Echo ability. It has no date yet.</span></p>
+          <a class="enlace-flecha" href="#expansiones"><span lang="es">Ver la expansión</span><span lang="en">See the expansion</span></a></div></article></li>
+      <li data-cat="anuncio" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/coop-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-11"><span lang="es">11 dic 2026</span><span lang="en">Dec 11, 2026</span></time><span class="cat"><span lang="es">Anuncios</span><span lang="en">Announcements</span></span></p>
+          <h3><span lang="es">IVO llega a Game Jolt e IndieDB</span><span lang="en">IVO arrives on Game Jolt and IndieDB</span></h3>
+          <p><span lang="es">Ya puedes jugarlo en Game Jolt, en el navegador o descargado para Windows, y seguirlo en IndieDB.</span><span lang="en">You can now play it on Game Jolt, in the browser or downloaded for Windows, and follow it on IndieDB.</span></p>
+          <a class="enlace-flecha" href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518" data-evento="clic_gamejolt_noticia">Game Jolt</a></div></article></li>
+      <li data-cat="anuncio" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/voluntad-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-10"><span lang="es">10 dic 2026</span><span lang="en">Dec 10, 2026</span></time><span class="cat"><span lang="es">Anuncios</span><span lang="en">Announcements</span></span></p>
+          <h3><span lang="es">Disponible gratis en Microsoft Store</span><span lang="en">Available free on Microsoft Store</span></h3>
+          <p><span lang="es">IVO ya se instala como app en Windows 10 y 11, sin navegador. El mismo día abrió su página de itch.io.</span><span lang="en">IVO now installs as an app on Windows 10 and 11, no browser needed. Its itch.io page opened the same day.</span></p>
+          <a class="enlace-flecha" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_noticia">Microsoft Store</a></div></article></li>
+      <li data-cat="actualizacion" class="aparece"><article class="noticia grabado">
+        <img src="img/personajes/silas.webp" width="320" height="320" loading="lazy" alt="" style="aspect-ratio:16/9;object-position:50% 30%">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-10"><span lang="es">10 dic 2026</span><span lang="en">Dec 10, 2026</span></time><span class="cat"><span lang="es">Actualizaciones</span><span lang="en">Updates</span></span></p>
+          <h3><span lang="es">Versión 2.4: Silas en el cooperativo</span><span lang="en">Version 2.4: Silas joins co-op</span></h3>
+          <p><span lang="es">El jugador 2 del cooperativo local ahora es Silas, con su propio personaje.</span><span lang="en">Player 2 in local co-op is now Silas, with his own character.</span></p></div></article></li>
+      <li data-cat="contenido" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/torre_invertida-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-08"><span lang="es">8 dic 2026</span><span lang="en">Dec 8, 2026</span></time><span class="cat"><span lang="es">Contenido nuevo</span><span lang="en">New content</span></span></p>
+          <h3><span lang="es">Versión 2.1: los mundos 5 y 6</span><span lang="en">Version 2.1: worlds 5 and 6</span></h3>
+          <p><span lang="es">Llegan el Umbral Carmesí y el Corazón del Vacío, y con ellos los tres finales de IVO II.</span><span lang="en">The Crimson Threshold and the Heart of the Void arrive, and with them the three endings of IVO II.</span></p></div></article></li>
+      <li data-cat="actualizacion" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/biblioteca_origen-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-07"><span lang="es">7 dic 2026</span><span lang="en">Dec 7, 2026</span></time><span class="cat"><span lang="es">Actualizaciones</span><span lang="en">Updates</span></span></p>
+          <h3><span lang="es">Versión 1.6: pistas «¿Qué hago ahora?»</span><span lang="en">Version 1.6: “What now?” hints</span></h3>
+          <p><span lang="es">Pulsa H o elige Pista en la pausa y el juego te dice qué falta y dónde conseguirlo.</span><span lang="en">Press H or choose Hint in the pause menu and the game tells you what is missing and where to get it.</span></p></div></article></li>
+      <li data-cat="correccion" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/coral-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-07"><span lang="es">7 dic 2026</span><span lang="en">Dec 7, 2026</span></time><span class="cat"><span lang="es">Correcciones</span><span lang="en">Fixes</span></span></p>
+          <h3><span lang="es">Versión 1.5: arreglos en el Mar de Cristal</span><span lang="en">Version 1.5: Crystal Sea fixes</span></h3>
+          <p><span lang="es">Se corrigió el coral en dos salas del Mar de Cristal.</span><span lang="en">Coral was fixed in two rooms of the Crystal Sea.</span></p></div></article></li>
+      <li data-cat="contenido" class="aparece"><article class="noticia grabado">
+        <img src="img/galeria/mar_ruinas-640.webp" width="640" height="360" loading="lazy" alt="">
+        <div class="cuerpo"><p class="linea-meta"><time datetime="2026-12-06"><span lang="es">6 dic 2026</span><span lang="en">Dec 6, 2026</span></time><span class="cat"><span lang="es">Contenido nuevo</span><span lang="en">New content</span></span></p>
+          <h3><span lang="es">Versión 1.3: dos mundos nuevos</span><span lang="en">Version 1.3: two new worlds</span></h3>
+          <p><span lang="es">El Mar de Cristal y la Catedral del Silencio: 61 salas, nuevas armas y dos nuevos jefes principales.</span><span lang="en">The Crystal Sea and the Cathedral of Silence: 61 rooms, new weapons and two new main bosses.</span></p></div></article></li>
+    </ul>
   </div>
-</div></section>
+</section>
+</main>
 
-<style>
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-footer p{margin:0}
-</style>
-<footer class="band"><div class="wrap">
-  <p data-en="&lt;b style=&quot;color:var(--ink)&quot;&gt;IVO: The Hollow Crown&lt;/b&gt; · independent game · version 2.2"><b style="color:var(--ink)">IVO: The Hollow Crown</b> · juego independiente · versión 2.2</p>
-  <p data-en="Music: Alisha Penny, Creative Commons Collection 2015, CC BY 4.0 license · &lt;a href=&quot;https://alishapenny.bandcamp.com&quot;&gt;alishapenny.bandcamp.com&lt;/a&gt;">Música: Alisha Penny, Creative Commons Collection 2015, licencia CC BY 4.0 · <a href="https://alishapenny.bandcamp.com">alishapenny.bandcamp.com</a></p>
-  <p data-en="World 6 and the three endings: original music composed for the game">Mundo 6 y los tres finales: música original compuesta para el juego</p>
-  <p><a href="https://mariofutbol15z-debug.github.io/ivo/privacidad.html" data-en="Privacy policy">Política de privacidad</a></p>
-</div></footer>
+<!-- =================== PIE =================== -->
+<footer class="pie-pagina">
+  <div class="envoltura">
+    <div class="pie-arriba">
+      <div class="pie-marca">
+        <img src="img/marca/ivo-corona-mono.svg" width="64" height="49" alt="">
+        <b>IVO: The Hollow Crown</b>
+        <p><span lang="es">Metroidvania 2D de fantasía oscura. Juego independiente y gratuito, en español e inglés.</span><span lang="en">Dark fantasy 2D metroidvania. An independent, free game, in Spanish and English.</span></p>
+        <div class="idioma" role="group" aria-label="Idioma / Language" style="margin-top:16px;width:max-content">
+          <button type="button" data-idioma="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-idioma="en" aria-pressed="false" title="English">EN</button>
+        </div>
+      </div>
+      <div>
+        <h4><span lang="es">Jugar</span><span lang="en">Play</span></h4>
+        <ul>
+          <li><a href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_pie">Microsoft Store</a></li>
+          <li><a href="jugar/" data-evento="clic_jugar_navegador_pie"><span lang="es">Navegador</span><span lang="en">Browser</span></a></li>
+          <li><a href="https://mvazquez124.itch.io/ivo-the-hollow-crown" data-evento="clic_itchio_pie">itch.io</a></li>
+          <li><a href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518" data-evento="clic_gamejolt_pie">Game Jolt</a></li>
+          <li><a href="https://www.indiedb.com/games/ivo-the-hollow-crown" data-evento="clic_indiedb_pie">IndieDB</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span lang="es">Comunidad</span><span lang="en">Community</span></h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN" data-evento="clic_youtube_pie">YouTube</a></li>
+          <li><a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a></li>
+          <li><a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span lang="es">Créditos y licencias</span><span lang="en">Credits and licences</span></h4>
+        <ul>
+          <li><span lang="es">Música: Alisha Penny, Creative Commons Collection 2015, licencia</span><span lang="en">Music: Alisha Penny, Creative Commons Collection 2015, licensed</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://alishapenny.bandcamp.com">alishapenny.bandcamp.com</a></li>
+          <li><span lang="es">Mundo 6 y los tres finales: música original compuesta para el juego</span><span lang="en">World 6 and the three endings: original music composed for the game</span></li>
+          <li><a href="privacidad.html"><span lang="es">Política de privacidad</span><span lang="en">Privacy policy</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-abajo">
+      <p>© 2026 IVO: The Hollow Crown · <span lang="es">versión del juego 2.4</span><span lang="en">game version 2.4</span></p>
+      <p><span lang="es">Fuentes: Cinzel, Cormorant Garamond e Inter (SIL Open Font License)</span><span lang="en">Fonts: Cinzel, Cormorant Garamond and Inter (SIL Open Font License)</span></p>
+    </div>
+  </div>
+</footer>
 
-<script>
-{
-  const gal = document.getElementById('gal');
-  const step = d => { const f = gal.querySelector('figure'); gal.scrollBy({ left: d * (f ? f.offsetWidth + 16 : 300), behavior: 'smooth' }); };
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
-  gal.tabIndex = 0;
-  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+<dialog id="ficha" aria-labelledby="ficha-titulo"><div class="ficha grabado" id="ficha-contenido"></div><button class="cerrar" type="button" data-cerrar aria-label="Cerrar" data-aria-en="Close">×</button></dialog>
+<dialog id="visor" class="visor" aria-label="Visor de imágenes" data-aria-en="Image viewer">
+  <div class="marco">
+    <div class="lienzo" id="visor-lienzo"><img id="visor-img" src="" alt=""></div>
+    <div class="barra-visor">
+      <button class="flecha" type="button" id="visor-ant" aria-label="Imagen anterior" data-aria-en="Previous image">‹</button>
+      <p class="leyenda"><span id="visor-leyenda"></span><br><span class="contador" id="visor-contador"></span></p>
+      <button class="flecha" type="button" id="visor-sig" aria-label="Imagen siguiente" data-aria-en="Next image">›</button>
+    </div>
+  </div>
+  <button class="cerrar" type="button" data-cerrar aria-label="Cerrar" data-aria-en="Close">×</button>
+</dialog>
 
-  // español / inglés: cada texto guarda su versión en inglés en data-en
-  const txt = [...document.querySelectorAll('[data-en]')], alts = [...document.querySelectorAll('[data-en-alt]')];
-  txt.forEach(el => { el.dataset.es = el.innerHTML; });
-  alts.forEach(el => { el.dataset.esAlt = el.alt; });
-  const meta = { es: { title: 'IVO: The Hollow Crown — metroidvania gratis para jugar en el navegador', prev: 'Imagen anterior', next: 'Imagen siguiente' }, en: { title: 'IVO: The Hollow Crown — free metroidvania to play in your browser', prev: 'Previous image', next: 'Next image' } };
-  const setLang = l => {
-    txt.forEach(el => { el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es; });
-    alts.forEach(el => { el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.esAlt; });
-    document.documentElement.lang = l; document.title = meta[l].title;
-    document.getElementById('prev').setAttribute('aria-label', meta[l].prev); document.getElementById('next').setAttribute('aria-label', meta[l].next);
-    document.getElementById('l-es').setAttribute('aria-pressed', l === 'es'); document.getElementById('l-en').setAttribute('aria-pressed', l === 'en');
-    try { localStorage.setItem('ivo.web.lang', l); } catch (e) {}
-  };
-  document.getElementById('l-es').addEventListener('click', () => setLang('es'));
-  document.getElementById('l-en').addEventListener('click', () => setLang('en'));
-  let start = 'es';
-  try { start = localStorage.getItem('ivo.web.lang') || ((navigator.language || '').startsWith('es') ? 'es' : 'en'); } catch (e) {}
-  if (start === 'en') setLang('en');
-}
-</script>
+<script src="js/web.js" defer></script>
 </body>
 </html>
