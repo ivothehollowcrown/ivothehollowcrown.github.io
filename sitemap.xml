@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://mariofutbol15z-debug.github.io/ivo/</loc>
+    <loc>https://ivothehollowcrown.github.io/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://mariofutbol15z-debug.github.io/ivo/img/og-ivo.jpg</image:loc></image:image>
-    <image:image><image:loc>https://mariofutbol15z-debug.github.io/ivo/img/galeria/voluntad.webp</image:loc></image:image>
-    <image:image><image:loc>https://mariofutbol15z-debug.github.io/ivo/img/galeria/reina.webp</image:loc></image:image>
+    <image:image><image:loc>https://ivothehollowcrown.github.io/img/og-ivo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ivothehollowcrown.github.io/img/galeria/voluntad.webp</image:loc></image:image>
+    <image:image><image:loc>https://ivothehollowcrown.github.io/img/galeria/reina.webp</image:loc></image:image>
   </url>
-  <url><loc>https://mariofutbol15z-debug.github.io/ivo/jugar/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mariofutbol15z-debug.github.io/ivo/privacidad.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ivothehollowcrown.github.io/jugar/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ivothehollowcrown.github.io/privacidad.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

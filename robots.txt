@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mariofutbol15z-debug.github.io/ivo/sitemap.xml
+Sitemap: https://ivothehollowcrown.github.io/sitemap.xml
