@@ -7768,6 +7768,40 @@ function injectValle() {
   }
   WORLD_TOTALS.rooms = 65; WORLD_TOTALS.bosses = 8; WORLD_TOTALS.chests = 24; WORLD_TOTALS.documents = 20; WORLD_TOTALS.abilities = 11;
   makeValePortraits();
+  makeSpritePortraits();
+}
+// Retratos de los diálogos con el aspecto que tienen al jugar (cabeza y hombros de su propio muñeco),
+// en lugar de los dibujos estilo anime. Mismo estilo que los retratos del Valle (NpcArt.portrait).
+function makeSpritePortraits() {
+  const lista = [ // [retrato, conjunto de sprite o @imagen, tinte]
+    ['portrait_ivo', 'ivo'], ['portrait_silas', 'silas'], ['portrait_mac', 'ivo', '#7a4a22'], ['portrait_nera', 'nera'],
+    ['portrait_orin', 'odin'], ['portrait_edran', 'edran'], ['portrait_prisionero', 'prisionero'],
+    ['portrait_comerciante_armas', '@brann'], ['portrait_comerciante_recursos', '@maela'], ['portrait_comerciante_objetos', '@corvina'],
+  ];
+  for (const [key, src, tinte] of lista) {
+    let img, fx, fy, fw, fh;
+    if (src[0] === '@') { img = Assets.images[src.slice(1)]; if (!img) continue; fx = 0; fy = 0; fw = img.width; fh = img.height; }
+    else { const s = Assets.sets[src]; if (!s || !s.img) continue; img = s.img; [fx, fy, fw, fh] = s.anims.idle.frames.reduce((a, b) => b[2] < a[2] ? b : a); } // el cuadro más angosto (sin arma estirada)
+    const w = 130, h = 150, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#2a2228'); bg.addColorStop(1, '#0c0a10'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    // el sprite completo en un lienzo aparte (para teñirlo y para encontrar dónde está la cabeza)
+    const t = document.createElement('canvas'); t.width = fw; t.height = fh; const tg = t.getContext('2d');
+    tg.drawImage(img, fx, fy, fw, fh, 0, 0, fw, fh);
+    if (tinte) { tg.globalCompositeOperation = 'source-atop'; tg.globalAlpha = 0.45; tg.fillStyle = tinte; tg.fillRect(0, 0, fw, fh); }
+    let top = 0, cxh = fw / 2;
+    try {
+      const px = tg.getImageData(0, 0, fw, fh).data, op = (xx, yy) => px[(yy * fw + xx) * 4 + 3] > 60;
+      const fila = yy => [...Array(fw).keys()].filter(xx => op(xx, yy)).length; // la cabeza: primera fila con 5+ píxeles (ignora cadenas y palos finos)
+      top = 0; while (top < fh - 1 && fila(top) < 5) top++;
+      let sx = 0, n = 0; for (let yy = top; yy < Math.min(fh, top + Math.max(4, fh * 0.16)); yy++) for (let xx = 0; xx < fw; xx++) if (op(xx, yy) && fila(yy) >= 5) { sx += xx; n++; }
+      if (n) cxh = sx / n;
+    } catch (e) { /* sin acceso a píxeles: se centra el cuadro */ }
+    const sc = src[0] === '@' ? Math.min(w * 1.1 / fw, 2.2) : 4.4, cropH = Math.min(fh - top, (h - 8) / sc);
+    g.imageSmoothingEnabled = false; g.drawImage(t, 0, top, fw, cropH, w / 2 - cxh * sc, 8, fw * sc, cropH * sc);
+    const v = g.createRadialGradient(w / 2, h * 0.45, h * 0.3, w / 2, h * 0.45, h * 0.8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(8,5,14,0.55)');
+    g.fillStyle = v; g.fillRect(0, 0, w, h);
+    Assets.images[key] = c;
+  }
 }
 function makeValePortraits() {
   for (const id of Object.keys(NpcArt.defs)) {
