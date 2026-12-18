@@ -481,7 +481,7 @@ function L(s) {
 function setLang(l) { LANG = LANGS[l] ? l : 'es'; _memo.clear(); try { document.documentElement.lang = LANG; document.title = 'IVO: The Hollow Crown'; } catch (e) {} }
 
 // Número de versión: se muestra abajo a la derecha en la pantalla de inicio y en la pausa. Súbelo en cada actualización.
-const GAME_VERSION = '2.4.1';
+const GAME_VERSION = '2.4.2';
 tr('Versión', 'Version');
 // ============================================================================
 // IVO: The Hollow Crown · Capítulo 1: Vhaldria · versión HTML
@@ -702,23 +702,25 @@ const Touch = {
     { a: 'jump', x: 1180, y: 610, r: 56, label: 'Saltar' }, { a: 'attack', x: 1060, y: 640, r: 48, label: 'Golpe' },
     { a: 'ability', x: 1090, y: 520, r: 38, label: 'Hab.' }, { a: 'dash', x: 1200, y: 490, r: 36, label: 'Dash' },
     { a: 'heal', x: 960, y: 670, r: 30, label: 'Q' }, { a: 'elixir', x: 880, y: 670, r: 26, label: 'R' }, { a: 'switch', x: 960, y: 590, r: 30, label: 'E' },
+    { a: 'shield', x: 975, y: 500, r: 32, label: 'Escudo', need: 'escudo' },
     { a: 'pause', x: 1230, y: 50, r: 30, label: 'II' },
   ],
+  shown() { return this.buttons.filter(b => !b.need || (G.d && G.hasAbility(b.need))); },
   update(touches, pos) {
     this.state = {};
     for (const t of touches) {
       const p = pos(t);
-      for (const b of this.buttons) if (Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14) this.state[b.a] = true;
+      for (const b of this.shown()) if (Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14) this.state[b.a] = true;
     }
     if (this.state.jump) this.state.accept = true;
     if (this.state.pause) this.state.cancel = true;
   },
-  hitButton(p) { return Scene.current === 'game' && this.buttons.some(b => Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14); },
+  hitButton(p) { return Scene.current === 'game' && this.shown().some(b => Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14); },
   draw() {
     if (!this.active || Scene.current !== 'game') return;
     ctx.save();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (const b of this.buttons) {
+    for (const b of this.shown()) {
       ctx.fillStyle = this.state[b.a] ? 'rgba(194,163,104,0.35)' : 'rgba(255,255,255,0.08)';
       ctx.strokeStyle = 'rgba(222,212,191,0.35)';
       ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -1333,12 +1335,29 @@ const G = {
     const loaded = Saves.read(slot);
     if (!loaded) return false;
     this.slot = slot; this.d = this.merge(this.defaults(slot, ''), clone(loaded)); this.d.meta.slot = slot;
-    this.active = true; this.autosaveT = 0;
+    this.active = true; this.autosaveT = 0; this.repair();
     const p = this.d.player.position;
     if (atRest) this.pendingSpawn = { room: this.d.respawn.room, pos: this.d.respawn.position };
     else if (p && p.length === 2) this.pendingSpawn = { room: this.d.player.room, pos: p };
     else this.pendingSpawn = { room: this.d.player.room, entry: this.d.player.entry || 'start' };
     return true;
+  },
+  repair() { // arregla en silencio lo que dejaron mal las versiones anteriores a la 2.4.2
+    const d = this.d, q = d.quests, c = d.world.collected, done = id => q.completed.includes(id);
+    const finish = id => { delete q.active[id]; if (!done(id)) q.completed.push(id); };
+    // la misión «El Núcleo de Vhaldria» nunca se completaba
+    if (d.story.flags.eco_derrotado && q.active.m5_nucleo) { finish('m5_nucleo'); finish('m6_eco'); }
+    else if (q.active.m5_nucleo && d.inventory.documents.includes('doc_torre')) { finish('m5_nucleo'); q.active.m6_eco = true; }
+    // «La ciudad enterrada» no se completaba si los registros se leían antes
+    if (q.active.v3_ciudad && ['vdoc_pueblo', 'vdoc_campana', 'vdoc_alcalde'].every(x => d.inventory.documents.includes(x))) { finish('v3_ciudad'); if (!done('v4_corazon')) q.active.v4_corazon = true; }
+    // «Las Ruinas Silenciosas» nunca se completaba
+    if (q.active.mm3_ruinas && d.abilities.unlocked.includes('impulso_sub')) { finish('mm3_ruinas'); if (!done('mm4_palacio') && !q.active.mm4_palacio) q.active.mm4_palacio = true; }
+    // las reliquias de Edran y las de Orel compartían nombre: recoger unas borraba las otras
+    for (let i = 1; i <= 3; i++) {
+      if (done('mo_reliquias')) this.addTo(c, 'mreliquia_' + i);
+      const k = c.indexOf('reliquia_' + i);
+      if (k >= 0 && !done('s_restos') && !this.hasKey('reliquia_' + i)) c.splice(k, 1);
+    }
   },
   save(reason) {
     if (!this.active || !this.slot || !this.d) return false;
@@ -1389,8 +1408,8 @@ const G = {
   hasKey(id) { return this.d.inventory.key_items.includes(id); },
   addKey(id) { this.addTo(this.d.inventory.key_items, id); },
   removeKey(id) { const k = this.d.inventory.key_items; const i = k.indexOf(id); if (i >= 0) k.splice(i, 1); },
-  countKey(prefix) { return this.d.inventory.key_items.filter(k => k.startsWith(prefix)).length; },
-  addDocument(id) { return this.addTo(this.d.inventory.documents, id); },
+  countKey(prefix) { return this.d.inventory.key_items.filter(k => k.startsWith(prefix) && /^\d+$/.test(k.slice(prefix.length))).length; },
+  addDocument(id) { const isNew = this.addTo(this.d.inventory.documents, id); if (id === 'doc_torre' && this.questState('m5_nucleo') === 'active') advanceMain('m5_nucleo'); return isNew; },
   bossDefeated(id) { return this.d.world.bosses_defeated.includes(id) || this.d.world.elites_defeated.includes(id); },
   markBoss(id, elite) { this.addTo(this.d.world[elite ? 'elites_defeated' : 'bosses_defeated'], id); this.d.abilities.mastery++; },
   owns(id) { return this.d.weapons.owned.includes(id); },
@@ -3156,14 +3175,14 @@ class Mario extends Hermano {
     this.chase = [{ speed: 72, accel: 300, min: 100, max: 220, pause: 0.5, maxChase: 2.0, anim: 'walk' }];
     this.ranges = { mSlam: [0, 250], mJump: [180, 9999] };
     this.climbMove = this.mJump;
-    this.blockT = 0; this.blocks = 0; this.blockWin = 0; this.guardBroken = 0;
+    this.blockT = 0; this.guardHits = 0; this.blockWin = 0; this.guardBroken = 0;
   }
-  tick(dt) { this.blockWin = Math.max(0, this.blockWin - dt); if (this.blockWin <= 0) this.blocks = 0; this.guardBroken = Math.max(0, this.guardBroken - dt); }
+  tick(dt) { this.blockWin = Math.max(0, this.blockWin - dt); if (this.blockWin <= 0) this.guardHits = 0; this.guardBroken = Math.max(0, this.guardBroken - dt); }
   guarding(dmg, dir, opts) {
     if (this.gen || this.guardBroken > 0 || opts.fromAbove || opts.explosion || dmg >= 30 || dir !== -this.facing) return false;
-    this.blocks++; this.blockWin = 2;
-    if (this.blocks >= 3) { // tres golpes seguidos rompen su guardia
-      this.blocks = 0; this.guardBroken = 2.5; this.stagger(1.2); this.flash = 0.3;
+    this.guardHits++; this.blockWin = 2;
+    if (this.guardHits >= 3) { // tres golpes seguidos rompen su guardia
+      this.guardHits = 0; this.guardBroken = 2.5; this.stagger(1.2); this.flash = 0.3;
       sfx('break', 0, 1); Fx.burst(this.x + this.facing * 30, this.y - 50, '#f2e6cc', 18, 300); Cam.shake(6, 0.3); UI.toast('¡Guardia de Marioth rota!');
       return false;
     }
@@ -3819,6 +3838,7 @@ const World = {
     Audio2.play(def.music || 'exploracion');
     if (id === 'V02' && G.questState('m1_despertar') === 'active') advanceMain('m1_despertar');
     if (id === 'C07' && G.questState('m2_ciudad') === 'active') G.completeQuest('m2_ciudad');
+    if (id === 'T03' && G.questState('m5_nucleo') === 'active') advanceMain('m5_nucleo');
   },
   entryPos(entry) {
     const e = this.room.def.entries || {};
@@ -4721,16 +4741,21 @@ class ChoiceBox {
     Object.assign(this, { title, message, cancel, res });
     const self = this;
     this.menu = new ListMenu(options.map((o, k) => ({ label: o, action: () => self.done(k) })), { x: W / 2 - 220, y: 340, w: 440, h: 46, size: 22 });
+    this.layout();
+  }
+  layout() {
+    const n = this.menu.items.length, ml = wrap(this.message, 520, 20).length * 26;
+    const step = Math.min(52, Math.floor((H - 40 - 114 - ml) / n)), h = 114 + ml + n * step;
+    this.py = Math.max(20, Math.min(190, H - 20 - h)); this.ph = h; this.menu.h = step - 6; this.menu.size = step < 42 ? 19 : 22; this.menu.y = this.py + 102 + ml;
   }
   done(k) { UI.pop(this); Input.consume('accept'); Input.consume('jump'); this.res(k); }
   update() { this.menu.update(); if (Input.pressed('cancel') && this.cancel >= 0) { sfx('ui_back'); this.done(this.cancel); } }
   draw() {
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, W, H);
-    const h = 140 + this.menu.items.length * 52;
-    panel(W / 2 - 300, 190, 600, h);
-    text(this.title, W / 2, 236, 28, C.gold, 'center', 600, FONT_T);
-    wrap(this.message, 520, 20).forEach((l, i) => text(l, W / 2, 276 + i * 26, 20, C.bone, 'center'));
-    this.menu.y = 292 + wrap(this.message, 520, 20).length * 26;
+    this.layout(); const py = this.py;
+    panel(W / 2 - 300, py, 600, this.ph);
+    text(this.title, W / 2, py + 46, 28, C.gold, 'center', 600, FONT_T);
+    wrap(this.message, 520, 20).forEach((l, i) => text(l, W / 2, py + 86 + i * 26, 20, C.bone, 'center'));
     this.menu.draw();
   }
 }
@@ -4773,10 +4798,11 @@ class ShopMenu {
     this.items.forEach((it, k) => {
       const r = this.rowRect(k), f = k === this.i;
       if (f) { ctx.fillStyle = 'rgba(194,163,104,0.12)'; ctx.fillRect(r.x, r.y, r.w, r.h); diamond(r.x - 12, r.y + r.h / 2, 5, C.gold); }
-      text(it.name, r.x + 14, r.y + 32, 20, it.available ? (f ? '#f3ead8' : C.bone) : C.ash, 'left', 600);
+      let ns = 20; ctx.font = `600 20px ${FONT}`; const nw = ctx.measureText(L(it.name)).width, room = r.w - 24 - (it.coins ? 72 : 0) - (it.fragments ? 60 : 0); if (nw > room) ns = Math.max(13, Math.floor(20 * room / nw));
+      text(it.name, r.x + 14, r.y + 32, ns, it.available ? (f ? '#f3ead8' : C.bone) : C.ash, 'left', 600);
       let px = r.x + r.w - 10;
-      if (it.fragments) { text(String(it.fragments), px, r.y + 32, 20, C.bone, 'right', 600); px -= 34; HUDDraw.fragment(px + 8, r.y + 25); px -= 22; }
-      if (it.coins) { text(String(it.coins), px, r.y + 32, 20, C.bone, 'right', 600); px -= 40; HUDDraw.coin(px + 12, r.y + 25); }
+      if (it.fragments) { text(String(it.fragments), px, r.y + 32, 20, C.bone, 'right', 600); px -= ctx.measureText(String(it.fragments)).width + 16; HUDDraw.fragment(px, r.y + 25); px -= 24; }
+      if (it.coins) { text(String(it.coins), px, r.y + 32, 20, C.bone, 'right', 600); px -= ctx.measureText(String(it.coins)).width + 16; HUDDraw.coin(px, r.y + 25); }
     });
     const back = this.rowRect(this.items.length);
     button('Salir de la tienda', back.x, back.y, back.w, back.h, this.i === this.items.length, true, 20);
@@ -4843,7 +4869,7 @@ const HUDDraw = {
     // habilidades
     const ab = ['explosion', 'garra', 'manto', 'eco'];
     ab.forEach((id, i) => {
-      const x = W - 196 + i * 40, y = 130, has = G.hasAbility(id), afford = p.energy >= ABILITIES[id].cost;
+      const x = W - 212 + i * 40, y = 130, has = G.hasAbility(id), afford = p.energy >= ABILITIES[id].cost;
       ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4);
       ctx.fillStyle = has ? (afford ? '#1c1328' : '#120e18') : 'rgba(0,0,0,0.35)'; ctx.fillRect(-12, -12, 24, 24);
       ctx.strokeStyle = has ? (afford ? C.violet : '#4a3d5e') : rgba('#ded4bf', 0.15); ctx.lineWidth = 2; ctx.strokeRect(-12, -12, 24, 24);
@@ -5035,6 +5061,9 @@ class MapView extends SubView {
   }
 }
 class InventoryView extends SubView {
+  rows() { return 10; }
+  scrollTo(n) { this.top = clamp(this.top || 0, Math.max(0, this.i - this.rows() + 1), this.i); this.top = clamp(this.top, 0, Math.max(0, n - this.rows())); return this.top; }
+  arrows() { return [R(300, 606, 90, 34), R(410, 606, 90, 34)]; } // ▲ ▼ para ratón y pantalla táctil
   constructor() { super(); this.tab = 0; this.i = 0; this.reading = null; this.tabs = ['Armas', 'Objetos', 'Documentos', 'Habilidades y mejoras']; }
   list() {
     const d = G.d;
@@ -5056,7 +5085,10 @@ class InventoryView extends SubView {
     if (Input.pressed('down') && l.length) { this.i = (this.i + 1) % l.length; sfx('ui_move', 0.02, 0.5); }
     const m = Input.mouse;
     this.tabs.forEach((t, k) => { if (m.clicked && inRect(m, R(120 + k * 260, 92, 250, 40))) { this.tab = k; this.i = 0; sfx('ui_move'); } });
-    l.forEach((it, k) => { const r = R(120, 160 + k * 44, 560, 40); if (inRect(m, r)) { if (m.moved) this.i = k; if (m.clicked) { this.i = k; this.activate(l); } } });
+    if (Input.wheel && l.length) { this.i = clamp(this.i + Input.wheel, 0, l.length - 1); sfx('ui_move', 0.02, 0.3); }
+    if (m.clicked && l.length > this.rows()) this.arrows().forEach((r, k) => { if (inRect(m, r)) { this.i = k ? Math.min(l.length - 1, this.top + this.rows() * 2 - 1) : Math.max(0, this.top - this.rows()); sfx('ui_move', 0.02, 0.5); } });
+    const top = this.scrollTo(l.length);
+    l.forEach((it, k) => { if (k < top || k >= top + this.rows()) return; const r = R(120, 160 + (k - top) * 44, 560, 40); if (inRect(m, r)) { if (m.moved) this.i = k; if (m.clicked) { this.i = k; this.activate(l); } } });
     if (Input.pressed('accept') || Input.pressed('attack')) this.activate(l);
   }
   async activate(l) {
@@ -5079,8 +5111,15 @@ class InventoryView extends SubView {
     text('Inventario', 120, 60, 32, C.bone, 'left', 600, FONT_T);
     const l = this.list();
     if (!l.length) text('Nada por aquí todavía.', 130, 190, 20, C.ash);
+    const top = this.scrollTo(l.length);
+    if (l.length > this.rows()) {
+      const [ua, da] = this.arrows();
+      text('▲', ua.x + 45, ua.y + 24, 18, top > 0 ? C.gold : '#3a352c', 'center', 600); text('▼', da.x + 45, da.y + 24, 18, top + this.rows() < l.length ? C.gold : '#3a352c', 'center', 600);
+      text(`${this.i + 1} / ${l.length}`, 680, 630, 16, C.ash, 'right');
+    }
     l.forEach((it, k) => {
-      const r = R(120, 160 + k * 44, 560, 40), f = k === this.i;
+      if (k < top || k >= top + this.rows()) return;
+      const r = R(120, 160 + (k - top) * 44, 560, 40), f = k === this.i;
       if (f) { ctx.fillStyle = 'rgba(194,163,104,0.12)'; ctx.fillRect(r.x, r.y, r.w, r.h); diamond(r.x - 10, r.y + 20, 5, C.gold); }
       text(it.name, r.x + 12, r.y + 27, 20, f ? '#f3ead8' : C.bone, 'left', 600);
     });
@@ -5088,7 +5127,8 @@ class InventoryView extends SubView {
     panel(720, 160, 440, 400, 0.6);
     if (sel) wrap(sel.desc, 400, 20).forEach((ln, k) => text(ln, 740, 196 + k * 28, 20, C.boneDim));
     if (this.tab === 0) {
-      text('Armas conseguidas: ' + (G.d.weapons.owned.map(w => WEAPONS[w].name).join(', ') || 'ninguna'), 740, 520, 17, C.ash);
+      const own = wrap(L('Armas conseguidas: ') + (G.d.weapons.owned.map(w => L(WEAPONS[w].name)).join(', ') || L('ninguna')), 400, 17);
+      own.forEach((ln, k) => text(ln, 740, 520 - (own.length - 1 - k) * 22, 17, C.ash));
       text('Aceptar sobre una ranura para cambiar el arma.', 740, 545, 17, C.ash);
     }
     this.drawBack();
@@ -5098,34 +5138,46 @@ class InventoryView extends SubView {
       ctx.fillStyle = '#d9ccb0'; ctx.fillRect(300, 80, 680, 560);
       ctx.strokeStyle = '#8a7553'; ctx.lineWidth = 3; ctx.strokeRect(310, 90, 660, 540);
       text(d[0], W / 2, 140, 30, '#3a2a1e', 'center', 600, FONT_T);
+      const paras = d[1].map(p => wrap(p, 580, 21)), lh = Math.min(28, (424 - paras.length * 10) / Math.max(1, paras.reduce((a, p) => a + p.length, 0)));
       let y = 196;
-      for (const p of d[1]) { for (const ln of wrap(p, 580, 21)) { text(ln, 350, y, 21, '#2a1f17'); y += 28; } y += 10; }
+      for (const p of paras) { for (const ln of p) { text(ln, 350, y, 21, '#2a1f17'); y += lh; } y += 10; }
     }
   }
 }
 class QuestsView extends SubView {
-  update() { this.checkBack(); }
+  constructor() { super(); this.off = 0; this.max = 0; }
+  arrows() { return [R(W / 2 - 220, H - 65, 90, 34), R(W / 2 + 130, H - 65, 90, 34)]; }
+  update(dt) {
+    if (this.checkBack()) return;
+    const m = Input.mouse, d = (Input.down('down') ? 1 : 0) - (Input.down('up') ? 1 : 0);
+    this.off += d * 480 * (dt || 1 / 60) + (Input.wheel || 0) * 70;
+    if (m.clicked) this.arrows().forEach((r, k) => { if (inRect(m, r)) { this.off += k ? 260 : -260; sfx('ui_move', 0.02, 0.5); } });
+    this.off = clamp(this.off, 0, this.max);
+  }
   draw() {
     ctx.fillStyle = 'rgba(6,6,10,0.96)'; ctx.fillRect(0, 0, W, H);
     text('Misiones', 120, 70, 34, C.bone, 'left', 600, FONT_T);
-    const act = Object.keys(G.d.quests.active), done = G.d.quests.completed;
-    let y = 120;
+    const act = Object.keys(G.d.quests.active).filter(id => QUESTS[id]), done = G.d.quests.completed.filter(id => QUESTS[id]);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 92, W, H - 92 - 82); ctx.clip();
+    const y00 = 120 - this.off; let y = y00;
     text('En curso', 120, y, 22, C.gold, 'left', 600, FONT_T); y += 12;
     if (!act.length) { text('Ninguna.', 130, y + 26, 19, C.ash); y += 36; }
     act.sort((a, b) => (QUESTS[a][1] === 'Principal' ? -1 : 0) - (QUESTS[b][1] === 'Principal' ? -1 : 0));
     for (const id of act) {
-      const q = QUESTS[id];
+      const q = QUESTS[id], pr = questProgress(id);
       y += 30;
       diamond(130, y - 7, 5, q[1] === 'Principal' ? C.gold : C.violet);
       text(q[0], 146, y, 21, C.bone, 'left', 600);
-      text(q[1] + (questProgress(id) ? '  ·  ' + questProgress(id) : ''), 1160, y, 17, C.boneDim, 'right', 500);
-      y += 24; text(q[2], 146, y, 18, C.boneDim);
-      if (y > H - 200) break;
+      text(L(q[1]) + (pr ? '  ·  ' + L(pr) : ''), 1160, y, 17, C.boneDim, 'right', 500);
+      y += 24; for (const l of wrap(q[2], 1010, 18)) { text(l, 146, y, 18, C.boneDim); y += 22; } y -= 22;
     }
     y += 40;
-    text('Completadas', 120, y, 22, C.gold, 'left', 600, FONT_T);
+    text(L('Completadas') + (done.length ? ` (${done.length})` : ''), 120, y, 22, C.gold, 'left', 600, FONT_T);
     y += 30;
-    wrap(done.map(id => QUESTS[id][0]).join('  ·  ') || 'Ninguna todavía.', 1040, 18).slice(0, 4).forEach(l => { text(l, 130, y, 18, C.ash); y += 24; });
+    wrap(done.map(id => L(QUESTS[id][0])).join('  ·  ') || 'Ninguna todavía.', 1040, 18).forEach(l => { text(l, 130, y, 18, C.ash); y += 24; });
+    ctx.restore();
+    this.max = Math.max(0, y - y00 - (H - 92 - 82 - 40));
+    if (this.max > 0) { const [ua, da] = this.arrows(); text('▲', ua.x + 45, ua.y + 24, 18, this.off > 1 ? C.gold : '#3a352c', 'center', 600); text('▼', da.x + 45, da.y + 24, 18, this.off < this.max - 1 ? C.gold : '#3a352c', 'center', 600); }
     this.drawBack();
   }
 }
@@ -5224,9 +5276,9 @@ class OptionsMenu extends SubView {
         text('Estas teclas son las de siempre cuando juegas solo.', W / 2, H - 36, 15, C.ash, 'center');
       } else {
         const m1 = Settings.v.coopLayout === 'compacto' ? KEYMAP_P1_COMPACT : KEYMAP, m2 = keymapP2();
-        text('Acción', 130, y0, 18, C.gold, 'left', 600); text('Ivo (teclado)', 470, y0, 18, C.gold, 'left', 600); text('Silas (teclado)', 700, y0, 18, '#d8b98a', 'left', 600); const pIvo = Settings.v.padOwner === 'ivo'; text(pIvo ? 'Mando de Ivo' : 'Mando de Mac', 930, y0, 18, pIvo ? C.gold : '#d8b98a', 'left', 600);
+        text('Acción', 130, y0, 18, C.gold, 'left', 600); text('Ivo (teclado)', 470, y0, 18, C.gold, 'left', 600); text('Silas (teclado)', 700, y0, 18, '#d8b98a', 'left', 600); const pIvo = Settings.v.padOwner === 'ivo'; text(pIvo ? 'Mando de Ivo' : 'Mando de Silas', 930, y0, 18, pIvo ? C.gold : '#d8b98a', 'left', 600);
         ACT.forEach((r, i) => { const y = y0 + 28 + i * 24; text(r[0], 130, y, 17, C.bone); text(cell(m1, r[1]), 470, y, 17, C.boneDim); text(cell(m2, r[1], true), 700, y, 17, '#bfa07a'); text(!pIvo && (r[1] === 'map' || r[1] === 'pause') ? '—' : r[1] === 'x_shadow' ? L('Abajo') + ' + ' + padAct('dash') : r[1] === 'x_glide' ? padAct('jump') : r[1] === 'x_climb' ? L('Arriba') + ' / ' + L('Abajo') : PAD_ACTIONS.includes(r[1]) ? padAct(r[1]) : r[2], 930, y, 17, pIvo ? C.boneDim : '#bfa07a'); });
-        text('Teclas en 2 jugadores: ' + (Settings.v.coopLayout === 'compacto' ? 'teclado compacto' : 'teclado numérico') + ' · ' + (Settings.v.padOwner === 'ivo' ? 'Con un mando, el mando es de Ivo y Mac usa el teclado.' : 'Con un mando, el mando es de Mac e Ivo usa el teclado.') + ' Con dos, uno para cada uno.', W / 2, H - 36, 15, C.ash, 'center');
+        text(L(Settings.v.coopLayout === 'compacto' ? tr('Teclado compacto.', 'Compact keyboard.') : tr('Teclado numérico.', 'Numeric keypad.')) + ' ' + L(Settings.v.padOwner === 'ivo' ? tr('Con un mando, el mando es de Ivo y Silas usa el teclado.', 'With one gamepad, Ivo uses it and Silas uses the keyboard.') : tr('Con un mando, el mando es de Silas e Ivo usa el teclado.', 'With one gamepad, Silas uses it and Ivo uses the keyboard.')) + ' ' + L(tr('Con dos, uno para cada uno.', 'With two, one each.')), W / 2, H - 36, 15, C.ash, 'center');
       }
       if (this.ctab !== 'pad') text('◀ ▶ para cambiar de apartado', W / 2, H - 60, 15, C.ash, 'center');
     } else {
@@ -5234,7 +5286,7 @@ class OptionsMenu extends SubView {
       text('IVO: The Hollow Crown', W / 2, y, 24, C.gold, 'center', 600, FONT_T); y += 50;
       for (const l of ['Diseño del mundo, personajes y arte de referencia: el autor del proyecto.', 'Sprites extraídos de las hojas de personaje proporcionadas.', 'El Valle de Ceniza: personajes, enemigos, jefes y fondos dibujados con código para el proyecto.', ...MUSIC.credits]) { text(l, W / 2, y, 20, C.bone, 'center'); y += 34; }
       y += 20; text('Pistas:', W / 2, y, 20, C.gold, 'center', 600); y += 32;
-      for (const t of Object.values(MUSIC.tracks)) { text(t.title, W / 2, y, 18, C.boneDim, 'center'); y += 26; }
+      Object.values(MUSIC.tracks).forEach((t, k) => text(t.title, W / 2 + (k % 3 - 1) * 370, y + Math.floor(k / 3) * 26, 18, C.boneDim, 'center'));
     }
   }
 }
@@ -5717,7 +5769,7 @@ const Tutorial = {
     if (Input.keys.has('F1')) { Input.keys.delete('F1'); this.skip(); }
     if (Input.mouse.clicked && inRect(Input.mouse, this.skipRect())) this.skip();
   },
-  skipRect() { return R(W / 2 + 250, 80, 110, 28); },
+  skipRect() { return R(W / 2 + 280, 92, 108, 26); },
   // Texto con [teclas] dibujadas como botones.
   drawRich(str, cx, y, maxW, size = 20) {
     const lines = wrap(str, maxW, size, 500);
@@ -5743,20 +5795,20 @@ const Tutorial = {
     if (this.active()) {
       const steps = this.steps(), s = steps[this.step];
       const txt = fillKeys(L(s.text));
-      const n = wrap(txt, 640, 20).length, h = 74 + n * 30;
-      panel(W / 2 - 370, 70, 740, h, 0.9);
-      text(`Tutorial · ${s.title}`, W / 2 - 340, 102, 22, C.gold, 'left', 600, FONT_T);
-      steps.forEach((_, i) => diamond(W / 2 + 120 + i * 13, 96, i === this.step ? 5 : 3, i < this.step ? C.gold : i === this.step ? '#f3ead8' : C.ash));
+      const n = wrap(txt, 570, 20).length, h = 74 + n * 30;
+      panel(W / 2 - 240, 78, 640, h, 0.9);
+      text(`Tutorial · ${s.title}`, W / 2 - 215, 110, 22, C.gold, 'left', 600, FONT_T);
+      steps.forEach((_, i) => diamond(W / 2 + 130 + i * 13, 104, i === this.step ? 5 : 3, i < this.step ? C.gold : i === this.step ? '#f3ead8' : C.ash));
       const r = this.skipRect(); text('Omitir (F1)', r.x + r.w, r.y + 18, 15, inRect(Input.mouse, r) ? C.bone : C.ash, 'right', 600);
-      this.drawRich(txt, W / 2, 138, 660);
+      this.drawRich(txt, W / 2 + 80, 146, 600);
     } else if (this.tip) {
       const a = clamp(Math.min(this.tipT, 11 - this.tipT) / 0.4, 0, 1);
       ctx.globalAlpha = a;
       const txt = fillKeys(L(this.tip.text));
-      const n = wrap(txt, 640, 20).length, h = 70 + n * 30;
-      panel(W / 2 - 370, 70, 740, h, 0.9);
-      text(`Nuevo · ${this.tip.title}`, W / 2 - 340, 102, 22, C.gold, 'left', 600, FONT_T);
-      this.drawRich(txt, W / 2, 138, 660);
+      const n = wrap(txt, 570, 20).length, h = 70 + n * 30;
+      panel(W / 2 - 240, 78, 640, h, 0.9);
+      text(`Nuevo · ${this.tip.title}`, W / 2 - 215, 110, 22, C.gold, 'left', 600, FONT_T);
+      this.drawRich(txt, W / 2 + 80, 146, 600);
       ctx.globalAlpha = 1;
     }
   },
@@ -5986,7 +6038,8 @@ Object.assign(QUESTS, {
   x_liquido: [tr('Lo que sube del fondo', 'What Rises from Below'), tr('Secreta', 'Secret'), tr('Bajo el Lago de Ceniza hay una grieta donde el líquido negro respira.', 'Beneath the Ash Lake there is a crack where the black liquid breathes.')],
 });
 const VALLE_ORDER = ['v1_camino', 'v2_desaparecidos', 'v3_ciudad', 'v4_corazon', 'v5_descenso'];
-function advanceValle(id) { G.completeQuest(id); const i = VALLE_ORDER.indexOf(id); if (i >= 0 && i + 1 < VALLE_ORDER.length) G.startQuest(VALLE_ORDER[i + 1]); }
+function advanceValle(id) { G.completeQuest(id); const i = VALLE_ORDER.indexOf(id); if (i >= 0 && i + 1 < VALLE_ORDER.length) G.startQuest(VALLE_ORDER[i + 1]); if (id === 'v2_desaparecidos' && valleRegistros()) advanceValle('v3_ciudad'); }
+function valleRegistros() { return ['vdoc_pueblo', 'vdoc_campana', 'vdoc_alcalde'].every(d => G.d.inventory.documents.includes(d)); }
 const _questProgress0 = questProgress;
 questProgress = function (id) {
   const g = G, f = k => !!g.flag(k);
@@ -7429,8 +7482,10 @@ for (const [k, name] of Object.entries(VA)) AREA_ZONE[name] = 'v_' + k;
 // ---------------------------------------------------------------- constructor de salas
 function vshell(w, h, o = {}) {
   const s = [], F = h - 80, wall = (x, list) => { let y = 0; for (const [a, b] of (list || []).slice().sort((p, q) => p[0] - q[0])) { if (a > y) s.push([x, y, 64, a - y]); y = b; } if (y < F) s.push([x, y, 64, F - y]); };
-  if (!o.noFloor) { if (o.bottom) s.push([0, F, o.bottom[0], 80], [o.bottom[1], F, w - o.bottom[1], 80]); else s.push([0, F, w, 80]); }
-  if (o.top) s.push([0, 0, o.top[0], 32], [o.top[1], 0, w - o.top[1], 32]); else s.push([0, 0, w, 32]);
+  // un techo o un suelo puede tener varios huecos
+  const strip = (y, t, gap) => { let x = 0; for (const [a, b] of !gap ? [] : Array.isArray(gap[0]) ? gap.slice().sort((p, q) => p[0] - q[0]) : [gap]) { if (a > x) s.push([x, y, a - x, t]); x = b; } if (x < w) s.push([x, y, w - x, t]); };
+  if (!o.noFloor) strip(F, 80, o.bottom);
+  strip(0, 32, o.top);
   wall(0, o.left); wall(w - 64, o.right);
   return s;
 }
@@ -7460,7 +7515,7 @@ function buildValle() {
     platforms: [[780, 500, 160, 20], [1660, 430, 140, 20], [1880, 260, 170, 20]], hazards: [[1000, 676, 220, 28]], embers: true,
     exits: [ex('left', 440, 640, 'A01', 'right', 2560), ex('right', 440, 640, 'A03', 'left', 2560)], entries: { left: [150, 640], right: [2410, 640] },
     chests: [{ id: 'A02_cofre', pos: [1965, 260], contents: { coins: 40, potions: 1 } }],
-    enemies: [E('cenizario', 700, 640), E('cenizario', 1300, 640), E('cenizario', 2100, 640), E('ave', 1600, 300)],
+    enemies: [E('cenizario', 800, 640), E('cenizario', 1300, 640), E('cenizario', 2100, 640), E('ave', 1600, 300)],
     signs: [S(320, 640, T('Poste del camino', 'Signpost'), [T('«Refugio de los Exiliados →». Alguien tachó la flecha y escribió debajo: «Derrumbe. Por el bosque».', '"Refuge of the Exiles →". Someone crossed out the arrow and wrote below: "Rockfall. Through the forest."')])],
     decor: [{ type: 'deadtree', pos: [440, 640] }, { type: 'deadtree', pos: [1250, 640], h: 320 }, { type: 'wagon', pos: [880, 640] }, { type: 'deadtree', pos: [2300, 640] }, { type: 'crystal', pos: [1580, 540], c: '#e8603a' }],
   }));
@@ -8602,9 +8657,9 @@ Object.assign(KEY_ITEMS, {
   muestra_1: [tr('Muestra de cristal turbio', 'Clouded crystal sample'), tr('Cristal manchado de negro. Para Salia.', 'Crystal stained with black. For Salia.')],
   muestra_2: [tr('Muestra de cristal turbio', 'Clouded crystal sample'), tr('Cristal manchado de negro. Para Salia.', 'Crystal stained with black. For Salia.')],
   muestra_3: [tr('Muestra de cristal turbio', 'Clouded crystal sample'), tr('Cristal manchado de negro. Para Salia.', 'Crystal stained with black. For Salia.')],
-  reliquia_1: [tr('Brújula de los Hundidos', 'Compass of the Drowned'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
-  reliquia_2: [tr('Copa de nácar', 'Nacre goblet'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
-  reliquia_3: [tr('Campana de coral', 'Coral bell'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
+  mreliquia_1: [tr('Brújula de los Hundidos', 'Compass of the Drowned'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
+  mreliquia_2: [tr('Copa de nácar', 'Nacre goblet'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
+  mreliquia_3: [tr('Campana de coral', 'Coral bell'), tr('Una reliquia de la ciudad. Para Orel.', 'A relic of the city. For Orel.')],
   corona_mareas: [tr('Corona de las Mareas', 'Crown of the Tides'), tr('La corona de la Reina. Tu energía oscura se recupera más rápido.', 'The Queen\'s crown. Your dark energy recovers faster.')],
   escama_leviatan: [tr('Escama del Leviatán', 'Leviathan Scale'), tr('Más grande que tu mano y más dura que el hierro. Recibes un 15 % menos de daño.', 'Bigger than your hand and harder than iron. You take 15% less damage.')],
 });
@@ -8636,7 +8691,7 @@ questProgress = function (id) {
     case 'mm4_palacio': return `Lágrimas de cristal: ${g.countKey('lagrima_')} / 3`;
     case 'mm5_reina': return tr('Derrota a la Reina Abismal.', 'Defeat the Abyssal Queen.');
     case 'mn_espiritus': return tr('Peces liberados', 'Fish freed') + `: ${['pez_1', 'pez_2', 'pez_3'].filter(f).length} / 3`;
-    case 'mo_reliquias': return tr('Reliquias', 'Relics') + `: ${g.countKey('reliquia_')} / 3`;
+    case 'mo_reliquias': return tr('Reliquias', 'Relics') + `: ${g.countKey('mreliquia_')} / 3`;
     case 'ms_muestras': return tr('Muestras', 'Samples') + `: ${g.countKey('muestra_')} / 3`;
     case 'mv_memorias': return tr('Memorias', 'Memories') + `: ${['mdoc_varek1', 'mdoc_varek2', 'mdoc_varek3'].filter(d => g.d.inventory.documents.includes(d)).length} / 3`;
     case 'mx_leviatan': return g.bossDefeated('leviatan') ? tr('El Leviatán vuelve a dormir.', 'The Leviathan sleeps again.') : tr('Sigue la corriente guía más allá de la Fosa.', 'Follow the guide current beyond the Trench.');
@@ -8743,8 +8798,8 @@ Object.assign(Talk, {
       G.startQuest('mo_reliquias');
       L0.push(tr('Ya que vas a la Ciudad Hundida: allí quedan tres reliquias de la corte. Una brújula, una copa y una campana. Te las pago con algo mejor que perlas.', 'Since you\'re going to the Sunken City: three court relics are still there. A compass, a goblet and a bell. I\'ll pay you with something better than pearls.'));
     }
-    if (q('mo_reliquias') === 'active' && G.countKey('reliquia_') >= 3) {
-      MQ.give('reliquia_', 3); G.completeQuest('mo_reliquias'); G.setFlag('orel_stock2'); G.setFlag('mapa_mar'); MQ.addPerlas(12);
+    if (q('mo_reliquias') === 'active' && G.countKey('mreliquia_') >= 3) {
+      MQ.give('mreliquia_', 3); G.completeQuest('mo_reliquias'); G.setFlag('orel_stock2'); G.setFlag('mapa_mar'); MQ.addPerlas(12);
       L0.push(tr('¡Las tres! Mira cómo brillan. Toma doce perlas, y quédate esta carta del mar: ahora el mapa te muestra todo.', 'All three! Look how they shine. Take twelve pearls, and keep this sea chart: now the map shows you everything.'),
         tr('Y he abierto el cajón bueno. Echa un vistazo.', 'And I\'ve opened the good drawer. Take a look.'));
     }
@@ -8788,7 +8843,8 @@ Object.assign(Talk, {
   },
   _varek() {
     const L0 = [], q = G.questState.bind(G);
-    if (World.roomId === 'M27') { // antecámara: después de la Reina
+    const pending = (G.hasKey('sello_guardia') && !G.owns('hacha')) || (q('mv_memorias') === 'active' && ['mdoc_varek1', 'mdoc_varek2', 'mdoc_varek3'].every(MQ.doc));
+    if (World.roomId === 'M27' && !pending && G.flag('varek_conocido')) { // antecámara: después de la Reina
       if (G.bossDefeated('reina')) return Talk.r('varek', [tr('…La oí. Al final. Dijo mi nombre.', '…I heard her. At the end. She said my name.'), tr('Ve a la Torre de las Corrientes. Lo que buscas no está abajo, chico. Nunca lo estuvo.', 'Go to the Tower of Currents. What you seek is not below, kid. It never was.')]);
       return Talk.r('varek', [tr('Detrás de esa puerta está ella. No le hagas daño si puedes evitarlo… y si no puedes, no dudes.', 'Behind that door is she. Don\'t hurt her if you can avoid it… and if you can\'t, don\'t hesitate.')]);
     }
@@ -9607,7 +9663,7 @@ class LeviatanDormido extends Boss {
   hideAt(side) { this.side = side; this.x = side > 0 ? this.arenaW + 160 : -160; this.exposed = 0; }
   tick(dt) {
     this.t2 += dt; this.exposed = Math.max(0, this.exposed - dt); this.mouth = moveToward(this.mouth, 0, dt * 2);
-    if (this.vortex > 0) { this.vortex -= dt; const p = this.pl(); p.x += this.vside * 150 * dt; if (Math.random() < 0.5) MarWater.spawn(rnd(0, this.arenaW), rnd(200, this.floorY), 1, 140); }
+    if (this.vortex > 0) { this.vortex -= dt; const p = this.pl(), nx = p.x + this.vside * 150 * dt, ex = nx + this.vside * 14; if (!Phys.pointSolid(ex, p.y - 30) && !Phys.pointSolid(ex, p.y - 6) && ex > 0 && ex < World.room.w) p.x = nx; if (Math.random() < 0.5) MarWater.spawn(rnd(0, this.arenaW), rnd(200, this.floorY), 1, 140); }
   }
   *mBite() { // asoma con los ojos encendidos y cruza mordiendo a la altura de Ivo; se queda atascado al final
     const side = Math.random() < 0.5 ? -1 : 1, p = this.pl(), y = clamp(p.y + 20, 300, this.floorY + 20);
@@ -9760,7 +9816,7 @@ function buildMar() {
   }));
   // ---- 4. CUEVAS DE NÁCAR
   add(mroom('M08', T('Cuevas de Nácar', 'Nacre Caves'), MA.nacar, [5.5, 3], [2560, 720], 'mar_profundo', 308, {
-    dark: 0.55, solids: [[900, 560, 200, 80], [1500, 520, 160, 120]], platforms: [[1150, 440, 150, 20], [1700, 400, 150, 20]],
+    dark: 0.55, solids: [[900, 560, 200, 80], [1500, 520, 160, 120]], platforms: [[1150, 440, 150, 20], [1700, 400, 150, 20], [1930, 280, 140, 20], [2040, 150, 130, 20]],
     pickups: [{ id: 'M08_perla1', kind: 'pearl', value: 2, pos: [1000, 560] }, { id: 'M08_perla2', kind: 'pearl', value: 2, pos: [1775, 400] }],
     enemies: [{ type: 'cangrejo', pos: [700, 640] }, { type: 'cangrejo', pos: [1900, 640] }, { type: 'espectro', pos: [1300, 300] }],
     decor: [{ type: 'shell', pos: [400, 640] }, { type: 'mcrystal', pos: [1250, 640], h: 120, c: '#d8c8f0' }, { type: 'shell', pos: [2100, 640], s: 1.2 }, { type: 'mcrystal', pos: [2400, 640], h: 90, c: '#f0e0ff' }],
@@ -9808,15 +9864,15 @@ function buildMar() {
   // ---- 6. CIUDAD HUNDIDA
   add(mroom('M13', T('Avenida Hundida', 'Sunken Avenue'), MA.ciudad, [12.5, 1], [2560, 1440], 'mar', 314, {
     water: [[64, 500, 2432, 860]], solids: [[64, 640, 300, 40], [2200, 640, 296, 40], [800, 1000, 400, 50], [1500, 900, 300, 50]],
-    pickups: [{ id: 'sello_guardia', kind: 'mkey', pos: [1000, 1000] }, { id: 'reliquia_1', kind: 'mrelic', pos: [2350, 1360] }, { id: 'M13_perla', kind: 'pearl', value: 4, pos: [1650, 900] }],
+    pickups: [{ id: 'sello_guardia', kind: 'mkey', pos: [1000, 1000] }, { id: 'mreliquia_1', kind: 'mrelic', pos: [2350, 1360] }, { id: 'M13_perla', kind: 'pearl', value: 4, pos: [1650, 900] }],
     signs: [{ pos: [300, 1360], document: 'mdoc_varek3' }, { pos: [1900, 1360], document: 'mdoc_ciudad' }],
     enemies: [{ type: 'anguila', pos: [700, 1200] }, { type: 'anguila', pos: [1800, 1150] }, { type: 'pez', pos: [1200, 700] }, { type: 'pez', pos: [2000, 800] }, { type: 'medusa', pos: [400, 900] }],
     decor: [{ type: 'arch', pos: [600, 1360], w: 320, h: 340 }, { type: 'column', pos: [1300, 1360], h: 300 }, { type: 'statue', pos: [2100, 1360] }, { type: 'lamp', pos: [1000, 820] }, { type: 'lamp', pos: [1700, 760] }, { type: 'kelp', pos: [1500, 1360], n: 4 }, { type: 'bones', pos: [900, 1360], w: 380 }],
   }));
   add(mroom('M14', T('Plaza del Faro', 'Lighthouse Square'), MA.ciudad, [14.5, 1], [2560, 720], 'mar', 315, {
-    rest: [700, 640], platforms: [[1900, 470, 160, 20], [2150, 350, 160, 20]],
+    rest: [700, 640], platforms: [[820, 500, 150, 20], [600, 370, 150, 20], [820, 240, 150, 20], [1900, 470, 160, 20], [2150, 350, 160, 20]],
     npcs: [{ id: 'varek', pos: [1500, 640], ncond: 'palacio_abierto' }],
-    pickups: [{ id: 'reliquia_2', kind: 'mrelic', pos: [2230, 350] }],
+    pickups: [{ id: 'mreliquia_2', kind: 'mrelic', pos: [2230, 350] }],
     signs: [{ pos: [1250, 640], document: 'mdoc_varek1' }],
     decor: [{ type: 'statue', pos: [1250, 640], h: 260 }, { type: 'column', pos: [400, 640], h: 220 }, { type: 'arch', pos: [1000, 640], w: 260, h: 300 }, { type: 'lamp', pos: [1500, 300] }, { type: 'column', pos: [2400, 640], h: 180 }],
   }));
@@ -9875,7 +9931,7 @@ function buildMar() {
   // ---- 12. PUENTE DE LOS AHOGADOS
   add(mroom('M20', T('Puente de los Ahogados', 'Bridge of the Drowned'), MA.puente, [16.5, 1], [2560, 720], 'mar', 323, {
     platforms: [[600, 470, 200, 20], [1180, 400, 200, 20], [1760, 470, 200, 20], [1640, 350, 160, 20], [1830, 230, 140, 20], [1700, 110, 170, 20]],
-    pickups: [{ id: 'reliquia_3', kind: 'mrelic', pos: [1280, 400] }],
+    pickups: [{ id: 'mreliquia_3', kind: 'mrelic', pos: [1280, 400] }],
     enemies: [{ type: 'espectro', pos: [800, 300] }, { type: 'espectro', pos: [1700, 280] }, { type: 'guardian_sum', pos: [2100, 640] }],
     signs: [MS(500, 640, T('Nombres en la barandilla', 'Names on the railing'), [T('Cientos de nombres grabados en el bronce. Los últimos están a medio escribir.', 'Hundreds of names carved into the bronze. The last ones are half-written.')])],
     decor: [{ type: 'statue', pos: [300, 640], h: 180 }, { type: 'statue', pos: [2300, 640], h: 180, broken: true }, { type: 'lamp', pos: [900, 260] }, { type: 'lamp', pos: [1700, 260] }],
@@ -9885,7 +9941,7 @@ function buildMar() {
     mirrors: [{ id: 'esp_1', pos: [800, 640], want: 1 }, { id: 'esp_2', pos: [1400, 640], want: 2 }, { id: 'esp_3', pos: [2000, 640], want: 3 }],
     gates: [{ id: 'galeria_luz', rect: [2250, 400, 100, 240], kind: 'flag', flag: 'galeria_luz', style: 'palace', title: T('Cristal sellado', 'Sealed crystal'), text: T('La luz no llega hasta aquí. Los espejos de la galería están torcidos.', 'The light does not reach this far. The gallery mirrors are crooked.') }],
     pickups: [{ id: 'arma_latigo', kind: 'weapon', value: 'latigo', pos: [2430, 640] }],
-    signs: [{ pos: [450, 640], document: 'mdoc_galeria' }],
+    signs: [{ pos: [300, 640], document: 'mdoc_galeria' }],
     enemies: [{ type: 'centinela', pos: [1100, 640] }],
     decor: [{ type: 'mcrystal', pos: [200, 640], h: 180, c: '#b8e8ff' }, { type: 'mcrystal', pos: [1700, 640], h: 160, c: '#d8c8ff' }, { type: 'column', pos: [1100, 640], h: 280 }, { type: 'mcrystal', pos: [2430, 640], h: 120, c: '#ffffff' }],
   }));
@@ -9972,7 +10028,7 @@ function buildMar() {
   for (const [A, sa, a0, a1, B, sb, b0, b1] of LINKS) {
     for (const [X, sx, x0, x1, Y] of [[A, sa, a0, a1, B], [B, sb, b0, b1, A]]) {
       const r = R0[X], [w, h] = r.size;
-      if (sx === 'left' || sx === 'right') open[X][sx].push([x0, x1]); else open[X][sx] = [x0, x1];
+      if (sx === 'left' || sx === 'right') open[X][sx].push([x0, x1]); else open[X][sx] = (open[X][sx] || []).concat([[x0, x1]]);
       r.exits.push(ex(sx, x0, x1, Y, 'e_' + X, w, h));
       const other = X === A ? [B, sb, b0, b1] : [A, sa, a0, a1];
       const ro = R0[other[0]]; ro.entries['e_' + X] = entryPos(ro, other[1], other[2], other[3]);
@@ -10334,6 +10390,7 @@ const _pickupCollectMar = Pickup.prototype.collect;
 Pickup.prototype.collect = function () {
   if (this.kind === 'pearl') { this.taken = true; G.addTo(G.d.world.collected, this.id); sfx('coin', 0.05, 0.7); MQ.addPerlas(+this.value || 2); Fx.burst(this.x, this.y - 30, '#9af0ff', 10, 160); return; }
   _pickupCollectMar.call(this);
+  if (this.value === 'impulso_sub' && G.questState('mm3_ruinas') === 'active') advanceMar('mm3_ruinas');
   if (this.kind === 'tear') UI.toast(`Lágrimas de cristal: ${G.countKey('lagrima_')} / 3`);
   if (this.kind === 'weapon' && MAR_WEAPONS.includes(this.value)) UI.toast(tr('Pulsa I para equiparla en una ranura si ya tienes dos armas.', 'Press I to equip it in a slot if you already have two weapons.'));
 };
@@ -11812,7 +11869,7 @@ function linkRooms(R0, LINKS) {
   for (const [A, sa, a0, a1, B, sb, b0, b1] of LINKS) {
     for (const [X, sx, x0, x1, Y] of [[A, sa, a0, a1, B], [B, sb, b0, b1, A]]) {
       const r = R0[X], [w, h] = r.size;
-      if (sx === 'left' || sx === 'right') open[X][sx].push([x0, x1]); else open[X][sx] = [x0, x1];
+      if (sx === 'left' || sx === 'right') open[X][sx].push([x0, x1]); else open[X][sx] = (open[X][sx] || []).concat([[x0, x1]]);
       r.exits.push(ex(sx, x0, x1, Y, 'e_' + X, w, h));
       const other = X === A ? [B, sb, b0, b1] : [A, sa, a0, a1];
       R0[other[0]].entries['e_' + X] = entryPos(R0[other[0]], other[1], other[2], other[3]);
@@ -13612,7 +13669,7 @@ AttackArea.prototype.draw = function () {
   else if (this.t < this.warn + this.active + 0.12) { const k = 1 - clamp((this.t - this.warn) / (this.active + 0.12), 0, 1); const g = ctx.createLinearGradient(0, this.y, 0, this.y + this.h); g.addColorStop(0, `rgba(255,74,90,${0.4 * k})`); g.addColorStop(0.5, `rgba(255,230,230,${0.95 * k})`); g.addColorStop(1, `rgba(255,74,90,${0.4 * k})`); ctx.fillStyle = g; ctx.fillRect(this.x, this.y, this.w, this.h); }
   ctx.restore();
 };
-Object.assign(ENEMY_TYPES, { errante: ErranteCarmesi, fragmentado: Fragmentado, acechador: AcechadorUmbral, centinela: CentinelaFracturado, cristal: CristalViviente, vigilante: VigilanteInvertido, experimento: ExperimentoFallido, colosal: ColosalAbismo });
+Object.assign(ENEMY_TYPES, { errante: ErranteCarmesi, fragmentado: Fragmentado, acechador_umb: AcechadorUmbral, centinela_umb: CentinelaFracturado, cristal: CristalViviente, vigilante: VigilanteInvertido, experimento: ExperimentoFallido, colosal: ColosalAbismo });
 
 // ============================================================================
 // MUNDO 5 — Jefes del Umbral: El Arquitecto del Umbral (principal, 3 fases:
@@ -13931,7 +13988,7 @@ function buildUmb() {
     platforms: [[200, 520, 160, 20], [430, 400, 160, 20], [220, 280, 160, 20], [440, 160, 160, 20]],
     anchors: [[1540, 330, 1]],
     signs: [UDOC(800, 640, 'udoc_sendero'), US(1180, 640, T('El borde', 'The edge'), [T('El sendero se corta en seco. Al otro lado, mucho más arriba, continúa. Sobre el vacío flota un cristal rojo con un aro, que late cuando lo miras.', 'The path stops dead. On the other side, much higher, it continues. Above the void floats a red crystal with a ring, which beats when you look at it.')])],
-    enemies: [{ type: 'errante', pos: [950, 640] }, { type: 'acechador', pos: [2100, 340] }],
+    enemies: [{ type: 'errante', pos: [950, 640] }, { type: 'acechador_umb', pos: [2100, 340] }],
     pickups: [{ id: 'U03_e', kind: 'esquirla', value: 3, pos: [2350, 340] }],
     decor: [{ type: 'u_chasm', pos: [1500, 640], w: 400 }, { type: 'u_pillar', pos: [1250, 640], h: 260, broken: true }, { type: 'u_pillar', pos: [1760, 340], h: 200 }, { type: 'u_crystal', pos: [2250, 340], h: 120, n: 3 }, { type: 'u_banner', pos: [700, 60], c: '#6a1a2a' }, { type: 'u_floatrock', pos: [1500, 140], w: 120 }],
   }));
@@ -13949,7 +14006,7 @@ function buildUmb() {
     platforms: [[2300, 280, 196, 20]], anchors: [[2170, 330, 1]],
     chests: [{ id: 'U05_cofre', pos: [2420, 280], contents: { coins: 80, esquirlas: 4 } }],
     signs: [UDOC(1100, 640, 'udoc_ruinas')],
-    enemies: [{ type: 'fragmentado', pos: [900, 640] }, { type: 'fragmentado', pos: [1400, 640] }, { type: 'centinela', pos: [2000, 640] }],
+    enemies: [{ type: 'fragmentado', pos: [900, 640] }, { type: 'fragmentado', pos: [1400, 640] }, { type: 'centinela_umb', pos: [2000, 640] }],
     decor: [{ type: 'u_ruin', pos: [500, 640], w: 260, h: 300 }, { type: 'u_ruin', pos: [1300, 300], w: 200, h: 160, float: true }, { type: 'u_altar', pos: [1700, 640] }, { type: 'u_pillar', pos: [1550, 640], h: 300 }, { type: 'u_pillar', pos: [1850, 640], h: 300 }, { type: 'u_floatrock', pos: [800, 180], w: 200 }, { type: 'u_floatrock', pos: [2000, 140], w: 140 }, { type: 'u_shards', pos: [1700, 300] }],
   }));
   add(uroom('U06', T('Islas Colgantes', 'Hanging Isles'), UA.ruinas, [5.5, 0], [1920, 720], 'umb', 506, {
@@ -13958,7 +14015,7 @@ function buildUmb() {
     fragile: [[800, 420, 120, 20], [1240, 420, 120, 20]],
     anchors: [[430, 230, 1], [880, 200, 1], [1320, 200, 1]],
     pickups: [{ id: 'caja_1', kind: 'caja', pos: [1100, 300] }],
-    enemies: [{ type: 'vigilante', pos: [900, 120] }, { type: 'acechador', pos: [1500, 360] }],
+    enemies: [{ type: 'vigilante', pos: [900, 120] }, { type: 'acechador_umb', pos: [1500, 360] }],
     decor: [{ type: 'u_isle', pos: [660, 360], w: 200 }, { type: 'u_isle', pos: [1100, 300], w: 200 }, { type: 'u_isle', pos: [1520, 360], w: 200 }, { type: 'u_chains', pos: [660, 0], n: 2, len: 300 }, { type: 'u_chains', pos: [1520, 0], n: 2, len: 300 }, { type: 'u_floatrock', pos: [300, 520], w: 100 }],
   }));
   // ---- 4. PUENTE DE LOS FRAGMENTOS
@@ -13993,7 +14050,7 @@ function buildUmb() {
     liquid: [{ id: 'glifo_1', kind: 'glyph', at: [1700, 640], r: 200, target: [1850, 470], glyph: 1, event: 'liq_2' }],
     platforms: [[600, 520, 160, 20], [850, 400, 160, 20], [600, 280, 160, 20]],
     pickups: [{ id: 'nota_1', kind: 'nota', pos: [680, 280] }],
-    enemies: [{ type: 'errante', pos: [1100, 640] }, { type: 'acechador', pos: [1500, 640] }, { type: 'errante', pos: [2200, 640] }],
+    enemies: [{ type: 'errante', pos: [1100, 640] }, { type: 'acechador_umb', pos: [1500, 640] }, { type: 'errante', pos: [2200, 640] }],
     decor: [{ type: 'u_house', pos: [300, 640], w: 200, h: 260 }, { type: 'u_house', pos: [1000, 640], w: 200, h: 260 }, { type: 'u_house', pos: [1300, 640], w: 200, h: 260, fade: 0.5 }, { type: 'u_house', pos: [2000, 640], w: 200, h: 260 }, { type: 'u_house', pos: [2350, 640], w: 200, h: 260, fade: 0.4 }, { type: 'u_glyphwall', pos: [1850, 640], w: 200, h: 280 }, { type: 'u_lamp', pos: [1600, 640] }],
   }));
   // ---- 14. REFUGIO DE LOS ERRANTES
@@ -14036,7 +14093,7 @@ function buildUmb() {
     lowgrav: [[64, 32, 1152, 608]],
     pickups: [{ id: 'hab_anclaje2', kind: 'ability', value: 'anclaje2', pos: [900, 640], requires_clear: true }],
     signs: [UDOC(400, 640, 'udoc_torres')],
-    enemies: [{ type: 'centinela', pos: [700, 640] }],
+    enemies: [{ type: 'centinela_umb', pos: [700, 640] }],
     decor: [{ type: 'u_mural', pos: [400, 560], w: 300, h: 300 }, { type: 'u_altar', pos: [900, 640] }, { type: 'u_invarch', pos: [640, 32], w: 1000 }, { type: 'u_shards', pos: [900, 300] }],
   }));
   // ---- 8. CÁMARA DE LOS EXPERIMENTOS
@@ -14049,7 +14106,7 @@ function buildUmb() {
   }));
   add(uroom('U15', T('Cámara de los Experimentos', 'Chamber of Experiments'), UA.experimentos, [16.5, 0], [2560, 720], 'umb_profundo', 517, {
     machine: [1300, 640],
-    enemies: [{ type: 'experimento', pos: [800, 640] }, { type: 'experimento', pos: [1800, 640] }, { type: 'centinela', pos: [2200, 640] }],
+    enemies: [{ type: 'experimento', pos: [800, 640] }, { type: 'experimento', pos: [1800, 640] }, { type: 'centinela_umb', pos: [2200, 640] }],
     pickups: [{ id: 'U15_e', kind: 'esquirla', value: 4, pos: [600, 400] }], platforms: [[520, 400, 160, 20]],
     decor: [{ type: 'u_tank', pos: [500, 640], h: 260 }, { type: 'u_tank', pos: [900, 640], h: 260, broken: true }, { type: 'u_tank', pos: [1800, 640], h: 260 }, { type: 'u_pipes', pos: [1300, 0], h: 380 }, { type: 'u_vials', pos: [2050, 640] }, { type: 'u_lamp', pos: [2350, 640], c: '#c8d8ff' }],
   }));
@@ -14073,7 +14130,7 @@ function buildUmb() {
     dark: 0.6,
     solids: [[900, 64, 60, 376], [1700, 64, 60, 376]], platforms: [[1040, 520, 150, 20], [1200, 400, 150, 20], [1020, 280, 150, 20], [1180, 160, 150, 20]],
     umbras: [{ rect: [900, 440, 60, 200], tier: 1 }, { rect: [1700, 440, 120, 200], tier: 2 }],
-    enemies: [{ type: 'acechador', pos: [600, 640] }, { type: 'acechador', pos: [1300, 640] }, { type: 'errante', pos: [2100, 640] }],
+    enemies: [{ type: 'acechador_umb', pos: [600, 640] }, { type: 'acechador_umb', pos: [1300, 640] }, { type: 'errante', pos: [2100, 640] }],
     pickups: [{ id: 'U17_e', kind: 'esquirla', value: 4, pos: [1300, 640] }],
     signs: [US(400, 640, T('Velos', 'Veils'), [T('Velos de sombra cierran el paso, iguales a los de la catedral. Alguien los trajo hasta aquí… o la catedral los copió de aquí.', 'Shadow veils block the way, just like the ones in the cathedral. Someone brought them here… or the cathedral copied them from here.')])],
     decor: [{ type: 'u_pillar', pos: [500, 640], h: 400, broken: true }, { type: 'u_pillar', pos: [2300, 640], h: 400 }, { type: 'u_drip', pos: [1200, 32], h: 580 }, { type: 'u_drip', pos: [2000, 32], h: 580 }],
@@ -14108,7 +14165,7 @@ function buildUmb() {
   add(uroom('U20', T('Murallas de la Fortaleza', 'Fortress Walls'), UA.fortaleza, [21.5, 2], [2560, 720], 'umb', 524, {
     pits: [[600, 2200]], solids: [[1300, 300, 160, 40]], noglide: [[600, 32, 1600, 688]],
     anchors: [[800, 300, 1], [1060, 200, 3], [1700, 200, 3], [1990, 190, 1]],
-    enemies: [{ type: 'centinela', pos: [350, 640] }, { type: 'vigilante', pos: [1400, 150] }, { type: 'centinela', pos: [2350, 640] }],
+    enemies: [{ type: 'centinela_umb', pos: [350, 640] }, { type: 'vigilante', pos: [1400, 150] }, { type: 'centinela_umb', pos: [2350, 640] }],
     pickups: [{ id: 'U20_e', kind: 'esquirla', value: 5, pos: [1380, 300] }],
     signs: [US(450, 640, T('Murallas', 'Walls'), [T('Entre las dos torres de la muralla solo quedan cristales de anclaje. Un soldado dejó grabado: «No se cruza sin parar. Si paras, caes».', 'Between the two wall towers only anchor crystals remain. A soldier carved: "You do not cross by stopping. If you stop, you fall."')])],
     decor: [{ type: 'u_wall', pos: [400, 640], w: 300, h: 420 }, { type: 'u_wall', pos: [2300, 640], w: 300, h: 420 }, { type: 'u_chasm', pos: [1400, 640], w: 1600, deep: true }, { type: 'u_banner', pos: [400, 160], c: '#5a2a1a' }, { type: 'u_banner', pos: [2300, 160], c: '#5a2a1a' }],
@@ -14117,13 +14174,13 @@ function buildUmb() {
     shortcut: { pos: [500, 640], to: 'U25', entry: 'from_rift', flag: 'atajo_fortaleza', side: 'fortaleza' }, entries: { from_rift: [650, 640] },
     platforms: [[1500, 520, 160, 20], [1750, 400, 160, 20], [1500, 280, 160, 20], [1750, 160, 160, 20]],
     pickups: [{ id: 'nota_3', kind: 'nota', pos: [1300, 640] }],
-    enemies: [{ type: 'colosal', pos: [1100, 640] }, { type: 'fragmentado', pos: [2000, 640] }, { type: 'centinela', pos: [2300, 640] }],
+    enemies: [{ type: 'colosal', pos: [1100, 640] }, { type: 'fragmentado', pos: [2000, 640] }, { type: 'centinela_umb', pos: [2300, 640] }],
     decor: [{ type: 'u_wall', pos: [200, 640], w: 200, h: 360 }, { type: 'u_banner', pos: [900, 80], c: '#5a2a1a' }, { type: 'u_banner', pos: [2100, 80], c: '#5a2a1a' }, { type: 'u_crates', pos: [2200, 640] }, { type: 'u_lamp', pos: [800, 640] }],
   }));
   add(uroom('U22', T('Archivo de la Fortaleza', 'Fortress Archive'), UA.fortaleza, [24.5, 1], [1280, 720], 'umb', 526, {
     signs: [UDOC(500, 640, 'udoc_fortaleza')],
     chests: [{ id: 'U22_cofre', pos: [1000, 640], contents: { esquirlas: 8, coins: 120 } }],
-    enemies: [{ type: 'centinela', pos: [800, 640] }],
+    enemies: [{ type: 'centinela_umb', pos: [800, 640] }],
     decor: [{ type: 'u_shelf', pos: [250, 640], w: 200, h: 280 }, { type: 'u_shelf', pos: [1100, 640], w: 160, h: 240 }, { type: 'u_desk', pos: [600, 640] }, { type: 'u_lamp', pos: [750, 640] }],
   }));
   // ---- 12. SANTUARIO DE LA FRACTURA
@@ -15210,7 +15267,7 @@ Object.assign(DreamArt, {
 // título lo anuncia en grande («¡Actualizado a la versión 1.7!») y, al entrar
 // a jugar, sale otra vez un aviso. Después ya solo queda el número pequeño.
 // ============================================================================
-const VERSION_NEWS = { '2.4.1': tr('Nuevo: cada jefe tiene sus propios efectos de ataque', 'New: every boss has its own attack effects'), '2.4': tr('Silas pelea siempre con sus dagas y tiene su propia presentación', 'Silas always fights with his daggers and has his own introduction'), '2.3': tr('Nuevo: el jugador 2 ahora es Silas, con su propio aspecto', 'New: player 2 is now Silas, with his own look'), '2.2': tr('Arreglado: el porcentaje de progreso cuenta el Mundo 6 y ya puede llegar al 100 %', 'Fixed: the progress percentage counts World 6 and can now reach 100%'), '2.1': tr('Nuevo: Mundo 6 (El Corazón del Vacío) y los tres finales de IVO II', 'New: World 6 (The Heart of the Void) and the three endings of IVO II'), '2.0': tr('Leviatán más justo: se queda expuesto más tiempo', 'Fairer Leviathan: it stays exposed longer'), '1.9': tr('Nuevo: los 8 jefes de los mundos 2 a 5, pintados de nuevo', 'New: the 8 bosses of worlds 2 to 5, repainted'), '1.8': tr('Arreglado: subir del Puente de los Ahogados a la Galería', 'Fixed: climbing from the Bridge of the Drowned to the Gallery'), '1.7': tr('Nuevo: Mundo 5 (Umbral Carmesí) y sueños de Mac', 'New: World 5 (Crimson Threshold) and Mac\'s dreams') };
+const VERSION_NEWS = { '2.4.2': tr('Revisión completa: caminos, misiones y menús corregidos', 'Full review: paths, quests and menus fixed'), '2.4.1': tr('Nuevo: cada jefe tiene sus propios efectos de ataque', 'New: every boss has its own attack effects'), '2.4': tr('Silas pelea siempre con sus dagas y tiene su propia presentación', 'Silas always fights with his daggers and has his own introduction'), '2.3': tr('Nuevo: el jugador 2 ahora es Silas, con su propio aspecto', 'New: player 2 is now Silas, with his own look'), '2.2': tr('Arreglado: el porcentaje de progreso cuenta el Mundo 6 y ya puede llegar al 100 %', 'Fixed: the progress percentage counts World 6 and can now reach 100%'), '2.1': tr('Nuevo: Mundo 6 (El Corazón del Vacío) y los tres finales de IVO II', 'New: World 6 (The Heart of the Void) and the three endings of IVO II'), '2.0': tr('Leviatán más justo: se queda expuesto más tiempo', 'Fairer Leviathan: it stays exposed longer'), '1.9': tr('Nuevo: los 8 jefes de los mundos 2 a 5, pintados de nuevo', 'New: the 8 bosses of worlds 2 to 5, repainted'), '1.8': tr('Arreglado: subir del Puente de los Ahogados a la Galería', 'Fixed: climbing from the Bridge of the Drowned to the Gallery'), '1.7': tr('Nuevo: Mundo 5 (Umbral Carmesí) y sueños de Mac', 'New: World 5 (Crimson Threshold) and Mac\'s dreams') };
 const VersionNote = {
   seen() { try { return localStorage.getItem('ivo.version_vista'); } catch (e) { return GAME_VERSION; } },
   isNew() { return this.seen() !== GAME_VERSION; },
@@ -15244,17 +15301,17 @@ World.start = function (...a) {
 
 // ---------------------------------------------------------------- música original (compuesta con código para el proyecto)
 Object.assign(MUSIC.tracks, {
-  vac_main: { title: 'IVO — El Corazón del Vacío (original)', volume: 0.7 },
-  vac_refugio: { title: 'IVO — Refugio del Último Testigo (original)', volume: 0.66 },
-  vac_jefe: { title: 'IVO — Guardianes del Corazón (original)', volume: 0.72 },
-  voluntad: { title: 'IVO — La Voluntad Primordial (original)', volume: 0.75 },
-  fin_sello: { title: 'IVO — El Último Sello (original)', volume: 0.72 },
-  fin_equilibrio: { title: 'IVO — El Nuevo Equilibrio (original)', volume: 0.72 },
-  fin_corona: { title: 'IVO — La Corona del Vacío (original)', volume: 0.72 },
+  vac_main: { title: tr('IVO — El Corazón del Vacío (original)', 'IVO — The Heart of the Void (original)'), volume: 0.7 },
+  vac_refugio: { title: tr('IVO — Refugio del Último Testigo (original)', 'IVO — Refuge of the Last Witness (original)'), volume: 0.66 },
+  vac_jefe: { title: tr('IVO — Guardianes del Corazón (original)', 'IVO — Guardians of the Heart (original)'), volume: 0.72 },
+  voluntad: { title: tr('IVO — La Voluntad Primordial (original)', 'IVO — The Primordial Will (original)'), volume: 0.75 },
+  fin_sello: { title: tr('IVO — El Último Sello (original)', 'IVO — The Last Seal (original)'), volume: 0.72 },
+  fin_equilibrio: { title: tr('IVO — El Nuevo Equilibrio (original)', 'IVO — The New Balance (original)'), volume: 0.72 },
+  fin_corona: { title: tr('IVO — La Corona del Vacío (original)', 'IVO — The Crown of the Void (original)'), volume: 0.72 },
 });
 Object.assign(MUSIC.contexts, { vac: 'vac_main', vac_profundo: 'ap_aware', vac_refugio: 'vac_refugio', jefe_eco_primordial: 'vac_jefe', jefe_heraldo: 'vac_jefe', jefe_voluntad: 'voluntad', fin_sello: 'fin_sello', fin_equilibrio: 'fin_equilibrio', fin_corona: 'fin_corona' });
 Object.assign(BOSS_MUSIC, { eco_primordial: 'jefe_eco_primordial', heraldo: 'jefe_heraldo', voluntad: 'jefe_voluntad' });
-MUSIC.credits.push('Mundo 6 y finales: música original compuesta con código para IVO (sin muestras de terceros).');
+MUSIC.credits.push(tr('Mundo 6 y finales: música original compuesta con código para IVO (sin muestras de terceros).', 'World 6 and endings: original music composed with code for IVO (no third-party samples).'));
 SFX_NAMES.push('void_pulse', 'void_absorb', 'node_on', 'will_voice', 'echo_spawn', 'memory', 'heartbeat', 'glitch');
 Object.assign(EXTRA_UPGRADES, { filo_origen: { max: 2 } });
 
@@ -15274,6 +15331,7 @@ const ZQ = {
   },
   crownReady() { return this.offers() >= 3; },
 };
+EN_PATTERNS.unshift([/^Cristales cargados: (\d) \/ 3 — (.+)$/, m => `Crystals charged: ${m[1]} / 3 — ${L(m[2])}`], [/^(.+) — vuelve con ([^ ]+)$/, m => `${L(m[1])} — return to ${m[2]}`], [/^\+(\d+) % de daño con las cuatro armas del mar\. Nivel (\d) \/ 2\.$/, m => `+${m[1]}% damage with the four sea weapons. Level ${m[2]} / 2.`], [/^\+(\d+) % de daño con todas tus armas\. Nivel (\d) \/ 2\.$/, m => `+${m[1]}% damage with all your weapons. Level ${m[2]} / 2.`], [/^Orun afila tus armas con piedra del Primer Mundo: \+10 % de daño\. Nivel (\d) \/ 2\.$/, m => `Orun sharpens your weapons with First World stone: +10% damage. Level ${m[1]} / 2.`], [/^Núcleos de forja: (\d) \/ 3\. Brillan en dorado\. No tienen pérdida\.$/, m => `Forge cores: ${m[1]} / 3. They shine gold. You cannot miss them.`], [/^Lágrimas de cristal: (\d) \/ 3$/, m => `Crystal tears: ${m[1]} / 3`]);
 EN_PATTERNS.push([/^Recuerdos fundamentales: (\d) \/ 6$/, m => `Fundamental memories: ${m[1]} / 6`], [/^Ecos recogidos: (\d) \/ 3$/, m => `Echoes gathered: ${m[1]} / 3`], [/^Núcleos de forja: (\d) \/ 3$/, m => `Forge cores: ${m[1]} / 3`], [/^Preguntas de Nex: (\d) \/ 4$/, m => `Nex's questions: ${m[1]} / 4`], [/^Carga del Vacío: (\d) \/ (\d)$/, m => `Void charge: ${m[1]} / ${m[2]}`]);
 
 // ---------------------------------------------------------------- Dominio del Vacío: evolución de la relación con el líquido (no es movilidad)
@@ -16067,7 +16125,7 @@ function buildVac() {
   // ---- 3. RUINAS DEL PRIMER MUNDO
   add(zroom('Z05', T('Ruinas del Primer Mundo', 'Ruins of the First World'), ZA.ruinas, [5.5, 0], [2560, 720], 'vac', 605, {
     platforms: [[1000, 520, 160, 20], [1250, 400, 160, 20], [1500, 300, 200, 20]],
-    signs: [ZDOC(700, 640, 'zdoc_primer_mundo')],
+    signs: [ZDOC(500, 640, 'zdoc_primer_mundo')],
     chests: [{ id: 'Z05_cofre', pos: [1600, 300], contents: { esquirlas: 6, fragments: 1 } }],
     enemies: [{ type: 'z_guardian', pos: [1200, 640] }, { type: 'z_fragv', pos: [1800, 640] }, { type: 'z_sombra', pos: [2200, 640] }],
     decor: [{ type: 'z_ruin', pos: [450, 640], w: 300, h: 340 }, { type: 'z_ruin', pos: [1450, 260], w: 220, h: 160, float: true }, { type: 'z_arch', pos: [2000, 640], w: 300, h: 420 }, { type: 'z_pillar', pos: [900, 640], h: 380 }, { type: 'z_float', pos: [700, 160], w: 220 }],
@@ -16115,7 +16173,7 @@ function buildVac() {
   add(zroom('Z10', T('Santuario del Líquido', 'Sanctuary of the Liquid'), ZA.santuario, [13, 0], [2560, 720], 'vac_profundo', 611, {
     events: [{ id: 'santuario_visto', kind: 'sanctuary', at: [1280, 640], r: 200 }],
     nodes: [{ id: 'nodo_santuario', pos: [2150, 640], tier: 1 }],
-    gates: [{ id: 'puerta_santuario', rect: [2380, 380, 90, 260], kind: 'flag', flag: 'nodo_santuario', style: 'zvoid', title: T('Puerta del vacío', 'Door of the void'), text: T('Una puerta de piedra negra sin cerradura. Junto a ella, un monolito con un anillo violeta apagado.', 'A door of black stone with no lock. Beside it, a monolith with a dark violet ring.') }],
+    gates: [{ id: 'puerta_santuario_vacio', rect: [2380, 380, 90, 260], kind: 'flag', flag: 'nodo_santuario', style: 'zvoid', title: T('Puerta del vacío', 'Door of the void'), text: T('Una puerta de piedra negra sin cerradura. Junto a ella, un monolito con un anillo violeta apagado.', 'A door of black stone with no lock. Beside it, a monolith with a dark violet ring.') }],
     signs: [ZDOC(900, 640, 'zdoc_santuario')],
     decor: [{ type: 'z_font', pos: [1280, 640] }, { type: 'z_pillar', pos: [600, 640], h: 420, white: true }, { type: 'z_pillar', pos: [1950, 640], h: 420, white: true }, { type: 'z_drip', pos: [1280, 32], h: 460 }],
   }));
@@ -16160,7 +16218,7 @@ function buildVac() {
   add(zroom('ZS2', T('Archivo Mudo', 'Mute Archive'), ZA.biblioteca, [19.5, -1], [1280, 720], 'secreto', 617, {
     secret: true,
     pickups: [{ id: 'pagina_testigo', kind: 'pagina', pos: [900, 640] }],
-    signs: [ZS(400, 640, T('Mural del Origen', 'Mural of the Origin'), [T('Seis huecos en fila, cada uno con un símbolo: un corazón, un cristal rojo, una campana, una concha, un engranaje y un escudo.', 'Six hollows in a row, each with a symbol: a heart, a red crystal, a bell, a shell, a gear and a shield.'), T('Debajo: «Para volver al origen, recuerda hacia atrás: desde donde estás hasta donde caíste».', 'Beneath: "To return to the origin, remember backward: from where you are to where you fell."')])],
+    signs: [ZS(660, 640, T('Mural del Origen', 'Mural of the Origin'), [T('Seis huecos en fila, cada uno con un símbolo: un corazón, un cristal rojo, una campana, una concha, un engranaje y un escudo.', 'Six hollows in a row, each with a symbol: a heart, a red crystal, a bell, a shell, a gear and a shield.'), T('Debajo: «Para volver al origen, recuerda hacia atrás: desde donde estás hasta donde caíste».', 'Beneath: "To return to the origin, remember backward: from where you are to where you fell."')])],
     chests: [{ id: 'ZS2_cofre', pos: [200, 640], contents: { esquirlas: 10, fragments: 2 } }],
     decor: [{ type: 'z_shelf', pos: [640, 640], h: 360 }, { type: 'z_lamp', pos: [1100, 640] }],
   }));
@@ -16169,7 +16227,7 @@ function buildVac() {
     nex: { n: 3, pos: [1300, 640] },
     platforms: [[600, 520, 160, 20], [850, 400, 160, 20], [640, 280, 140, 20], [940, 160, 120, 20], [1700, 520, 160, 20], [1950, 400, 160, 20]],
     signs: [ZDOC(500, 640, 'zdoc_ciudad')],
-    enemies: [{ type: 'z_sombra', pos: [900, 640] }, { type: 'z_eco', pos: [1600, 640] }, { type: 'z_vigia', pos: [2200, 640] }],
+    enemies: [{ type: 'z_sombra', pos: [900, 640] }, { type: 'z_eco', pos: [1550, 640] }, { type: 'z_vigia', pos: [1950, 640] }],
     decor: [{ type: 'z_house', pos: [300, 640], w: 220, h: 300 }, { type: 'z_house', pos: [1050, 640], w: 200, h: 260 }, { type: 'z_house', pos: [1850, 640], w: 240, h: 320 }, { type: 'z_census', pos: [1300, 640] }],
   }));
   add(zroom('Z17', T('Vestigio de la Catedral', 'Vestige of the Cathedral'), ZA.ciudad, [21, -1], [1920, 720], 'vac', 619, {
@@ -16277,7 +16335,7 @@ function buildVac() {
     ['Z15', 'top', 300, 460, 'ZS2', 'bottom', 300, 460],
     ['Z15', 'right', 440, 640, 'Z16', 'left', 440, 640],
     ['Z16', 'top', 700, 900, 'Z17', 'bottom', 300, 500],
-    ['Z16', 'bottom', 2300, 2450, 'Z18', 'top', 100, 250],
+    ['Z16', 'bottom', 2080, 2230, 'Z18', 'top', 100, 250],
     ['Z16', 'right', 440, 640, 'Z19', 'left', 440, 640],
     ['Z19', 'top', 1480, 1680, 'Z20', 'bottom', 120, 260],
     ['Z19', 'right', 440, 640, 'Z21', 'left', 440, 640],
@@ -16288,6 +16346,9 @@ function buildVac() {
     ['Z25', 'right', 440, 640, 'Z26', 'left', 440, 640],
     ['Z26', 'right', 440, 640, 'Z27', 'left', 440, 640],
   ]);
+  // la Cámara del Origen no tenía salida: ahora se vuelve a la Cámara de los Recuerdos por la izquierda
+  R0.ZS3.exits.push(ex('left', 440, 640, 'Z25', 'from_origin', 1280, 720)); R0.Z25.entries.from_origin = [500, 640];
+  R0.ZS3.solids = R0.ZS3.solids.map(r => r[0] === 0 && r[1] === 0 && r[2] === 64 ? [0, 0, 64, 440] : r);
   for (const id in R0) umbPits(R0[id]);
   return R0;
 }
