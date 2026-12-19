@@ -23,7 +23,7 @@
 
   // ------------------------------------------------------------------ idioma
   const META = {
-    es: { title: 'IVO: The Hollow Crown — Web oficial del videojuego · metroidvania gratis', desc: 'Web oficial de IVO: The Hollow Crown, un metroidvania de fantasía oscura gratis: 6 mundos, 186 salas, 17 jefes, 3 finales y cooperativo local. Descárgalo en Microsoft Store o juega en el navegador.' },
+    es: { title: 'IVO: The Hollow Crown — Web oficial del videojuego · metroidvania gratis', desc: 'Web oficial de IVO: The Hollow Crown, un metroidvania de fantasía oscura gratis: 6 mundos, 189 salas, 17 jefes, 3 finales y cooperativo local. Descárgalo en Microsoft Store o juega en el navegador.' },
     en: { title: 'IVO: The Hollow Crown — Official Game Website · free metroidvania', desc: 'Discover IVO: The Hollow Crown, a free dark fantasy metroidvania featuring mysterious worlds, challenging bosses, three endings and local co-op. Get it on Microsoft Store or play in your browser.' },
   };
   $$('[data-alt-en]').forEach(el => { el.dataset.altEs = el.alt; });
