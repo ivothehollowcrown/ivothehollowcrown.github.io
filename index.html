@@ -63,6 +63,7 @@
       <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
       <a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a>
       <a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a>
+      <a href="#opiniones"><span lang="es">Opiniones</span><span lang="en">Feedback</span></a>
     </nav>
     <div class="idioma" role="group" aria-label="Idioma / Language">
       <button type="button" data-idioma="es" aria-pressed="true" title="Español">ES</button>
@@ -80,6 +81,7 @@
   <a href="#galeria"><span lang="es">Galería</span><span lang="en">Gallery</span></a>
   <a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a>
   <a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a>
+      <a href="#opiniones"><span lang="es">Opiniones</span><span lang="en">Feedback</span></a>
   <a class="btn btn-principal" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="clic_microsoft_store_menu"><span lang="es">Jugar gratis · Microsoft Store</span><span lang="en">Play free · Microsoft Store</span></a>
   <a class="btn btn-sec" href="jugar/" data-evento="clic_jugar_navegador_menu"><span lang="es">Jugar en el navegador</span><span lang="en">Play in the browser</span></a>
 </div>
@@ -542,6 +544,95 @@
     </ul>
   </div>
 </section>
+
+<!-- =================== OPINIONES (reseñas, ideas y bugs) =================== -->
+<!--
+  Los mensajes del formulario llegan al Formulario de Google «IVO - Reseñas, sugerencias y bugs (web)»
+  de la cuenta de Mario (Respuestas → hoja de cálculo). Las reseñas que se muestran aquí están en js/resenas.js:
+  solo reseñas REALES que Mario haya aprobado y cuyo autor marcó «se puede publicar».
+-->
+<section class="seccion" id="opiniones" aria-labelledby="t-opiniones">
+  <div class="envoltura">
+    <header class="cabecera aparece">
+      <p class="antetitulo"><span lang="es">Comunidad</span><span lang="en">Community</span></p>
+      <h2 id="t-opiniones"><span lang="es">Tu voz en el reino</span><span lang="en">Your voice in the kingdom</span></h2>
+      <p class="entrada"><span lang="es">Cuéntanos qué te pareció IVO, propón ideas o avísanos si encontraste un error. Lo leemos todo.</span><span lang="en">Tell us what you thought of IVO, suggest ideas or let us know if you found a bug. We read everything.</span></p>
+    </header>
+
+    <div class="opiniones-rejilla">
+      <!-- reseñas publicadas -->
+      <div class="resenas-col aparece">
+        <h3 class="sub-op"><span lang="es">Reseñas de jugadores</span><span lang="en">Player reviews</span></h3>
+        <ul class="resenas" id="lista-resenas"></ul>
+        <p class="resenas-vacio grabado" id="resenas-vacio"><span lang="es">Todavía no hay reseñas publicadas aquí. ¡La tuya puede ser la primera!</span><span lang="en">No reviews published here yet. Yours could be the first!</span></p>
+        <h3 class="sub-op"><span lang="es">Deja tu reseña en las tiendas</span><span lang="en">Review IVO on the stores</span></h3>
+        <p class="nota-op"><span lang="es">Las reseñas y estrellas en las tiendas ayudan muchísimo a que más gente encuentre IVO.</span><span lang="en">Reviews and stars on the stores help a lot of people discover IVO.</span></p>
+        <ul class="tiendas-resena">
+          <li><a class="btn btn-sec btn-chico" href="https://apps.microsoft.com/detail/9NP0ZD6ZCXT7" data-evento="resena_microsoft_store">Microsoft Store</a></li>
+          <li><a class="btn btn-sec btn-chico" href="https://mvazquez124.itch.io/ivo-the-hollow-crown" data-evento="resena_itchio">itch.io</a></li>
+          <li><a class="btn btn-sec btn-chico" href="https://gamejolt.com/games/ivo-the-hollow-crown/1128518" data-evento="resena_gamejolt">Game Jolt</a></li>
+          <li><a class="btn btn-sec btn-chico" href="https://ivo-the-hollow-crown.uptodown.com/windows" data-evento="resena_uptodown">Uptodown</a></li>
+        </ul>
+      </div>
+
+      <!-- formulario -->
+      <form class="form-op grabado aparece" id="form-opinion" novalidate>
+        <h3 class="sub-op"><span lang="es">Escríbenos</span><span lang="en">Write to us</span></h3>
+        <fieldset class="tipos">
+          <legend><span lang="es">¿Qué nos quieres contar?</span><span lang="en">What would you like to tell us?</span></legend>
+          <label><input type="radio" name="tipo" value="resena" checked><span><span lang="es">Reseña</span><span lang="en">Review</span></span></label>
+          <label><input type="radio" name="tipo" value="sugerencia"><span><span lang="es">Idea o sugerencia</span><span lang="en">Idea or suggestion</span></span></label>
+          <label><input type="radio" name="tipo" value="bug"><span><span lang="es">Encontré un error</span><span lang="en">I found a bug</span></span></label>
+        </fieldset>
+
+        <fieldset class="estrellas solo-resena">
+          <legend><span lang="es">Tu calificación</span><span lang="en">Your rating</span></legend>
+          <div class="estrellas-fila">
+            <input type="radio" name="estrellas" id="e5" value="5"><label for="e5" title="5">★<span class="sr">5</span></label>
+            <input type="radio" name="estrellas" id="e4" value="4"><label for="e4" title="4">★<span class="sr">4</span></label>
+            <input type="radio" name="estrellas" id="e3" value="3"><label for="e3" title="3">★<span class="sr">3</span></label>
+            <input type="radio" name="estrellas" id="e2" value="2"><label for="e2" title="2">★<span class="sr">2</span></label>
+            <input type="radio" name="estrellas" id="e1" value="1"><label for="e1" title="1">★<span class="sr">1</span></label>
+          </div>
+        </fieldset>
+
+        <label class="campo"><span><span lang="es">Tu nombre o apodo (opcional)</span><span lang="en">Your name or nickname (optional)</span></span>
+          <input type="text" name="nombre" maxlength="40" autocomplete="nickname"></label>
+
+        <label class="campo"><span>
+          <span lang="es" class="solo-resena">Tu reseña</span><span lang="en" class="solo-resena">Your review</span>
+          <span lang="es" class="solo-sugerencia">Tu idea</span><span lang="en" class="solo-sugerencia">Your idea</span>
+          <span lang="es" class="solo-bug">¿Qué pasó? ¿Qué esperabas que pasara?</span><span lang="en" class="solo-bug">What happened? What did you expect?</span>
+        </span>
+          <textarea name="mensaje" rows="5" maxlength="2000" required></textarea></label>
+
+        <div class="dos-campos">
+          <label class="campo"><span><span lang="es">¿Dónde jugaste?</span><span lang="en">Where did you play?</span></span>
+            <select name="plataforma">
+              <option value="web" data-en="This website (browser)">Esta web (navegador)</option>
+              <option value="microsoft_store" data-en="Microsoft Store app">App de Microsoft Store</option>
+              <option value="itchio">itch.io</option>
+              <option value="gamejolt">Game Jolt</option>
+              <option value="uptodown" data-en="Uptodown (Windows)">Uptodown (Windows)</option>
+              <option value="celular" data-en="Phone or tablet">Celular o tablet</option>
+              <option value="otro" data-en="Other">Otro</option>
+            </select></label>
+          <label class="campo solo-bug"><span><span lang="es">¿En qué mundo o sala? (opcional)</span><span lang="en">Which world or room? (optional)</span></span>
+            <input type="text" name="donde" maxlength="80"></label>
+        </div>
+
+        <label class="casilla solo-resena"><input type="checkbox" name="publicar" value="si"> <span><span lang="es">Se puede publicar mi reseña en esta web (con mi apodo).</span><span lang="en">My review may be published on this website (with my nickname).</span></span></label>
+
+        <!-- trampa para robots: las personas no la ven -->
+        <label class="trampa" aria-hidden="true">Web <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label>
+
+        <p class="nota-op"><span lang="es">No escribas datos personales (correo, teléfono, contraseñas). Ver la</span><span lang="en">Don't share personal data (email, phone, passwords). See the</span> <a href="privacidad.html#opiniones"><span lang="es">política de privacidad</span><span lang="en">privacy policy</span></a>.</p>
+        <button class="btn btn-principal" type="submit" id="boton-enviar"><span lang="es">Enviar</span><span lang="en">Send</span></button>
+        <p class="estado-form" id="estado-form" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- =================== PIE =================== -->
@@ -574,6 +665,7 @@
           <li><a href="https://www.youtube.com/@IVOTHEHOLLOWCROWN" data-evento="clic_youtube_pie">YouTube</a></li>
           <li><a href="#noticias"><span lang="es">Noticias</span><span lang="en">News</span></a></li>
           <li><a href="#expansiones"><span lang="es">Expansiones</span><span lang="en">Expansions</span></a></li>
+          <li><a href="#opiniones"><span lang="es">Reseñas, ideas y errores</span><span lang="en">Reviews, ideas and bugs</span></a></li>
         </ul>
       </div>
       <div>
@@ -605,6 +697,7 @@
   <button class="cerrar" type="button" data-cerrar aria-label="Cerrar" data-aria-en="Close">×</button>
 </dialog>
 
+<script src="js/resenas.js" defer></script>
 <script src="js/web.js" defer></script>
 </body>
 </html>
