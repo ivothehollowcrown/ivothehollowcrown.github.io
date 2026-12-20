@@ -258,4 +258,78 @@
     try { localStorage.setItem('ivo.web.interes_ecos', '1'); } catch (e) {}
   });
   try { if (localStorage.getItem('ivo.web.interes_ecos') === '1' && bi) { bi.disabled = true; $('#gracias-interes').hidden = false; } } catch (e) {}
+
+  // ------------------------------------------------------------------ opiniones: reseñas publicadas
+  const listaR = $('#lista-resenas');
+  if (listaR) {
+    const resenas = Array.isArray(window.IVO_RESENAS) ? window.IVO_RESENAS : [];
+    resenas.forEach(r => {
+      const li = document.createElement('li'); li.className = 'resena grabado';
+      const n = Math.max(0, Math.min(5, Math.round(Number(r.estrellas) || 0)));
+      const est = document.createElement('p'); est.className = 'resena-estrellas';
+      est.textContent = '★'.repeat(n) + '☆'.repeat(5 - n); est.setAttribute('aria-label', n + ' / 5');
+      const txt = document.createElement('blockquote'); txt.textContent = String(r.texto || '');
+      const pie = document.createElement('p'); pie.className = 'resena-pie';
+      pie.textContent = '— ' + String(r.nombre || 'Anónimo') + (r.fecha ? ' · ' + r.fecha : '');
+      li.append(est, txt, pie); listaR.append(li);
+    });
+    $('#resenas-vacio').hidden = resenas.length > 0;
+  }
+
+  // ------------------------------------------------------------------ opiniones: formulario → Formulario de Google
+  // Si alguna vez se cambia el Formulario de Google, actualizar FORM_URL y los números entry.* (salen en window.FB_PUBLIC_LOAD_DATA_ del formulario).
+  const VERSION_JUEGO = '2.8.0';   // cambiar cuando salga otra versión del juego
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfGIiowcXwY3Z8H2UYnlQDBawPlfQKY6PZCADbxYrm2GRAxXA/formResponse';
+  const ENTRADA = { tipo: 'entry.923974973', estrellas: 'entry.1261161455', nombre: 'entry.671619827', mensaje: 'entry.2018468811',
+    plataforma: 'entry.624744187', version: 'entry.547379907', donde: 'entry.89437678', publicar: 'entry.1056703441', idioma: 'entry.309850057' };
+  const form = $('#form-opinion');
+  if (form) {
+    const estado = $('#estado-form'), boton = $('#boton-enviar');
+    const T = {
+      es: { corto: 'Escribe un poco más (al menos 10 letras).', estrellas: 'Elige de 1 a 5 estrellas.', espera: 'Espera un momento antes de enviar otro mensaje.',
+        enviando: 'Enviando…', ok: '¡Gracias! Tu mensaje llegó. Lo leeremos pronto.', error: 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.' },
+      en: { corto: 'Please write a bit more (at least 10 characters).', estrellas: 'Choose 1 to 5 stars.', espera: 'Please wait a moment before sending another message.',
+        enviando: 'Sending…', ok: 'Thank you! Your message arrived. We will read it soon.', error: 'Could not send. Check your connection and try again.' },
+    };
+    const tipoActual = () => (form.querySelector('input[name="tipo"]:checked') || {}).value || 'resena';
+    const mostrarTipo = () => { form.dataset.tipo = tipoActual(); };
+    form.addEventListener('change', e => { if (e.target.name === 'tipo') { mostrarTipo(); estado.textContent = ''; } });
+    mostrarTipo();
+    // textos de las opciones en inglés
+    const opciones = $$('option[data-en]', form); opciones.forEach(o => { o.dataset.es = o.textContent; });
+    const traducirOpciones = () => opciones.forEach(o => { o.textContent = idioma() === 'en' ? o.dataset.en : o.dataset.es; });
+    document.addEventListener('idioma', traducirOpciones); traducirOpciones();
+    // si viene desde el juego publicado en otra tienda, el enlace puede traer ?plataforma=…
+    const pq = new URLSearchParams(location.search).get('plataforma');
+    if (pq && form.plataforma.querySelector('option[value="' + CSS.escape(pq) + '"]')) form.plataforma.value = pq;
+
+    const avisar = (clave, bien) => { estado.textContent = T[idioma()][clave]; estado.classList.toggle('bien', !!bien); };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (form.sitio.value) return;                          // robot
+      const tipo = tipoActual(), mensaje = form.mensaje.value.trim();
+      const est = (form.querySelector('input[name="estrellas"]:checked') || {}).value || '';
+      if (mensaje.length < 10) { avisar('corto'); form.mensaje.focus(); return; }
+      if (tipo === 'resena' && !est) { avisar('estrellas'); return; }
+      let ultimo = 0; try { ultimo = Number(localStorage.getItem('ivo.web.ultimo_mensaje')) || 0; } catch (er) {}
+      if (Date.now() - ultimo < 60000) { avisar('espera'); return; }
+      const datos = new URLSearchParams();
+      datos.append(ENTRADA.tipo, tipo);
+      datos.append(ENTRADA.estrellas, tipo === 'resena' ? est : '');
+      datos.append(ENTRADA.nombre, form.nombre.value.trim().slice(0, 40));
+      datos.append(ENTRADA.mensaje, mensaje.slice(0, 2000));
+      datos.append(ENTRADA.plataforma, form.plataforma.value);
+      datos.append(ENTRADA.version, VERSION_JUEGO);
+      datos.append(ENTRADA.donde, tipo === 'bug' ? form.donde.value.trim().slice(0, 80) : '');
+      datos.append(ENTRADA.publicar, tipo === 'resena' && form.publicar.checked ? 'si' : 'no');
+      datos.append(ENTRADA.idioma, idioma() + ' / ' + (navigator.language || ''));
+      boton.disabled = true; avisar('enviando');
+      try {
+        await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: datos });
+        try { localStorage.setItem('ivo.web.ultimo_mensaje', String(Date.now())); } catch (er) {}
+        form.reset(); mostrarTipo(); avisar('ok', true); contar('opinion_' + tipo);
+      } catch (er) { avisar('error'); }
+      boton.disabled = false;
+    });
+  }
 })();
