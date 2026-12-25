@@ -447,6 +447,7 @@ const EN_PATTERNS = [
   [/^●  descanso      ◆  jefe      ◇  objeto      (.*)$/, m => '●  rest      ◆  boss      ◇  item      ' + L(m[1])],
   [/^Pociones: (\d+)   Elixires: (\d+)$/, m => `Potions: ${m[1]}   Elixirs: ${m[2]}`],
   [/^Pantalla completa: (.+)$/, m => 'Fullscreen: ' + L(m[1])],
+  [/^Botones táctiles: (.+)$/, m => 'Touch buttons: ' + ({ normales: 'normal', grandes: 'large', 'muy grandes': 'extra large' }[m[1]] || m[1])],
   [/^(Volumen general|Música|Efectos): (\d+) %$/, m => `${L(m[1])}: ${m[2]}%`],
   [/^Idioma: (.+)$/, m => 'Language: ' + m[1]],
   [/^(Alaxar|Marioth|Gastorn) cae\.$/, m => m[1] + ' falls.'],
@@ -481,7 +482,7 @@ function L(s) {
 function setLang(l) { LANG = LANGS[l] ? l : 'es'; _memo.clear(); try { document.documentElement.lang = LANG; document.title = 'IVO: The Hollow Crown'; } catch (e) {} }
 
 // Número de versión: se muestra abajo a la derecha en la pantalla de inicio y en la pausa. Súbelo en cada actualización.
-const GAME_VERSION = '2.8.0';
+const GAME_VERSION = '2.9.1';
 tr('Versión', 'Version');
 // ============================================================================
 // IVO: The Hollow Crown · Capítulo 1: Vhaldria · versión HTML
@@ -635,7 +636,7 @@ const Input = {
     canvas.addEventListener('wheel', e => { this.wheel = sign(e.deltaY); }, { passive: true });
     // Táctil: botones en pantalla (ver Touch).
     const tl = e => { e.preventDefault(); Audio2.unlock(); Touch.update(e.touches, pos); };
-    canvas.addEventListener('touchstart', e => { Touch.active = true; tl(e); const t = e.changedTouches[0]; const p = pos(t); this.mouse.x = p.x; this.mouse.y = p.y; this.mouse.clicked = !Touch.hitButton(p); }, { passive: false });
+    canvas.addEventListener('touchstart', e => { Touch.active = true; this.lastDevice = 'touch'; tl(e); const t = e.changedTouches[0]; const p = pos(t); this.mouse.x = p.x; this.mouse.y = p.y; this.mouse.clicked = !Touch.hitButton(p); }, { passive: false });
     canvas.addEventListener('touchmove', tl, { passive: false });
     canvas.addEventListener('touchend', tl, { passive: false });
     canvas.addEventListener('touchcancel', tl, { passive: false });
@@ -694,42 +695,82 @@ const Input2 = { // controles de Mac
 };
 
 // Controles táctiles (se muestran solo al tocar la pantalla).
+// Controles táctiles (2.8): palanca virtual en la mitad izquierda y botones grandes a la derecha.
+// El tamaño se cambia en Opciones → "Botones táctiles" (Normal / Grandes / Muy grandes).
+const TOUCH_SIZES = [1, 1.3, 1.6];
 const Touch = {
-  active: false, state: {},
-  buttons: [
-    { a: 'left', x: 90, y: 600, r: 52, label: '◀' }, { a: 'right', x: 210, y: 600, r: 52, label: '▶' },
-    { a: 'up', x: 150, y: 500, r: 40, label: '▲' }, { a: 'down', x: 150, y: 680, r: 30, label: '▼' },
-    { a: 'jump', x: 1180, y: 610, r: 56, label: 'Saltar' }, { a: 'attack', x: 1060, y: 640, r: 48, label: 'Golpe' },
-    { a: 'ability', x: 1090, y: 520, r: 38, label: 'Hab.' }, { a: 'dash', x: 1200, y: 490, r: 36, label: 'Dash' },
-    { a: 'heal', x: 960, y: 670, r: 30, label: 'Q' }, { a: 'elixir', x: 880, y: 670, r: 26, label: 'R' }, { a: 'switch', x: 960, y: 590, r: 30, label: 'E' },
-    { a: 'shield', x: 975, y: 500, r: 32, label: 'Escudo', need: 'escudo' },
-    { a: 'pause', x: 1230, y: 50, r: 30, label: 'II' },
+  active: false, state: {}, stick: null, // stick: { id, ox, oy, x, y }
+  size() { const v = Settings.v.touchSize; return TOUCH_SIZES[v == null ? 1 : v] || 1.3; },
+  // Botones de la derecha: posición desde la esquina inferior derecha (dx, dy) y radio, todo se escala con el tamaño.
+  BASE: [
+    { a: 'jump', dx: -105, dy: -105, r: 62, label: 'Saltar' },
+    { a: 'attack', dx: -245, dy: -78, r: 54, label: 'Golpe' },
+    { a: 'dash', dx: -95, dy: -252, r: 44, label: 'Dash' },
+    { a: 'ability', dx: -228, dy: -215, r: 44, label: 'Hab.' },
+    { a: 'shield', dx: -360, dy: -62, r: 40, label: 'Escudo' },
   ],
-  shown() { return this.buttons.filter(b => !b.need || (G.d && G.hasAbility(b.need))); },
+  // Botones pequeños en una columna a la derecha (no tapan el tutorial ni los diálogos).
+  TOP: [
+    { a: 'pause', label: 'II' }, { a: 'map', label: 'Mapa' }, { a: 'switch', label: 'Arma' },
+    { a: 'heal', label: 'Poción' }, { a: 'elixir', label: 'Elixir' },
+  ],
+  get buttons() {
+    const k = this.size(), kt = Math.min(k, 1.3), out = [];
+    for (const b of this.BASE) out.push({ a: b.a, label: b.label, x: W - 12 + b.dx * k, y: H - 12 + b.dy * k, r: b.r * k });
+    this.TOP.forEach((b, i) => out.push({ a: b.a, label: b.label, x: W - 40, y: 205 + i * 62, r: Math.min(30 * kt, 31) })); // columna en el borde derecho, bajo el arma
+    return out;
+  },
+  stickZone(p) { return p.x < W * 0.45 && p.y > 130; },
   update(touches, pos) {
     this.state = {};
+    const btns = this.buttons, ids = new Set();
     for (const t of touches) {
-      const p = pos(t);
-      for (const b of this.shown()) if (Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14) this.state[b.a] = true;
+      const p = pos(t); ids.add(t.identifier);
+      // Botón más cercano dentro de su zona (un poco más grande que el dibujo, para no fallar).
+      let best = null, bd = 1e9;
+      for (const b of btns) { const d = Math.hypot(p.x - b.x, p.y - b.y); if (d < b.r + 18 && d < bd) { best = b; bd = d; } }
+      if (best && !(this.stick && this.stick.id === t.identifier)) { this.state[best.a] = true; continue; }
+      // Palanca: el primer dedo que toca la mitad izquierda la crea donde toca.
+      if (this.stick && this.stick.id === t.identifier) { this.stick.x = p.x; this.stick.y = p.y; }
+      else if (!this.stick && this.stickZone(p)) this.stick = { id: t.identifier, ox: p.x, oy: p.y, x: p.x, y: p.y };
+    }
+    if (this.stick && !ids.has(this.stick.id)) this.stick = null;
+    if (this.stick) {
+      const st = this.stick, k = this.size(), max = 70 * k;
+      let dx = st.x - st.ox, dy = st.y - st.oy; const d = Math.hypot(dx, dy);
+      if (d > max) { st.ox = st.x - dx / d * max; st.oy = st.y - dy / d * max; dx = st.x - st.ox; dy = st.y - st.oy; } // la base sigue al dedo
+      const dead = 16 * k;
+      if (dx < -dead) this.state.left = true; if (dx > dead) this.state.right = true;
+      if (dy < -dead * 2.2) this.state.up = true; if (dy > dead * 2.2) this.state.down = true;
     }
     if (this.state.jump) this.state.accept = true;
     if (this.state.pause) this.state.cancel = true;
   },
-  hitButton(p) { return Scene.current === 'game' && this.shown().some(b => Math.hypot(p.x - b.x, p.y - b.y) < b.r + 14); },
+  hitButton(p) { return Scene.current === 'game' && (this.stickZone(p) || this.buttons.some(b => Math.hypot(p.x - b.x, p.y - b.y) < b.r + 18)); },
   draw() {
     if (!this.active || Scene.current !== 'game') return;
+    const k = this.size();
     ctx.save();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (const b of this.shown()) {
-      ctx.fillStyle = this.state[b.a] ? 'rgba(194,163,104,0.35)' : 'rgba(255,255,255,0.08)';
-      ctx.strokeStyle = 'rgba(222,212,191,0.35)';
+    // Palanca
+    const st = this.stick, ox = st ? st.ox : 190 * k, oy = st ? st.oy : H - 170 * k, R = 70 * k;
+    ctx.fillStyle = st ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.04)'; ctx.strokeStyle = 'rgba(222,212,191,0.3)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ox, oy, R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const kx = st ? st.x : ox, ky = st ? st.y : oy;
+    ctx.fillStyle = st ? 'rgba(194,163,104,0.45)' : 'rgba(222,212,191,0.18)';
+    ctx.beginPath(); ctx.arc(kx, ky, 30 * k, 0, Math.PI * 2); ctx.fill();
+    if (!st) { ctx.fillStyle = 'rgba(222,212,191,0.55)'; ctx.font = `600 ${Math.round(15 * k)}px ${FONT}`; ctx.fillText(L('Mover'), ox, oy + R + 16 * k); }
+    for (const b of this.buttons) {
+      ctx.fillStyle = this.state[b.a] ? 'rgba(194,163,104,0.4)' : 'rgba(255,255,255,0.09)';
+      ctx.strokeStyle = 'rgba(222,212,191,0.4)';
       ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = 'rgba(222,212,191,0.8)'; ctx.font = `600 ${b.r > 40 ? 18 : 14}px ${FONT}`;
+      ctx.fillStyle = 'rgba(222,212,191,0.85)'; ctx.font = `600 ${Math.round(Math.max(13, b.r * 0.34))}px ${FONT}`;
       ctx.fillText(L(b.label), b.x, b.y);
     }
     ctx.restore();
   },
 };
+tr('Mover', 'Move'); tr('Poción', 'Potion'); tr('Elixir', 'Elixir'); tr('Arma', 'Weapon'); tr('Mapa', 'Map'); tr('Escudo', 'Shield'); tr('Golpe', 'Attack'); tr('Hab.', 'Abil.');
 
 // ---------------------------------------------------------------- audio (Web Audio)
 const Audio2 = {
@@ -1799,7 +1840,7 @@ class Decoy { // Eco: una sombra que atrae a los enemigos y estalla
   }
   draw() {
     ctx.save(); ctx.globalAlpha = 0.55 + 0.2 * Math.sin(this.t * 12);
-    drawSprite('ivo', 'idle', animFrame('ivo', 'idle', this.t), this.x, this.y, this.facing, { tint: '#0b0912', tintAmount: 0.85 });
+    const ds = this.owner && this.owner.isMac ? 'silas' : 'ivo'; drawSprite(ds, 'idle', animFrame(ds, 'idle', this.t), this.x, this.y, this.facing, { tint: '#0b0912', tintAmount: 0.85 });
     ctx.restore();
   }
 }
@@ -1812,7 +1853,7 @@ class PlayerArrow { // flecha del arco
     const b = R(this.x - 10, this.y - 5, 20, 10);
     for (const e of World.enemies) if (!e.dead && !this.hit.has(e) && overlap(b, e.hurtBox())) {
       this.hit.add(e);
-      if (e.takeHit(this.damage, sign(this.vx) || 1, this.kb, { fromAbove: this.vy > 300 })) { World.player.energy = Math.min(World.player.maxEnergy, World.player.energy + 3); Fx.spark(this.x, this.y); }
+      if (e.takeHit(this.damage, sign(this.vx) || 1, this.kb, { fromAbove: this.vy > 300 })) { const q = this.owner || World.player; q.energy = Math.min(q.maxEnergy, q.energy + 3); Fx.spark(this.x, this.y); }
       if (!this.pierce) { this.dead = true; return; }
     }
     for (const w of World.breakables) if (!w.broken && overlap(b, w.rect)) { w.hit(1); this.dead = true; return; }
@@ -2035,7 +2076,7 @@ class Player {
     const ang = a.shoot.angle * Math.PI / 180, f = this.facing;
     const dmg = a.damage * (1 + 0.15 * G.upgrade('filo_reforzado'));
     const vx = Math.cos(ang) * a.shoot.speed * f, vy = Math.sin(ang) * a.shoot.speed;
-    World.addFx(new PlayerArrow(this.x + f * 18, this.y - (a.low ? 16 : 30), vx, vy, dmg, a.shoot.pierce, a.knockback));
+    World.addFx(Object.assign(new PlayerArrow(this.x + f * 18, this.y - (a.low ? 16 : 30), vx, vy, dmg, a.shoot.pierce, a.knockback), { owner: this }));
     sfx('shoot', 0.08, 0.7);
   }
   damageFor(e) {
@@ -2109,7 +2150,7 @@ class Player {
       this.abilityFired = true;
       if (this.abilityName === 'explosion') this.explode(true);
       else if (this.abilityName === 'garra') { World.addFx(new PlayerShot(this.x + this.facing * 26, this.y - 36, this.facing * 760, 18 + 3 * G.mastery())); sfx('shoot', 0.05, 0.8); }
-      else if (this.abilityName === 'eco') { World.decoy = new Decoy(this.x, this.y, this.facing); World.addFx(World.decoy); sfx('dash', 0.05, 0.5); }
+      else if (this.abilityName === 'eco') { World.decoy = Object.assign(new Decoy(this.x, this.y, this.facing), { owner: this }); World.addFx(World.decoy); sfx('dash', 0.05, 0.5); }
     }
     if (this.st >= lasts) this.setState('normal');
   }
@@ -2361,7 +2402,7 @@ class Enemy {
     if (!this.countsKill) return;
     const c = rndi(this.coins[0], this.coins[1]);
     if (c > 0) { G.addCoins(c); Fx.text(this.x, this.y - this.h - 20, '+' + c, C.gold); sfx('coin', 0.1, 0.5); }
-    World.player.energy = Math.min(World.player.maxEnergy, World.player.energy + 6);
+    for (const q of [World.player, World.mac]) if (q && q.state !== 'dead') q.energy = Math.min(q.maxEnergy, q.energy + 6); // en cooperativo, los dos
     G.registerKill(this.id);
   }
   update(dt) {
@@ -3916,14 +3957,17 @@ const World = {
     for (const pr of this.projectiles) pr.draw();
     if (this.liquidFx) this.liquidFx();
     Fx.draw();
-    // indicador de interacción
-    const it = this.player.interactable();
-    if (it && !this.busy && !UI.blocking()) {
+    // indicador de interacción (también para Silas, el jugador 2)
+    const itIvo = this.player.interactable();
+    for (const pl of [this.player, this.mac]) {
+      const it = pl === this.player ? itIvo : (pl && pl.state !== 'dead' ? pl.interactable() : null);
+      if (!it || this.busy || UI.blocking() || (pl !== this.player && it === itIvo)) continue;
       const a = it.area(), x = it.x, y = a.y - 16 + Math.sin(t * 4) * 3;
-      ctx.font = `600 18px ${FONT}`; const label = (Input.lastDevice === 'pad' ? '▲ ' : Touch.active ? '▲ ' : 'W / ↑  ') + L(it.prompt());
+      const keys = pl !== this.player ? 'Silas: ↑  ' : (Input.lastDevice === 'pad' ? '▲ ' : Touch.active ? '▲ ' : 'W / ↑  ');
+      ctx.font = `600 18px ${FONT}`; const label = keys + L(it.prompt());
       const tw = ctx.measureText(label).width + 24;
       ctx.fillStyle = 'rgba(8,8,12,0.82)'; ctx.fillRect(x - tw / 2, y - 26, tw, 30);
-      ctx.strokeStyle = rgba('#c2a368', 0.6); ctx.strokeRect(x - tw / 2 + 0.5, y - 25.5, tw - 1, 29);
+      ctx.strokeStyle = rgba(pl !== this.player ? '#e08a8a' : '#c2a368', 0.6); ctx.strokeRect(x - tw / 2 + 0.5, y - 25.5, tw - 1, 29);
       ctx.fillStyle = C.bone; ctx.textAlign = 'center'; ctx.fillText(label, x, y - 5);
     }
     ctx.restore();
@@ -5196,12 +5240,14 @@ class OptionsMenu extends SubView {
       { label: 'Cambiar teclas de Silas', action: () => UI.push(new KeyRemap()) },
       { label: () => 'Un solo mando en 2 jugadores: ' + (Settings.v.padOwner === 'ivo' ? 'Ivo' : 'Silas'), left: () => this.owner(), right: () => this.owner(), action: () => this.owner() },
       { label: () => 'Pantalla completa: ' + (document.fullscreenElement ? 'sí' : 'no'), action: () => Main.toggleFullscreen() },
+      { label: () => 'Botones táctiles: ' + ['normales', 'grandes', 'muy grandes'][Settings.v.touchSize == null ? 1 : Settings.v.touchSize], left: () => this.tsize(-1), right: () => this.tsize(1), action: () => this.tsize(1) },
       { label: 'Controles', action: () => { this.page = 'controls'; this.cscroll = 0; this.ctab = Settings.v.coop ? 'duo' : 'solo'; this.pstyle = Input.padStyle; } },
       { label: 'Repetir tutorial', enabled: Scene.current === 'game', action: () => { G.setFlag('tutorial_hecho', false); Tutorial.start(); UI.modals = []; } },
       { label: 'Créditos', action: () => { this.page = 'credits'; } },
       { label: 'Volver', action: () => this.close() },
-    ], { x: W / 2 - 250, y: 124, w: 500, h: 37, size: 20, gap: 2 });
+    ], { x: W / 2 - 250, y: 118, w: 500, h: 34, size: 19, gap: 2 });
   }
+  tsize(d) { const v = Settings.v.touchSize == null ? 1 : Settings.v.touchSize; Settings.v.touchSize = (v + d + 3) % 3; Settings.save(); sfx('ui_move', 0, 1); }
   owner() { Settings.v.padOwner = Settings.v.padOwner === 'ivo' ? 'mac' : 'ivo'; Settings.save(); sfx('ui_move', 0, 1); }
   layout() { Settings.v.coopLayout = Settings.v.coopLayout === 'compacto' ? 'numerico' : 'compacto'; Settings.v.p2custom = {}; Settings.save(); sfx('ui_move', 0, 1); }
   coop() { Settings.v.coop = !Settings.v.coop; Settings.save(); sfx('ui_move', 0, 1); if (Scene.current === 'game') World.setCoop(Settings.v.coop); }
@@ -5807,9 +5853,15 @@ const KEYS = {
   move: ['A / D', '◀ ▶'], jump: ['Espacio', 'A'], attack: ['J', 'X'], up: ['W', '▲'], down: ['S', '▼'], interact: ['W', '▲'],
   heal: ['Q', 'Y'], elixir: ['R', 'L3'], shield: ['C', 'LT'], map: ['M', 'Back'], pause: ['Esc', 'Start'], dash: ['L', 'RB'], ability: ['I', 'B'], switch: ['E', 'LB'],
 };
+tr('la palanca', 'the stick'); tr('la palanca hacia arriba', 'the stick up'); tr('la palanca hacia abajo', 'the stick down');
 // Todas las teclas (o botones) que sirven para cada acción: "Espacio o K", "← → o A D".
 const key = k => {
   if (k === 'interact') k = 'up';
+  if (Touch.active && Input.lastDevice !== 'pad' && Input.lastDevice !== 'keyboard') { // celular o tableta: nombre del botón en pantalla
+    const tb = { move: 'la palanca', up: 'la palanca hacia arriba', down: 'la palanca hacia abajo', left: 'la palanca', right: 'la palanca' }[k];
+    if (tb) return L(tb);
+    const b = Touch.buttons.find(b => b.a === k); if (b) return L(b.label);
+  }
   if (Input.lastDevice === 'pad') return k === 'up' || k === 'down' ? L('Stick o cruceta') + ' ' + padTok(k) : padTok(k);
   const m = keymapP1();
   if (k === 'move') return moveKeys(m);
@@ -15374,7 +15426,7 @@ Object.assign(DreamArt, {
 // título lo anuncia en grande («¡Actualizado a la versión 1.7!») y, al entrar
 // a jugar, sale otra vez un aviso. Después ya solo queda el número pequeño.
 // ============================================================================
-const VERSION_NEWS = { '2.8.0': tr('Escenarios nuevos en los 6 mundos: fondos, luces y ambiente. Opción Calidad gráfica en Ajustes', 'New scenery in all 6 worlds: backgrounds, lighting and atmosphere. Graphics quality option in Settings'), '2.7': tr('Controles completos: el menú y el tutorial muestran todas las teclas y botones, también los de las habilidades de cada mundo', 'Full controls: the menu and tutorial show every key and button, including each world\'s abilities'), '2.6': tr('Los jefes del Mundo 2 en adelante son mucho más difíciles: más vida, más rápidos y pegan más fuerte', 'Bosses from World 2 onward are much harder: more health, faster and they hit harder'), '2.5.0': tr('Nueva Prueba del Silencio tras el Cardenal y la Barca de la Niebla entre los refugios', 'New Trial of Silence after the Cardinal and the Mist Ferry between refuges'), '2.4.2': tr('Revisión completa: caminos, misiones y menús corregidos', 'Full review: paths, quests and menus fixed'), '2.4.1': tr('Nuevo: cada jefe tiene sus propios efectos de ataque', 'New: every boss has its own attack effects'), '2.4': tr('Silas pelea siempre con sus dagas y tiene su propia presentación', 'Silas always fights with his daggers and has his own introduction'), '2.3': tr('Nuevo: el jugador 2 ahora es Silas, con su propio aspecto', 'New: player 2 is now Silas, with his own look'), '2.2': tr('Arreglado: el porcentaje de progreso cuenta el Mundo 6 y ya puede llegar al 100 %', 'Fixed: the progress percentage counts World 6 and can now reach 100%'), '2.1': tr('Nuevo: Mundo 6 (El Corazón del Vacío) y los tres finales de IVO II', 'New: World 6 (The Heart of the Void) and the three endings of IVO II'), '2.0': tr('Leviatán más justo: se queda expuesto más tiempo', 'Fairer Leviathan: it stays exposed longer'), '1.9': tr('Nuevo: los 8 jefes de los mundos 2 a 5, pintados de nuevo', 'New: the 8 bosses of worlds 2 to 5, repainted'), '1.8': tr('Arreglado: subir del Puente de los Ahogados a la Galería', 'Fixed: climbing from the Bridge of the Drowned to the Gallery'), '1.7': tr('Nuevo: Mundo 5 (Umbral Carmesí) y sueños de Mac', 'New: World 5 (Crimson Threshold) and Mac\'s dreams') };
+const VERSION_NEWS = { '2.9.1': tr('Cooperativo: Silas ya puede cambiar de arma, abrir cofres, usar palancas, hablar y recoger objetos', 'Co-op: Silas can now switch weapons, open chests, pull levers, talk and pick up items'), '2.9': tr('Celular y tableta: palanca para moverte, botones mucho más grandes, botón de escudo y tamaño ajustable en Opciones', 'Phone and tablet: a stick to move, much bigger buttons, a shield button and adjustable size in Options'), '2.8.0': tr('Escenarios nuevos en los 6 mundos: fondos, luces y ambiente. Opción Calidad gráfica en Ajustes', 'New scenery in all 6 worlds: backgrounds, lighting and atmosphere. Graphics quality option in Settings'), '2.7': tr('Controles completos: el menú y el tutorial muestran todas las teclas y botones, también los de las habilidades de cada mundo', 'Full controls: the menu and tutorial show every key and button, including each world\'s abilities'), '2.6': tr('Los jefes del Mundo 2 en adelante son mucho más difíciles: más vida, más rápidos y pegan más fuerte', 'Bosses from World 2 onward are much harder: more health, faster and they hit harder'), '2.5.0': tr('Nueva Prueba del Silencio tras el Cardenal y la Barca de la Niebla entre los refugios', 'New Trial of Silence after the Cardinal and the Mist Ferry between refuges'), '2.4.2': tr('Revisión completa: caminos, misiones y menús corregidos', 'Full review: paths, quests and menus fixed'), '2.4.1': tr('Nuevo: cada jefe tiene sus propios efectos de ataque', 'New: every boss has its own attack effects'), '2.4': tr('Silas pelea siempre con sus dagas y tiene su propia presentación', 'Silas always fights with his daggers and has his own introduction'), '2.3': tr('Nuevo: el jugador 2 ahora es Silas, con su propio aspecto', 'New: player 2 is now Silas, with his own look'), '2.2': tr('Arreglado: el porcentaje de progreso cuenta el Mundo 6 y ya puede llegar al 100 %', 'Fixed: the progress percentage counts World 6 and can now reach 100%'), '2.1': tr('Nuevo: Mundo 6 (El Corazón del Vacío) y los tres finales de IVO II', 'New: World 6 (The Heart of the Void) and the three endings of IVO II'), '2.0': tr('Leviatán más justo: se queda expuesto más tiempo', 'Fairer Leviathan: it stays exposed longer'), '1.9': tr('Nuevo: los 8 jefes de los mundos 2 a 5, pintados de nuevo', 'New: the 8 bosses of worlds 2 to 5, repainted'), '1.8': tr('Arreglado: subir del Puente de los Ahogados a la Galería', 'Fixed: climbing from the Bridge of the Drowned to the Gallery'), '1.7': tr('Nuevo: Mundo 5 (Umbral Carmesí) y sueños de Mac', 'New: World 5 (Crimson Threshold) and Mac\'s dreams') };
 const VersionNote = {
   seen() { try { return localStorage.getItem('ivo.version_vista'); } catch (e) { return GAME_VERSION; } },
   isNew() { return this.seen() !== GAME_VERSION; },
@@ -20686,6 +20738,53 @@ const ESC = {
     graf() { Settings.v.graficos = Settings.v.graficos === 'baja' ? 'alta' : 'baja'; Settings.save(); sfx('ui_move', 0, 1); }
   };
 })();
+
+// ============================================================================
+// COOPERATIVO (2.9.1): Silas, el jugador 2, ya puede hacer lo mismo que Ivo:
+// cambiar de arma (dagas + todas las armas conseguidas, con su propia elección),
+// interactuar (cofres, palancas, puertas, hablar) y recoger objetos del suelo.
+// ============================================================================
+const CoopSilas = {
+  list() { const own = (G.d.weapons && G.d.weapons.owned) || []; const out = ['dagas']; for (const w of own) if (WEAPONS[w] && !out.includes(w)) out.push(w); return out; },
+  saved() { const w = G.d.player && G.d.player.silasWeapon; return w && this.list().includes(w) ? w : 'dagas'; },
+};
+tr('Silas · Arma: ', 'Silas · Weapon: ');
+tr('Silas solo tiene sus dagas por ahora: consigue más armas.', 'Silas only has his daggers for now: find more weapons.');
+{
+  const _sync = Player.prototype.syncWeapon;
+  Player.prototype.syncWeapon = function () { if (this.isMac) { this.weapon = CoopSilas.saved(); return; } return _sync.call(this); };
+  const _load = Player.prototype.loadStats;
+  Player.prototype.loadStats = function () { _load.call(this); if (this.isMac) this.weapon = CoopSilas.saved(); };
+  const _switch = Player.prototype.switchWeapon;
+  Player.prototype.switchWeapon = function () {
+    if (!this.isMac) return _switch.call(this);
+    const list = CoopSilas.list();
+    if (list.length < 2) { UI.toast(L('Silas solo tiene sus dagas por ahora: consigue más armas.')); return; }
+    const i = list.indexOf(this.weapon);
+    this.weapon = list[(i + 1) % list.length];
+    if (G.d.player) G.d.player.silasWeapon = this.weapon;
+    sfx('swing', 0, 0.4); UI.toast(L('Silas · Arma: ') + L(this.wpn().name));
+  };
+  const _interact = Player.prototype.tryInteract;
+  Player.prototype.tryInteract = function () {
+    if (!this.isMac) return _interact.call(this);
+    if (World.busy || UI.blocking()) return;
+    const it = this.interactable(); if (it) it.interact();
+  };
+  const _pickup = Pickup.prototype.update;
+  Pickup.prototype.update = function (dt) {
+    _pickup.call(this, dt);
+    const m = World.mac;
+    if (!this.taken && !this.pedestal() && m && m.state !== 'dead' && overlap(m.box(), R(this.x - 20, this.y - 50, 40, 50))) this.collect();
+  };
+  const _hud = HUDDraw.draw;
+  HUDDraw.draw = function () {
+    const r = _hud.apply(this, arguments);
+    const m = World.mac;
+    if (m && Scene.current === 'game') text(L(m.wpn().name), W - 38, 192, 13, '#a58fd0', 'right', 600); // arma de Silas en su barra
+    return r;
+  };
+}
 
 Main.boot();
 
