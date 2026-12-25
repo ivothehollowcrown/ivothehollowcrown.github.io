@@ -278,7 +278,7 @@
 
   // ------------------------------------------------------------------ opiniones: formulario → Formulario de Google
   // Si alguna vez se cambia el Formulario de Google, actualizar FORM_URL y los números entry.* (salen en window.FB_PUBLIC_LOAD_DATA_ del formulario).
-  const VERSION_JUEGO = '2.8.0';   // cambiar cuando salga otra versión del juego
+  const VERSION_JUEGO = '2.9.1';   // cambiar cuando salga otra versión del juego
   const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfGIiowcXwY3Z8H2UYnlQDBawPlfQKY6PZCADbxYrm2GRAxXA/formResponse';
   const ENTRADA = { tipo: 'entry.923974973', estrellas: 'entry.1261161455', nombre: 'entry.671619827', mensaje: 'entry.2018468811',
     plataforma: 'entry.624744187', version: 'entry.547379907', donde: 'entry.89437678', publicar: 'entry.1056703441', idioma: 'entry.309850057' };
